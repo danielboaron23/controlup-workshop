@@ -24,6 +24,15 @@ repo the setup guide was in Hebrew.
 | `pnpm check` | One command for types and lint |
 | `docs/BRIEF.md` | Daniel's internal notes. Listed in `.gitignore`, so it is not in the public repo |
 
+**Published**
+
+| | |
+|---|---|
+| The repo, public | https://github.com/danielboaron23/controlup-workshop |
+| The setup guide, on GitHub Pages from `docs/` | https://danielboaron23.github.io/controlup-workshop/ |
+
+Publishing came last, after the checks in section 5.
+
 **The setup guide's six steps:** install the Claude app, Node.js, pnpm and Git; get the
 project by asking Claude; run the web app and Storybook by asking Claude. Each step ends
 with "How do I know it worked?".
@@ -65,9 +74,12 @@ Checked on this machine (a Mac):
 - `pnpm build` and `storybook build` both complete.
 - The setup guide was opened in the browser. The Mac and Windows switch shows the right
   commands for each. No errors in the console.
-- **A clean copy works.** The repo was cloned from its first commit into an empty folder,
-  `pnpm install` was run, and the product and Storybook were built from that copy. This is
-  what a participant's machine does in step 5 of the guide.
+- **A clean copy works.** Before publishing, the repo was cloned from its first commit into
+  an empty folder. `pnpm install`, `pnpm check`, `pnpm build` and `storybook build` all
+  passed in that copy. This is what a participant's machine does in step 5 of the guide.
+  The clone was made from the local repo, not from GitHub.
+- **After publishing:** the setup guide loads from GitHub Pages, and `docs/BRIEF.md` is not
+  served there.
 
 ## 6. What did not work, and what is open
 
