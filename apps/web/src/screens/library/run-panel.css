@@ -1,0 +1,192 @@
+/* The Run side panel. */
+
+.run-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-600);
+}
+
+.run-risk {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-200);
+}
+
+.run-risk-name {
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-primary);
+}
+
+.run-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-space-200);
+}
+
+[class*="item--disabled"]:has(.run-dot.is-off) {
+  position: relative;
+  pointer-events: auto;
+  cursor: not-allowed;
+}
+
+[class*="item--disabled"]:has(.run-dot.is-off),
+[class*="item--disabled"]:has(.run-dot.is-off) [class*="styles_label"] {
+  color: var(--color-text-disabled);
+}
+
+[class*="item--disabled"]:has(.run-dot.is-off):hover {
+  background-color: var(--color-fill-neutral-tertiary-hover);
+}
+
+[class*="item--disabled"]:has(.run-dot.is-off):hover::after {
+  content: "You can\2019t select offline devices";
+  position: absolute;
+  right: var(--spacing-space-200);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  padding: var(--spacing-space-100) var(--spacing-space-200);
+  border-radius: 4px;
+  background-color: var(--base-60, var(--color-fill-inverse-primary));
+  color: var(--base-10, var(--color-text-inverse-primary));
+  font: var(--font-body-30);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.run-radios [role="radiogroup"] {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-600);
+  min-height: 32px;
+}
+
+.run-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-space-200);
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-primary);
+  cursor: pointer;
+}
+
+.run-sec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-200);
+}
+
+.run-label {
+  font: var(--font-text-body-medium-bold);
+  color: var(--color-text-standard-primary);
+}
+
+.run-count {
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-secondary);
+}
+
+.run-hint {
+  font: var(--font-text-body-small-normal);
+  color: var(--color-text-standard-secondary);
+}
+
+.run-params {
+  display: flex;
+  flex-direction: column;
+}
+
+.run-prow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 32px;
+  grid-template-areas: "name val act";
+  gap: var(--spacing-space-300);
+  align-items: center;
+  padding: var(--spacing-space-200) 0;
+}
+
+/* Every row has a line above it, the first one included. */
+.run-prow {
+  border-top: var(--border-width-100) solid var(--color-border-neutral-secondary);
+}
+
+.run-pnamecell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-200);
+  min-width: 0;
+  grid-area: name;
+}
+
+.run-pact {
+  display: flex;
+  justify-content: flex-end;
+  grid-area: act;
+}
+
+.run-prow:has(.run-pval:empty) {
+  grid-template-areas: "name name act";
+}
+
+.run-pval {
+  grid-area: val;
+}
+
+.run-pval:empty {
+  display: none;
+}
+
+.run-pname {
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-primary);
+  overflow-wrap: anywhere;
+}
+
+.run-dotwrap {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.run-dot {
+  display: inline-block;
+  width: var(--spacing-space-200);
+  height: var(--spacing-space-200);
+  border-radius: 50%;
+  flex: none;
+}
+
+.run-dot.is-on {
+  background-color: var(--color-fill-success-primary);
+}
+
+.run-dot.is-off {
+  background-color: var(--color-fill-neutral-primary);
+}
+
+.run-dev [class*="styles_tags"] {
+  display: contents;
+}
+
+.run-dev [class*="styles_tagSearchInput"] {
+  flex: 1 1 64px;
+  min-width: 64px;
+  order: 0;
+}
+
+.run-dev [class*="styles_field"][class*="withTags"] {
+  align-content: flex-start;
+  max-height: calc(
+    3.5 * var(--tag-row-height) + 3 * var(--tag-row-gap) + 2 * var(--spacing-space-150) + 2 * var(--border-width-100)
+  );
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.run-dev [class*="styles_field"][class*="withTags"]:hover {
+  scrollbar-color: var(--color-border-neutral-secondary) transparent;
+}

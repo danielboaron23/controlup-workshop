@@ -1,0 +1,30 @@
+/* Global rules. Everything visual comes from Pulse tokens (the --color-*, --spacing-*,
+   --font-*, --border-* variables defined by @cu/ui-kit/styles.css). */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+html,
+body {
+  overflow: hidden;
+}
+
+/* <body> gets this class from usePulseDocument (src/shell/theme.ts). */
+.app-root {
+  background: var(--color-fill-surface-tertiary);
+  color: var(--color-text-standard-primary);
+  font: var(--font-text-body-medium-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pulse renders menus, popovers and modals into a container at the end of <body>. */
+body > [class*='uiKitPortalContainer'] {
+  z-index: 1000;
+}
+
+[role='tooltip' i] {
+  transition: none !important;
+}

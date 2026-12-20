@@ -1,0 +1,234 @@
+/* Layout for the Storybook pages themselves. Not used by the app. */
+
+/* The app locks page scrolling (it scrolls inside its own panes). Story pages scroll normally. */
+html,
+body {
+  overflow: auto;
+  height: auto;
+}
+
+.sb-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-900);
+  max-width: 1200px;
+  color: var(--color-text-standard-primary);
+}
+
+.sb-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-200);
+}
+
+.sb-title {
+  margin: 0;
+  font: var(--font-heading-2);
+}
+
+.sb-lead {
+  margin: 0;
+  max-width: 760px;
+  font: var(--font-text-body-large-thin);
+  color: var(--color-text-standard-secondary);
+}
+
+.sb-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-400);
+}
+
+.sb-section-title {
+  margin: 0;
+  font: var(--font-heading-4);
+}
+
+.sb-note {
+  margin: 0;
+  max-width: 760px;
+  font: var(--font-text-body-medium-thin);
+  color: var(--color-text-standard-secondary);
+}
+
+.sb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-space-400);
+}
+
+.sb-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-space-300);
+}
+
+/* Children as wide as the stack, for fields and other things that should fill it. */
+.sb-stretch,
+.sb-field .sb-stack {
+  align-items: stretch;
+}
+
+.sb-label {
+  font: var(--font-text-body-small-normal);
+  color: var(--color-text-standard-secondary);
+}
+
+.sb-code {
+  font: var(--font-text-body-small-normal);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--color-text-standard-secondary);
+  overflow-wrap: anywhere;
+}
+
+.sb-card {
+  background: var(--color-fill-surface-primary);
+  border: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  border-radius: var(--border-radius-300);
+}
+
+.sb-pad {
+  padding: var(--spacing-space-600);
+}
+
+.sb-field {
+  width: 320px;
+}
+
+/* A grid of labelled cells: variants across, sizes down. */
+.sb-matrix {
+  display: grid;
+  gap: var(--spacing-space-300) var(--spacing-space-600);
+  align-items: center;
+  justify-items: start;
+}
+
+/* --- Foundations --- */
+.sb-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--spacing-space-300);
+}
+
+.sb-swatch {
+  overflow: hidden;
+}
+
+.sb-swatch-color {
+  height: 56px;
+  border-bottom: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  /* A checkerboard, so transparent colors read as transparent. */
+  background-image: linear-gradient(45deg, #8882 25%, transparent 25% 75%, #8882 75%), linear-gradient(45deg, #8882 25%, transparent 25% 75%, #8882 75%);
+  background-size: 12px 12px;
+  background-position:
+    0 0,
+    6px 6px;
+}
+
+.sb-swatch-color > span {
+  display: block;
+  height: 100%;
+}
+
+.sb-swatch-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-50);
+  padding: var(--spacing-space-200) var(--spacing-space-300);
+}
+
+.sb-swatch-name {
+  font: var(--font-text-body-small-bold);
+  overflow-wrap: anywhere;
+}
+
+.sb-type-row {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: var(--spacing-space-600);
+  align-items: baseline;
+  padding: var(--spacing-space-300) 0;
+  border-top: var(--border-width-100) solid var(--color-border-neutral-secondary);
+}
+
+.sb-scale-row {
+  display: grid;
+  grid-template-columns: 220px 80px 1fr;
+  gap: var(--spacing-space-400);
+  align-items: center;
+  padding: var(--spacing-space-150) 0;
+}
+
+.sb-scale-bar {
+  height: var(--spacing-space-400);
+  background: var(--color-fill-standard-primary);
+  border-radius: var(--border-radius-100);
+}
+
+.sb-tile {
+  width: 120px;
+  height: 80px;
+  background: var(--color-fill-surface-primary);
+}
+
+.sb-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: var(--spacing-space-200);
+}
+
+.sb-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-space-200);
+  padding: var(--spacing-space-300) var(--spacing-space-100);
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--border-radius-300);
+}
+
+.sb-icon:hover {
+  background: var(--color-fill-neutral-tertiary-hover);
+}
+
+.sb-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.sb-icon span {
+  font: var(--font-text-body-tiny-normal);
+  color: var(--color-text-standard-secondary);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* --- Screens: the story frame is the browser window --- */
+.sb-screen {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--font-text-body-medium-thin);
+}
+
+.sb-table th,
+.sb-table td {
+  padding: var(--spacing-space-200) var(--spacing-space-300);
+  border-bottom: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sb-table th {
+  font: var(--font-text-body-small-bold);
+  color: var(--color-text-standard-secondary);
+}

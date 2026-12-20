@@ -1,0 +1,41 @@
+/* Read-only script source with line numbers and syntax colours. */
+.code-line {
+  display: flex;
+  gap: var(--spacing-space-400);
+  padding: 0 var(--spacing-space-400);
+}
+
+.code-line-number {
+  flex: none;
+  width: 3ch;
+  text-align: right;
+  color: var(--color-text-standard-secondary);
+  user-select: none;
+}
+
+.code-line-source {
+  white-space: pre;
+  min-height: 1.6em;
+  color: var(--color-text-standard-primary);
+}
+
+/* Syntax colours: comment, string / command, variable, type / parameter / number. */
+.tk-com {
+  color: var(--color-text-standard-secondary);
+  font-style: italic;
+}
+
+.tk-str,
+.tk-cmd {
+  color: var(--color-text-success);
+}
+
+.tk-var {
+  color: var(--color-text-link);
+}
+
+.tk-type,
+.tk-par,
+.tk-num {
+  color: var(--color-text-warning);
+}

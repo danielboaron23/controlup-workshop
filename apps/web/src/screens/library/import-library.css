@@ -1,0 +1,198 @@
+/* The "Import from ControlUp library" dialog: a list on the left, a preview on the right. */
+
+[role="dialog"]:has(.imp-layout) {
+  --imp-left: 370px;
+  --imp-col: 560px;
+  --modal-width: min(
+    calc(var(--imp-left) + var(--imp-col) + var(--spacing-space-500) + 2 * var(--spacing-space-400)),
+    calc(100vw - 48px)
+  );
+  --modal-min-width: 0px;
+  --modal-max-width: calc(100vw - 48px);
+  --modal-min-height: 0px;
+  --modal-max-height: none;
+  height: min(720px, calc(100vh - 48px));
+}
+
+[role="dialog"]:has(.imp-layout) [class*="styles_body"] {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.imp-layout {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--imp-left) minmax(0, 1fr);
+  gap: var(--spacing-space-500);
+}
+
+.imp-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-300);
+  min-height: 0;
+  min-width: 0;
+}
+
+.imp-left input::placeholder {
+  color: var(--color-text-standard-secondary);
+  opacity: 1;
+}
+
+.imp-empty {
+  padding: var(--spacing-space-300);
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-secondary);
+}
+
+.imp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  gap: var(--spacing-space-50);
+  min-height: 0;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.imp-search {
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  padding: calc(2 * var(--border-width-100));
+  margin: calc(-2 * var(--border-width-100));
+}
+
+.imp-list:hover,
+.imp-pv:hover,
+.imp-code:hover {
+  scrollbar-color: var(--color-border-neutral-secondary) transparent;
+}
+
+.imp-list li {
+  flex: none;
+  height: calc(var(--spacing-space-800) + var(--spacing-space-400));
+  min-height: calc(var(--spacing-space-800) + var(--spacing-space-400));
+}
+
+.imp-list [data-test-id$=".item.imp-selected"] {
+  background-color: var(--color-fill-neutral-tertiary-hover) !important;
+}
+
+.imp-pv {
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-400);
+  padding: var(--spacing-space-400);
+  border-radius: var(--border-radius-400);
+  background: var(--color-fill-surface-secondary);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+@keyframes imp-pv-end {
+  0%,
+  99% {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  100% {
+    border-bottom-left-radius: var(--border-radius-400);
+    border-bottom-right-radius: var(--border-radius-400);
+  }
+}
+
+.imp-pv-title {
+  margin: 0;
+  font: var(--font-heading-4);
+  color: var(--color-text-standard-primary);
+}
+
+.imp-span2 {
+  grid-column: 1 / -1;
+}
+
+.imp-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-space-400);
+}
+
+.imp-f {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-100);
+  min-width: 0;
+}
+
+.imp-k {
+  font: var(--font-text-body-small-bold);
+  color: var(--color-text-standard-primary);
+}
+
+.imp-v {
+  font: var(--font-text-body-small-thin);
+  color: var(--color-text-standard-primary);
+  overflow-wrap: anywhere;
+}
+
+.imp-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-space-200);
+}
+
+.imp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-space-100);
+}
+
+.imp-params {
+  display: flex;
+  flex-direction: column;
+}
+
+.imp-param {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-space-300);
+  align-items: center;
+  padding: var(--spacing-space-200) 0;
+  border-top: var(--border-width-100) solid var(--color-border-neutral-secondary);
+}
+
+.imp-param-name {
+  font: var(--font-text-body-small-thin);
+  color: var(--color-text-standard-primary);
+}
+
+.imp-param .imp-v {
+  font: var(--font-text-body-medium-normal);
+}
+
+.imp-code {
+  max-height: 300px;
+  overflow: auto;
+  padding: var(--spacing-space-300) 0;
+  border: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  border-radius: var(--border-radius-300);
+  background: var(--color-fill-surface-primary);
+  font: var(--font-text-body-small-normal);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}

@@ -1,0 +1,11 @@
+/* The app's own adjustments to the AI Assistant panel (the design turns the glow off). */
+.ai-wrap > .ai,
+.ai-wrap:not([data-pos='sidebar']) > .ai {
+  background: var(--color-fill-surface-primary) !important;
+}
+
+.ai > .ai-glow,
+.ai > .ai-glow-top,
+.ai > .ai-trail {
+  display: none !important;
+}

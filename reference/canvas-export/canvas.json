@@ -1,0 +1,132 @@
+{
+  "artboards": [
+    {
+      "file": "Main-f3ry.dc.html",
+      "x": -102,
+      "y": -3470,
+      "w": 1920,
+      "h": 1080,
+      "title": "Library/scripts copy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Main-uld7-djdt.dc.html",
+      "x": 4356,
+      "y": -3470,
+      "w": 1920,
+      "h": 1080,
+      "title": "Library/scripts - empty copy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Main-Delete-Confirm-lkof.dc.html",
+      "x": 2127,
+      "y": -3470,
+      "w": 1920,
+      "h": 1080,
+      "title": "Library/scripts - delete confirmation copy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Main-Run-Panel-eq2c-gyz9.dc.html",
+      "x": -102,
+      "y": -1863,
+      "w": 1920,
+      "h": 1080,
+      "title": "Library/scripts - run side panel copy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Main-Import-Library-k7x2.dc.html",
+      "x": 6585,
+      "y": -3470,
+      "w": 1920,
+      "h": 1080,
+      "title": "Library/scripts - import from ControlUp library",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "New-Script-855z-2ngh.dc.html",
+      "x": -102,
+      "y": -261,
+      "w": 1920,
+      "h": 1080,
+      "title": "New script centered layout copy",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "note-q0cfpu",
+      "x": -101,
+      "y": -3691,
+      "w": 1920,
+      "text": "✅  Ready for dev",
+      "size": 72,
+      "color": "green",
+      "fill": "green"
+    },
+    {
+      "id": "note-9je2tk",
+      "x": 2127,
+      "y": -3691,
+      "w": 1920,
+      "text": "✅  Ready for dev",
+      "size": 72,
+      "color": "green",
+      "fill": "green"
+    },
+    {
+      "id": "note-wben06",
+      "x": 4355,
+      "y": -3691,
+      "w": 1920,
+      "text": "✅  Ready for dev",
+      "size": 72,
+      "color": "green",
+      "fill": "green"
+    },
+    {
+      "id": "note-0fzdp9",
+      "x": -102,
+      "y": -2084,
+      "w": 1920,
+      "text": "Not final",
+      "size": 72,
+      "color": "red",
+      "fill": "red"
+    },
+    {
+      "id": "note-rxipzi",
+      "x": -102,
+      "y": -487,
+      "w": 1920,
+      "text": "Not final",
+      "size": 72,
+      "color": "red",
+      "fill": "red"
+    },
+    {
+      "id": "note-3ntke9",
+      "x": 6583,
+      "y": -3691,
+      "w": 1920,
+      "text": "✅  Ready for dev",
+      "size": 72,
+      "color": "green",
+      "fill": "green"
+    }
+  ],
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Tal screens"
+    }
+  ]
+}

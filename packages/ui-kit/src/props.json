@@ -1,0 +1,5940 @@
+{
+ "exports": [
+  "Accordion",
+  "ActionBar",
+  "ActionBarVariant",
+  "AIInsightsButton",
+  "AIInsightsIcon",
+  "Alert",
+  "AROUND_NULL_SUFFIX",
+  "AvailabilityTag",
+  "AXIS_CATEGORY",
+  "AXIS_NUMBER",
+  "Banner",
+  "Bar",
+  "BarChart",
+  "barChartDefaultSettings",
+  "BarStats",
+  "BarWithText",
+  "BaseCard",
+  "BaseColumnPicker",
+  "BOTTOM",
+  "Brand",
+  "BrandProvider",
+  "Breadcrumbs",
+  "Button",
+  "ButtonCheckboxMultiSelect",
+  "ButtonGroup",
+  "ButtonSelect",
+  "Card",
+  "CENTER",
+  "CHART_COLOR_AQUA",
+  "CHART_COLOR_BLUE",
+  "CHART_COLOR_BLUE_BAR",
+  "CHART_COLOR_BLUE_BAR_HOVER",
+  "CHART_COLOR_BLUE_D",
+  "CHART_COLOR_GRAY",
+  "CHART_COLOR_GREEN",
+  "CHART_COLOR_GREEN_D",
+  "CHART_COLOR_ORANGE",
+  "CHART_COLOR_ORANGE_D",
+  "CHART_COLOR_PALETTE",
+  "CHART_COLOR_PINK",
+  "CHART_COLOR_PURPLE",
+  "CHART_COLOR_PURPLE_D",
+  "CHART_COLOR_RED",
+  "CHART_NO_DATA_VALUE",
+  "ChartBody",
+  "ChartContainer",
+  "ChartInfo",
+  "ChartTitle",
+  "Checkbox",
+  "CheckboxesTreeSelect",
+  "CheckboxValue",
+  "Chips",
+  "ClickableDot",
+  "ColorMode",
+  "ColorPickerDropdown",
+  "ColorSelect",
+  "ColorTag",
+  "ColumnPicker",
+  "CompanyLogo",
+  "ComposedChart",
+  "ComposedStats",
+  "ConfirmationModal",
+  "CONTAINER_SIZE",
+  "CONTENT_ROW_HEIGHT",
+  "ControlPosition",
+  "CostSavingsWidget",
+  "CountryFlag",
+  "createDefaultSelectAllBehavior",
+  "CURSOR_FOLLOW_EVENT",
+  "CursorFollow",
+  "cursorFollowEventEmitter",
+  "CursorFollowProvider",
+  "Dashboard",
+  "DATA_TEST_ID_ATTRIBUTE",
+  "DatePicker",
+  "DatePickerPredefinedOptions",
+  "DatePickerPredefinedOptionsTags",
+  "DEFAULT_COLORS",
+  "DefaultMarker",
+  "defaultPredefinedOptions",
+  "Drawer",
+  "Dropdown",
+  "DynamicOptionsSegments",
+  "END_ANGLE",
+  "EndDateStrategy",
+  "ErrorPage",
+  "EventEmitter",
+  "FileTransferList",
+  "FileUploadCompact",
+  "FileUploadFull",
+  "FileUploadImage",
+  "filledPalette",
+  "Filter",
+  "FilterChip",
+  "FilterChips",
+  "FilterInputTypes",
+  "FilterLogicalOperators",
+  "FilterOperators",
+  "FiltersDropdown",
+  "FilterTypes",
+  "FlatCheckboxesSelect",
+  "FlatTagsMultiSelect",
+  "format",
+  "Gantt",
+  "GanttNamespace",
+  "GaugeSingleStatWidget",
+  "getColor",
+  "getDataAttributes",
+  "getDefaultOption",
+  "getFocusableByPosition",
+  "getFocusableElement",
+  "getLastPeriod",
+  "Granularity",
+  "GRID_STROKE_DASH_ARRAY",
+  "HORIZONTAL_LAYOUT",
+  "HorizontalScrollContainer",
+  "HoverTooltip",
+  "IconButton",
+  "Icons",
+  "Input",
+  "InsightsWidget",
+  "isActivationKey",
+  "Item",
+  "LabeledHoverTooltip",
+  "LINE_STROKE_DASH_ARRAY",
+  "ListWidget",
+  "Loading",
+  "LoadingInline",
+  "lowerCaseAmPm",
+  "MaintenanceModal",
+  "Map",
+  "MeasurementType",
+  "Menu",
+  "mergeRefs",
+  "MicroFrontendNavHeader",
+  "MIDDLE",
+  "MILLISECONDS_IN_SECOND",
+  "Modal",
+  "MultiFilters",
+  "MultiFiltersViewType",
+  "MultiInput",
+  "MultiSelectConstructor",
+  "MultiStatWidget",
+  "NavHeader",
+  "NO_DATA",
+  "NoLicenseModal",
+  "Onboarding",
+  "operatorToLabel",
+  "OverlayingModal",
+  "PercentageTooltip",
+  "PieChart",
+  "Popover",
+  "Portal",
+  "PredefinedPeriodSelectStrategy",
+  "PRESERVE_START_END",
+  "ProductivityRange",
+  "ProgressBar",
+  "ProgressBarPercentageStatWidget",
+  "PULSE_MAP_STYLE_NAMES",
+  "PULSE_MAP_STYLES",
+  "PulseAlert",
+  "PulseAreaChart",
+  "PulseAvatar",
+  "PulseBadge",
+  "PulseBadgeIcon",
+  "PulseBadgeNumber",
+  "PulseBarChart",
+  "PulseBarChartVariant",
+  "PulseButton",
+  "PulseButtonSelect",
+  "PulseChartXAxisAnnotationColorPreset",
+  "PulseChartXAxisAnnotationPopover",
+  "PulseCheckbox",
+  "PulseColumnPicker",
+  "PulseDefaultSelect",
+  "PulseDonutChart",
+  "PulseGaugeChart",
+  "PulseIconButton",
+  "PulseInput",
+  "PulseLabelOverflowBehavior",
+  "PulseLegendPosition",
+  "PulseLineChart",
+  "PulseMap",
+  "PulseMapLegendLayout",
+  "PulseMapLegendPosition",
+  "PulseMapLegendSwatchVariant",
+  "PulseModal",
+  "PulsePagination",
+  "PulsePopover",
+  "PulseProgressBar",
+  "PulseProgressBarLayout",
+  "PulseRadialProgress",
+  "PulseRadioInput",
+  "PulseSegmentedBar",
+  "PulseSidePanel",
+  "PulseSkeleton",
+  "PulseSwitch",
+  "PulseTabs",
+  "PulseTag",
+  "PulseTextarea",
+  "PulseTextButtonSelect",
+  "PulseTimelineBar",
+  "RadialChart",
+  "RadioButtons",
+  "RadioGroup",
+  "RadioInput",
+  "RadioInputs",
+  "Range",
+  "RECHART_TOOLTIP_ZINDEX",
+  "RefreshControl",
+  "removeDoublesFromArrayOfPrimitives",
+  "renderPulseChartIconStaticMarkup",
+  "renderPulseXAxisAnnotationIconStaticMarkup",
+  "resolvePrimitiveToken",
+  "resolveSemanticToken",
+  "resolveTestId",
+  "RoiChart",
+  "ScatterChart",
+  "Search",
+  "SearchInput",
+  "SegmentedControl",
+  "SelectConstructor",
+  "SeverityTag",
+  "SideNav",
+  "SingleStatWidget",
+  "sparkLineDefaultSettings",
+  "SparkLineStatWidget",
+  "Spinner",
+  "StackedRadialChart",
+  "START_ANGLE",
+  "StartTrialPage",
+  "StatListWidget",
+  "Stepper",
+  "StepperNamespace",
+  "STRESS_COLOR_VARS",
+  "STROKE_COLOR",
+  "Submenu",
+  "Switcher",
+  "SwitcherIndicator",
+  "Table",
+  "TableTypes",
+  "Tabs",
+  "Tag",
+  "TagNamespace",
+  "TagOverflowPopover",
+  "TagsInputCheckboxMultiSelect",
+  "testId",
+  "Text",
+  "Textarea",
+  "TextButton",
+  "TextSelect",
+  "TextSlider",
+  "Theme",
+  "Timeline",
+  "TimeSelect",
+  "TinyBarChart",
+  "TinyLineChart",
+  "toCssColor",
+  "Toggle",
+  "ToggleGroup",
+  "ToggleTabs",
+  "TooltipLayout",
+  "TOP",
+  "toTestIdSegment",
+  "TreeCheckboxMultiSelect",
+  "TreeSelect",
+  "TreeTextSelect",
+  "TrendDirection",
+  "TrendIndicator",
+  "TrendSentiment",
+  "TrendSize",
+  "TrendTag",
+  "UiKitProvider",
+  "uiKitWrapperClassName",
+  "useAutoFocus",
+  "useBrand",
+  "useChartZoom",
+  "useClickOutside",
+  "useControlledPagination",
+  "useCursorFollow",
+  "useCustomPopover",
+  "useFiltersDropdown",
+  "useFocus",
+  "useFocusTrap",
+  "useKeyboard",
+  "useMapMarkerProps",
+  "useMapTheme",
+  "useOverflowCount",
+  "useOverlayAccessibility",
+  "usePortalContainer",
+  "useRAF",
+  "useResizeObserver",
+  "useRestoreFocus",
+  "useScopedKeyboard",
+  "useScrollHandlerWithCallback",
+  "useTheme",
+  "useTruncateText",
+  "useUncontrolledPagination",
+  "useWindowResizeHandler",
+  "useWindowResizeHandlerWithCallback",
+  "varToColorName",
+  "VERTICAL_LAYOUT",
+  "WidgetGraphType",
+  "WidgetLayout",
+  "WidgetsLayout",
+  "WidgetsLayoutType",
+  "Wizard",
+  "WizardSteps",
+  "XAxisMode",
+  "YAXIS_HIGHT"
+ ],
+ "icons": [
+  "AAgentControl",
+  "AArrowDown",
+  "AArrowUp",
+  "ActiveMins",
+  "Activity",
+  "ACVDAManag",
+  "AGroupPolicy",
+  "AHorizonMan",
+  "AHorizonManag",
+  "AIInsights",
+  "ALargeSmall",
+  "AlertBell",
+  "AllEnvironment",
+  "ALogonAnalysis",
+  "ANetworkAnalysis",
+  "Anvil",
+  "AnvilFilled",
+  "APowerManag",
+  "Apps",
+  "AppsFilled",
+  "ArrowBack",
+  "ArrowDown",
+  "ArrowDownLucide",
+  "ArrowDownNarrowWideLucide",
+  "ArrowForward",
+  "ArrowLeft",
+  "ArrowLeftLucide",
+  "ArrowRight",
+  "ArrowRightLoader",
+  "ArrowRightLucide",
+  "ArrowTiltedDown",
+  "ArrowTiltedUp",
+  "ArrowTop",
+  "ArrowUpLucide",
+  "ArrowUpRight",
+  "ASystemHealth",
+  "AuditItem",
+  "AuditItemFilled",
+  "AUserEnv",
+  "AutomatedReports",
+  "AvdDetails",
+  "AvdEuc",
+  "Aws",
+  "Ban",
+  "BanknoteArrowUp",
+  "Blend",
+  "Bold",
+  "Bookmark",
+  "BookOpen",
+  "BotMessageSquare",
+  "BrainCircuit",
+  "Brokers",
+  "Building",
+  "Calendar",
+  "Calendar1",
+  "Camera",
+  "CaretDown",
+  "CaretUp",
+  "Cast",
+  "Centos",
+  "Certificate",
+  "ChartArea",
+  "ChartBarBig",
+  "ChartColumnBig",
+  "ChartMetric",
+  "ChatbotAvatar",
+  "ChatbotAvatarOutlined",
+  "ChatBubbleV1",
+  "ChatBubbleV2",
+  "ChatWithCheck",
+  "Check",
+  "CheckboxBlank",
+  "CheckboxIndeterminate",
+  "CheckboxSelected",
+  "CheckFilled",
+  "CheckLucide",
+  "CheckmarkBold",
+  "ChevronDown",
+  "ChevronLeft",
+  "ChevronRight",
+  "ChevronUp",
+  "CircleAlert",
+  "CircleAlertLucide",
+  "CircleCheckLucide",
+  "CircleQuestionMark",
+  "CircleStop",
+  "ClientMetric",
+  "Clock",
+  "ClockAlert",
+  "ClockLucide",
+  "Cloned",
+  "Close",
+  "CloseBold",
+  "CloseFilled",
+  "Cloud",
+  "CloudAlert",
+  "CloudEuc",
+  "CloudEucFilled",
+  "CloudFog",
+  "CloudLucide",
+  "CloudUpload",
+  "Cluster",
+  "Code",
+  "CodeXml",
+  "Coffee",
+  "ColumnDefaultWidth",
+  "Columns",
+  "Columns3",
+  "ColumnWide",
+  "CommentSmile",
+  "CommunityActions",
+  "CompanyLogo",
+  "CompanyShortLogo",
+  "Computer",
+  "Configuration",
+  "ConnectionServer",
+  "ContextualNavigation",
+  "Controlup",
+  "Copy",
+  "CornerDownRight",
+  "Cuboid",
+  "CUlogo",
+  "CursorFollow",
+  "Dashboard",
+  "DashboardFilled",
+  "DashboardsService",
+  "DashboardsServiceFilled",
+  "Database",
+  "Datacenters",
+  "Datastores",
+  "DeliveryGroups",
+  "DesktopPools",
+  "Desktops",
+  "Devices",
+  "DevicesFilled",
+  "Discovery",
+  "Disk",
+  "DotsVertical",
+  "Download",
+  "Drag",
+  "Duplicate",
+  "Edit",
+  "ElectricPlug",
+  "Ellipsis",
+  "EllipsisVertical",
+  "Employee",
+  "EmployeeFilled",
+  "EmployeeHeart",
+  "EmployeeSentimentService",
+  "EmployeeSentimentServiceFilled",
+  "EmployeeSettings",
+  "EmployeesService",
+  "EmployeesServiceFilled",
+  "Endpoint",
+  "EndpointFilled",
+  "EndpointOutlined",
+  "EngageDX",
+  "EngageDxFilled",
+  "Eraser",
+  "Euc",
+  "Euc2",
+  "Exclamation",
+  "ExitFullScreen",
+  "Expand",
+  "Export",
+  "ExternalLink",
+  "Eye",
+  "Factory",
+  "Farm",
+  "Farms",
+  "File",
+  "FileBracesCorner",
+  "FileChartColumnIncreasing",
+  "FileChartLine",
+  "FileClock",
+  "FileCode",
+  "FileCog",
+  "FileJson",
+  "FilePen",
+  "FileServers",
+  "FileSpreadsheet",
+  "Filter",
+  "FocusOff",
+  "FocusOn",
+  "Folder",
+  "FolderPlus",
+  "Folders",
+  "FolderSearch",
+  "FolderTree",
+  "Forbidden",
+  "Foundry",
+  "FullScreen",
+  "Funnel",
+  "Gantt",
+  "Gateways",
+  "Geoposition",
+  "GitBranch",
+  "GitCompare",
+  "Globe",
+  "GraphNodes",
+  "Grid2x2Plus",
+  "GridRound",
+  "GridView",
+  "GridView2",
+  "GripVertical",
+  "Group",
+  "Groups",
+  "Guardian",
+  "GuardianFilled",
+  "HalfScreen",
+  "Hamburger",
+  "HardDrive",
+  "HardDriveDownload",
+  "Headphones",
+  "HeadphonesLucide",
+  "Headset",
+  "Hide",
+  "Hipervisors",
+  "HistoricalReporting",
+  "History",
+  "HorizonEnvironment",
+  "HostPools",
+  "Hosts",
+  "Hourglass",
+  "House",
+  "Image",
+  "Import",
+  "Incidents",
+  "IncidentsFilled",
+  "Info",
+  "Informational",
+  "Informational1",
+  "InsideFarm",
+  "InstanceUrl",
+  "InviteUser",
+  "IpAddresses",
+  "Isp",
+  "Italic",
+  "KbdEnter",
+  "KbdEsc",
+  "KbdMove",
+  "KeyRound",
+  "LampIcon",
+  "LaodingCu",
+  "Laptop",
+  "Layers",
+  "LayoutGrid",
+  "LayoutTemplate",
+  "LdapIntegration1",
+  "LegendArrowLeft",
+  "LegendArrowRight",
+  "LightBulb",
+  "Link",
+  "Link2",
+  "Linux",
+  "LinuxFolder",
+  "List",
+  "ListCheck",
+  "ListChecks",
+  "ListFilter",
+  "ListRestart",
+  "LoadBalanancers",
+  "LoaderCircle",
+  "Locate",
+  "Location",
+  "LocationCluster",
+  "Lock",
+  "Lock1",
+  "LockKeyhole",
+  "LockLucide",
+  "LogIn",
+  "LogOut",
+  "Logs",
+  "Logs1",
+  "Machine",
+  "MachineLocalTime",
+  "Machines",
+  "Maintenance",
+  "Maintenance1",
+  "Manufacturer",
+  "Map",
+  "MapPin",
+  "Memory",
+  "MeshDX",
+  "MeshDXFilled",
+  "MessageCircleHeart",
+  "MessageCircleMore",
+  "MessageSquare",
+  "MessageSquareHeart",
+  "MessagesSquare",
+  "MicrosoftTeams",
+  "Minus",
+  "MinusInCircle",
+  "MinusLucide",
+  "Monitor",
+  "MonitorLucide",
+  "MonitorMetrics",
+  "MonitorPlay",
+  "MonitorSmartphone",
+  "MonitorSmartphoneHorizontal",
+  "Moon",
+  "Move",
+  "NavigationArrow",
+  "NetscalerApp",
+  "NetScalers",
+  "Network",
+  "Networks",
+  "NetworksFilled",
+  "NoDataChart",
+  "Notification",
+  "Nutanix",
+  "OperatingSystemApple",
+  "OperatingSystemChrome",
+  "OperatingSystemWin",
+  "Override",
+  "PanelRight",
+  "Pause",
+  "Pdf",
+  "Pencil",
+  "PencilOff",
+  "Performance",
+  "Pin",
+  "PinLucide",
+  "Play",
+  "PlayLucide",
+  "Plus",
+  "PlusLucide",
+  "Pod",
+  "Polygon",
+  "Power",
+  "PowerOff",
+  "Private",
+  "Processes",
+  "PublishedApps",
+  "PulseAi",
+  "Qqq",
+  "Redo2",
+  "Refresh",
+  "RefreshCcw",
+  "RefreshCw",
+  "RefreshTime24H",
+  "RefreshTime4H",
+  "RemoteControl",
+  "RemoteShell",
+  "ReportHistory",
+  "Reports",
+  "ReportsFilled",
+  "Rgroups",
+  "Rocket",
+  "Roi",
+  "Roles",
+  "RotateCcw",
+  "Route",
+  "Router",
+  "RowComfortable",
+  "RowCompact",
+  "RowDefault",
+  "Rubber",
+  "Saml",
+  "Save",
+  "SaveLucide",
+  "ScreenCloud",
+  "ScreenShare",
+  "ScreenShareLucide",
+  "Search",
+  "SearchBold",
+  "SearchLucide",
+  "SearchX",
+  "SearchXV2",
+  "SelectDrag",
+  "Send",
+  "Sentiment",
+  "SentimentFilled",
+  "SessionTimeout",
+  "Settings",
+  "Settings2",
+  "SettingsFilled",
+  "SettingsLucide",
+  "SettingsResend",
+  "Share",
+  "Share2",
+  "Shared",
+  "Shield",
+  "ShieldFilled",
+  "ShieldHalf",
+  "ShieldLucide",
+  "ShieldNew",
+  "ShieldNewFilled",
+  "Show",
+  "SingLedeliveryGroup",
+  "SingleDot",
+  "SlidersHorizontal",
+  "Smile",
+  "SmileyHappy",
+  "SmileyMeh",
+  "SmileySad",
+  "Sort",
+  "Sparkles",
+  "Sparks",
+  "SparksOutlined",
+  "Splunk",
+  "SquareArrowOutUpRight",
+  "SquareTerminal",
+  "Star",
+  "StartWizard",
+  "Status",
+  "Subscriptios",
+  "Success",
+  "Sun",
+  "SyntheticMonitoring",
+  "SyntheticMonitoringFilled",
+  "Tag",
+  "ThumbsUp",
+  "ToolCase",
+  "Transfer",
+  "Trash2",
+  "TrashBin",
+  "TreeArrowLeft",
+  "TreeArrowRight",
+  "TrendingDown",
+  "TrendingUp",
+  "TriangleAlert",
+  "TriangleAlertLucide",
+  "TvModeOff",
+  "TvModeOn",
+  "Type",
+  "Ucc",
+  "UCCmic",
+  "UCCmicFilled",
+  "Underline",
+  "Undo",
+  "Undo2",
+  "User",
+  "UserAccount",
+  "UserEdit",
+  "UserFilled",
+  "UserLucide",
+  "UserNoData",
+  "UserNoDataFilled",
+  "Users",
+  "UserSessions",
+  "UsersRound",
+  "UserX",
+  "Video",
+  "VideoWave",
+  "ViewList",
+  "ViewThumbnails",
+  "VirtualServer",
+  "Vsan",
+  "Vsphere",
+  "Warning",
+  "Wifi",
+  "WindowsDevice",
+  "Wired",
+  "Workflows",
+  "WorkflowsFilled",
+  "X",
+  "XdSites",
+  "Xendesktop",
+  "Xenserver",
+  "ZapLucide",
+  "ZoomIndicator",
+  "ZoomOut"
+ ],
+ "props": {
+  "Accordion.Header": [
+   {
+    "name": "chevronPosition",
+    "default": "end"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "prefix"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "subtitle"
+   },
+   {
+    "name": "suffix"
+   },
+   {
+    "name": "title"
+   }
+  ],
+  "Accordion.Item": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "value"
+   }
+  ],
+  "Accordion.Panel": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "keepMounted"
+   },
+   {
+    "name": "reference"
+   }
+  ],
+  "Accordion.Root": [
+   {
+    "name": "bordered"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "multiple"
+   },
+   {
+    "name": "onValueChange"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "value"
+   }
+  ],
+  "ActionBar": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "variant"
+   }
+  ],
+  "ActionBar.Separator": [],
+  "ActionBar.Button": [
+   {
+    "name": "aria-label"
+   },
+   {
+    "name": "dataTestId"
+   }
+  ],
+  "AIInsightsButton": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "isLoading"
+   }
+  ],
+  "AIInsightsIcon": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "shine",
+    "default": true
+   }
+  ],
+  "Alert": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "subTitle"
+   },
+   {
+    "name": "variant",
+    "default": "informal"
+   },
+   {
+    "name": "size",
+    "default": "lg"
+   },
+   {
+    "name": "horizontal"
+   },
+   {
+    "name": "onClose"
+   },
+   {
+    "name": "closeAriaLabel",
+    "default": "Dismiss"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "live"
+   },
+   {
+    "name": "announcement"
+   }
+  ],
+  "AvailabilityTag": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "pallet"
+   },
+   {
+    "name": "level"
+   },
+   {
+    "name": "useColorForText",
+    "default": true
+   }
+  ],
+  "Banner": [
+   {
+    "name": "variant",
+    "default": "informal"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "onClose"
+   },
+   {
+    "name": "closeButtonAriaLabel",
+    "default": "Close"
+   },
+   {
+    "name": "noPopovers"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "live"
+   },
+   {
+    "name": "announcement"
+   }
+  ],
+  "Banner.Title": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "Banner.SubTitle": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "Banner.Button": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "Banner.Link": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "href"
+   },
+   {
+    "name": "rel"
+   },
+   {
+    "name": "target"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "Bar": [
+   {
+    "name": "barClassName"
+   },
+   {
+    "name": "percentage"
+   },
+   {
+    "name": "assignedPercentage"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "severityColor"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "BarChart": [],
+  "BarStats": [
+   {
+    "name": "tooltipContent"
+   },
+   {
+    "name": "tooltipDisabled"
+   },
+   {
+    "name": "value"
+   }
+  ],
+  "BarWithText": [
+   {
+    "name": "containerClassName"
+   },
+   {
+    "name": "barClassName"
+   },
+   {
+    "name": "percentage"
+   },
+   {
+    "name": "assignedPercentage"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "containerReference"
+   },
+   {
+    "name": "text"
+   },
+   {
+    "name": "colorRanges"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "BaseCard.Body": [
+   {
+    "name": "dataTestId"
+   }
+  ],
+  "BaseCard.Footer": [
+   {
+    "name": "dataTestId"
+   }
+  ],
+  "BaseCard.Header": [
+   {
+    "name": "dataTestId"
+   }
+  ],
+  "BaseCard.Root": [
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "tabIndex"
+   }
+  ],
+  "BaseColumnPicker.Content": [
+   {
+    "name": "headerText"
+   },
+   {
+    "name": "onBack"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "role"
+   }
+  ],
+  "BaseColumnPicker.IconButtonTrigger": [
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "icon"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "variant",
+    "default": "standard-secondary"
+   }
+  ],
+  "BaseColumnPicker.Root": [],
+  "BrandProvider": [],
+  "Breadcrumbs.CollapsibleRoot": [
+   {
+    "name": "items"
+   }
+  ],
+  "Breadcrumbs.Item": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "current"
+   },
+   {
+    "name": "onClick"
+   }
+  ],
+  "Breadcrumbs.Root": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "reference"
+   }
+  ],
+  "Breadcrumbs.Separator": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   }
+  ],
+  "Button": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "iconLeft"
+   },
+   {
+    "name": "iconRight"
+   },
+   {
+    "name": "iconRightClassName"
+   },
+   {
+    "name": "id"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "pressed"
+   },
+   {
+    "name": "pressedClassName"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "type",
+    "default": "button"
+   },
+   {
+    "name": "variant",
+    "default": "primary-30"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "autoFocus"
+   },
+   {
+    "name": "loading",
+    "default": false
+   },
+   {
+    "name": "aria-label"
+   }
+  ],
+  "ButtonCheckboxMultiSelect": [],
+  "ButtonGroup.Item": [],
+  "ButtonGroup.Root": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "aria-label"
+   },
+   {
+    "name": "aria-labelledby"
+   }
+  ],
+  "ButtonSelect": [
+   {
+    "name": "variant",
+    "default": "primary-20"
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "loading",
+    "default": false
+   },
+   {
+    "name": "options"
+   },
+   {
+    "name": "getLabel"
+   },
+   {
+    "name": "getId"
+   },
+   {
+    "name": "selectedOption"
+   },
+   {
+    "name": "setSelectedOption"
+   },
+   {
+    "name": "LabelComponent"
+   },
+   {
+    "name": "buttonVariant"
+   },
+   {
+    "name": "placeholder"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "Card": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "footerContent"
+   },
+   {
+    "name": "headerClassName"
+   },
+   {
+    "name": "loading",
+    "default": false
+   },
+   {
+    "name": "prefixIcon"
+   },
+   {
+    "name": "prefixIconTooltip"
+   },
+   {
+    "name": "subtitleText"
+   },
+   {
+    "name": "suffixContent"
+   },
+   {
+    "name": "titleSuffix"
+   },
+   {
+    "name": "titleTag"
+   },
+   {
+    "name": "titleText"
+   },
+   {
+    "name": "truncateTitle"
+   }
+  ],
+  "ChartBody": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "onClick"
+   }
+  ],
+  "ChartContainer": [
+   {
+    "name": "innerRef"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "onHover"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "showStripes"
+   },
+   {
+    "name": "children"
+   }
+  ],
+  "ChartInfo": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "ChartTitle": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "icon"
+   },
+   {
+    "name": "note"
+   },
+   {
+    "name": "onIconClick"
+   },
+   {
+    "name": "titleIcon"
+   },
+   {
+    "name": "tooltip"
+   },
+   {
+    "name": "toolTipContentWithLink"
+   }
+  ],
+  "Checkbox": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "id"
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "decorative",
+    "default": false
+   },
+   {
+    "name": "aria-required"
+   },
+   {
+    "name": "aria-invalid"
+   },
+   {
+    "name": "aria-describedby"
+   },
+   {
+    "name": "aria-errormessage"
+   }
+  ],
+  "CheckboxesTreeSelect": [
+   {
+    "name": "variant",
+    "default": "primary-20"
+   },
+   {
+    "name": "treeOptions"
+   },
+   {
+    "name": "getId"
+   },
+   {
+    "name": "getLabel"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "loading"
+   },
+   {
+    "name": "placeholder"
+   },
+   {
+    "name": "fullWidth",
+    "default": true
+   },
+   {
+    "name": "selectedOptions"
+   },
+   {
+    "name": "setSelectedOptions"
+   },
+   {
+    "name": "LabelComponent"
+   },
+   {
+    "name": "search"
+   },
+   {
+    "name": "onSearchChange"
+   },
+   {
+    "name": "searchPlaceholder"
+   },
+   {
+    "name": "searchIconPosition"
+   },
+   {
+    "name": "hasSelectAll",
+    "default": false
+   },
+   {
+    "name": "selectAllLabel"
+   },
+   {
+    "name": "selectAllCheckboxBehavior"
+   },
+   {
+    "name": "selectAllClassName"
+   },
+   {
+    "name": "selectAllSticky",
+    "default": true
+   },
+   {
+    "name": "maxSelected",
+    "default": 999
+   },
+   {
+    "name": "expandedIds"
+   },
+   {
+    "name": "setExpandedIds"
+   },
+   {
+    "name": "expandAllOnSearch"
+   },
+   {
+    "name": "strategy"
+   },
+   {
+    "name": "infoMessage"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "defaultOptions"
+   },
+   {
+    "name": "disabledIds"
+   },
+   {
+    "name": "footerActions"
+   },
+   {
+    "name": "toggler"
+   },
+   {
+    "name": "popoverMaxHeight"
+   },
+   {
+    "name": "popoverClassName"
+   },
+   {
+    "name": "popoverWrapperClassName"
+   },
+   {
+    "name": "popoverPlacement"
+   },
+   {
+    "name": "virtualized",
+    "default": false
+   },
+   {
+    "name": "estimatedItemHeight",
+    "default": 40
+   },
+   {
+    "name": "hasMore",
+    "default": false
+   },
+   {
+    "name": "loadingMore",
+    "default": false
+   },
+   {
+    "name": "onLoadMore"
+   },
+   {
+    "name": "getNoIndent"
+   }
+  ],
+  "Chips.Container": [
+   {
+    "name": "children"
+   }
+  ],
+  "Chips.Item": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "label"
+   },
+   {
+    "name": "removeAriaLabel"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "ClickableDot": [],
+  "ColorPickerDropdown": [
+   {
+    "name": "colors"
+   },
+   {
+    "name": "selectedColor"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "onColorSelect"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "ColorSelect": [
+   {
+    "name": "variant",
+    "default": "primary-20"
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "loading",
+    "default": false
+   },
+   {
+    "name": "fullWidth",
+    "default": false
+   },
+   {
+    "name": "colors"
+   },
+   {
+    "name": "selectedColor"
+   },
+   {
+    "name": "setSelectedColor"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "popoverClassName"
+   }
+  ],
+  "ColorTag": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "text"
+   },
+   {
+    "name": "color"
+   },
+   {
+    "name": "customColor"
+   },
+   {
+    "name": "IconLeft"
+   },
+   {
+    "name": "IconRight"
+   },
+   {
+    "name": "onIconLeftClick"
+   },
+   {
+    "name": "onIconRightClick"
+   },
+   {
+    "name": "iconLeftAriaLabel"
+   },
+   {
+    "name": "iconRightAriaLabel"
+   },
+   {
+    "name": "size",
+    "default": "medium"
+   },
+   {
+    "name": "uppercased",
+    "default": false
+   }
+  ],
+  "ColumnPicker": [],
+  "CompanyLogo": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "ComposedChart": [],
+  "ComposedStats": [
+   {
+    "name": "stats"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "ConfirmationModal": [
+   {
+    "name": "content"
+   },
+   {
+    "name": "description"
+   },
+   {
+    "name": "isOpen"
+   },
+   {
+    "name": "onClose"
+   },
+   {
+    "name": "onConfirm"
+   },
+   {
+    "name": "showCloseButton"
+   },
+   {
+    "name": "sideNote"
+   },
+   {
+    "name": "title"
+   }
+  ],
+  "CostSavingsWidget": [
+   {
+    "name": "data"
+   }
+  ],
+  "CountryFlag": [],
+  "CursorFollow": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "isCursorFollowEnabled",
+    "default": true
+   },
+   {
+    "name": "tooltipContent"
+   }
+  ],
+  "CursorFollowProvider": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "isCursorFollowEnabled"
+   },
+   {
+    "name": "tabWidgets"
+   }
+  ],
+  "Dashboard": [
+   {
+    "name": "data"
+   },
+   {
+    "name": "settings"
+   },
+   {
+    "name": "onLayoutChange"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "gridDataAttributes"
+   }
+  ],
+  "Dashboard.Undraggable": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "style"
+   }
+  ],
+  "Dashboard.FakeResizeHandle": [
+   {
+    "name": "handleAxis",
+    "default": "se"
+   }
+  ],
+  "DatePicker": [
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "period"
+   }
+  ],
+  "DefaultMarker": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "items"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "size"
+   }
+  ],
+  "Drawer": [
+   {
+    "name": "backgroundClasses"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "drawerClasses"
+   },
+   {
+    "name": "drawerContentClasses"
+   },
+   {
+    "name": "isOpen"
+   },
+   {
+    "name": "place",
+    "default": "right"
+   },
+   {
+    "name": "onClose"
+   },
+   {
+    "name": "height"
+   },
+   {
+    "name": "containerId"
+   },
+   {
+    "name": "contentLayout"
+   }
+  ],
+  "Dropdown.Wrapper": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "theme",
+    "default": "primary"
+   },
+   {
+    "name": "size",
+    "default": "md"
+   },
+   {
+    "name": "loading",
+    "default": false
+   }
+  ],
+  "Dropdown.ButtonToggler": [
+   {
+    "name": "arrowIconPosition"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "enablePressedState",
+    "default": true
+   },
+   {
+    "name": "iconLeft"
+   },
+   {
+    "name": "iconRight"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "placeholderText",
+    "default": ""
+   }
+  ],
+  "Dropdown.MirrorToggler": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "placeholder"
+   },
+   {
+    "name": "activeClassName"
+   },
+   {
+    "name": "loaderDataAttributes"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "Dropdown.InputToggler": [
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "placeholderText",
+    "default": ""
+   },
+   {
+    "name": "value"
+   }
+  ],
+  "Dropdown.PopoverContent": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "offset"
+   },
+   {
+    "name": "placement"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "withScroll",
+    "default": true
+   },
+   {
+    "name": "sameWidthAsRef",
+    "default": true
+   },
+   {
+    "name": "popoverWrapperClassName"
+   },
+   {
+    "name": "ariaLabel"
+   }
+  ],
+  "Dropdown.TextItem": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "closeOnClick",
+    "default": true
+   },
+   {
+    "name": "LeftIcon"
+   },
+   {
+    "name": "RightIcon"
+   },
+   {
+    "name": "toggler",
+    "default": false
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "placeholder"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "hasFocus",
+    "default": false
+   },
+   {
+    "name": "selectable",
+    "default": true
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "size",
+    "default": "md"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "tooltip"
+   },
+   {
+    "name": "isTooltipDisabled",
+    "default": false
+   }
+  ],
+  "Dropdown.TextItemWithTag": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "closeOnClick",
+    "default": true
+   },
+   {
+    "name": "defaultValue",
+    "default": false
+   },
+   {
+    "name": "hasFocus",
+    "default": false
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "showTagInDropdown",
+    "default": false
+   },
+   {
+    "name": "size",
+    "default": "md"
+   },
+   {
+    "name": "tag"
+   },
+   {
+    "name": "toggler",
+    "default": false
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "Dropdown.SeparatorItem": [
+   {
+    "name": "className"
+   }
+  ],
+  "Dropdown.MessageItem": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "children"
+   }
+  ],
+  "Dropdown.CountTextItem": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "closeOnClick",
+    "default": true
+   },
+   {
+    "name": "toggler",
+    "default": false
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "placeholder"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "hasFocus",
+    "default": false
+   },
+   {
+    "name": "selectable",
+    "default": true
+   },
+   {
+    "name": "size",
+    "default": "md"
+   },
+   {
+    "name": "count"
+   },
+   {
+    "name": "RightIcon"
+   }
+  ],
+  "ErrorPage": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "icon"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "withCompanyLogo"
+   },
+   {
+    "name": "customClassNames"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "ErrorPage.Body": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "ErrorPage.Button": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "onClick"
+   }
+  ],
+  "ErrorPage.Container": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "ErrorPage.ContentContainer": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "ErrorPage.Description": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "ErrorPage.DescriptionLink": [
+   {
+    "name": "href"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "target"
+   },
+   {
+    "name": "rel"
+   }
+  ],
+  "ErrorPage.Footer": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "ErrorPage.IconContainer": [
+   {
+    "name": "icon"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "iconClassName"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "ErrorPage.Title": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "EventEmitter": [],
+  "FileTransferList": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "loading",
+    "default": false
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "FileUploadCompact": [
+   {
+    "name": "reference"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "FileUploadFull": [
+   {
+    "name": "reference"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "FileUploadImage": [
+   {
+    "name": "reference"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "Filter": [
+   {
+    "name": "title",
+    "default": "Show metrics:"
+   },
+   {
+    "name": "maxCount",
+    "default": 5
+   },
+   {
+    "name": "hideColumnSelector",
+    "default": false
+   }
+  ],
+  "FilterChip": [
+   {
+    "name": "onDelete"
+   },
+   {
+    "name": "filter"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "FilterChips": [
+   {
+    "name": "filters"
+   },
+   {
+    "name": "onDeleteFilter"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "FiltersDropdown": [
+   {
+    "name": "children",
+    "default": "Filters"
+   },
+   {
+    "name": "config"
+   },
+   {
+    "name": "onConfirm"
+   },
+   {
+    "name": "initial"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "maxCount"
+   },
+   {
+    "name": "hideColumnSelector"
+   },
+   {
+    "name": "getDataAttr"
+   }
+  ],
+  "FlatCheckboxesSelect": [
+   {
+    "name": "variant",
+    "default": "primary-20"
+   },
+   {
+    "name": "getId"
+   },
+   {
+    "name": "getLabel"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "loading"
+   },
+   {
+    "name": "placeholder"
+   },
+   {
+    "name": "fullWidth"
+   },
+   {
+    "name": "options"
+   },
+   {
+    "name": "selectedOptions"
+   },
+   {
+    "name": "setSelectedOptions"
+   },
+   {
+    "name": "LabelComponent"
+   },
+   {
+    "name": "search"
+   },
+   {
+    "name": "onSearchChange"
+   },
+   {
+    "name": "searchPlaceholder"
+   },
+   {
+    "name": "hasSelectAll",
+    "default": false
+   },
+   {
+    "name": "selectAllLabel"
+   },
+   {
+    "name": "maxSelected",
+    "default": 999
+   },
+   {
+    "name": "infoMessage"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "ariaLabel"
+   },
+   {
+    "name": "defaultOptions"
+   },
+   {
+    "name": "disabledIds"
+   },
+   {
+    "name": "selectAllCheckboxBehavior"
+   },
+   {
+    "name": "allSelectedText"
+   },
+   {
+    "name": "hideTooltipWhenDisabled",
+    "default": false
+   },
+   {
+    "name": "defaultIsSelectedViaSelectAllButton",
+    "default": false
+   }
+  ],
+  "FlatTagsMultiSelect": [
+   {
+    "name": "variant",
+    "default": "primary-20"
+   },
+   {
+    "name": "getId"
+   },
+   {
+    "name": "getLabel"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "loading"
+   },
+   {
+    "name": "placeholder"
+   },
+   {
+    "name": "fullWidth"
+   },
+   {
+    "name": "options"
+   },
+   {
+    "name": "selectedOptions"
+   },
+   {
+    "name": "setSelectedOptions"
+   },
+   {
+    "name": "LabelComponent"
+   },
+   {
+    "name": "search"
+   },
+   {
+    "name": "onSearchChange"
+   },
+   {
+    "name": "searchPlaceholder"
+   },
+   {
+    "name": "maxSelected",
+    "default": 999
+   },
+   {
+    "name": "infoMessage"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "defaultOptions"
+   },
+   {
+    "name": "disabledIds"
+   },
+   {
+    "name": "getTagColor"
+   },
+   {
+    "name": "getTagSize"
+   },
+   {
+    "name": "getTagCustomColor"
+   },
+   {
+    "name": "showClearButton",
+    "default": true
+   },
+   {
+    "name": "tagClassName"
+   },
+   {
+    "name": "iconClassName"
+   },
+   {
+    "name": "ariaLabel"
+   },
+   {
+    "name": "getRemoveTagAriaLabel"
+   },
+   {
+    "name": "clearButtonAriaLabel"
+   }
+  ],
+  "Gantt": [],
+  "GaugeSingleStatWidget": [
+   {
+    "name": "data"
+   },
+   {
+    "name": "chartSettings"
+   },
+   {
+    "name": "singleValueDataAttributes"
+   },
+   {
+    "name": "stressIndicatorDataAttributes"
+   }
+  ],
+  "HorizontalScrollContainer": [],
+  "HoverTooltip": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "textClassName"
+   },
+   {
+    "name": "content"
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "followMouse",
+    "default": false
+   },
+   {
+    "name": "interactive",
+    "default": false
+   },
+   {
+    "name": "noArrow",
+    "default": false
+   },
+   {
+    "name": "offset",
+    "default": 8
+   },
+   {
+    "name": "showOnlyWhenTruncated",
+    "default": false
+   },
+   {
+    "name": "placement",
+    "default": "top"
+   },
+   {
+    "name": "role",
+    "default": "Tooltip"
+   }
+  ],
+  "IconButton": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataGALabel"
+   },
+   {
+    "name": "dataGAValue"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "icon"
+   },
+   {
+    "name": "id"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "pressed"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "type",
+    "default": "button"
+   },
+   {
+    "name": "variant",
+    "default": "icon-30"
+   },
+   {
+    "name": "loading",
+    "default": false
+   },
+   {
+    "name": "iconClassname"
+   },
+   {
+    "name": "onContextMenu"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "spinnerDataAttributes"
+   },
+   {
+    "name": "aria-label"
+   },
+   {
+    "name": "aria-expanded"
+   },
+   {
+    "name": "aria-haspopup"
+   },
+   {
+    "name": "aria-controls"
+   },
+   {
+    "name": "interactive",
+    "default": true
+   }
+  ],
+  "Input": [
+   {
+    "name": "autoComplete",
+    "default": "on"
+   },
+   {
+    "name": "autoFocus"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "error"
+   },
+   {
+    "name": "icon"
+   },
+   {
+    "name": "iconPosition",
+    "default": "right"
+   },
+   {
+    "name": "iconClassName"
+   },
+   {
+    "name": "iconsContainerClassName"
+   },
+   {
+    "name": "inputContentClassName"
+   },
+   {
+    "name": "inputContentReference"
+   },
+   {
+    "name": "isClearable"
+   },
+   {
+    "name": "label"
+   },
+   {
+    "name": "layout",
+    "default": "vertical"
+   },
+   {
+    "name": "max"
+   },
+   {
+    "name": "maxLength"
+   },
+   {
+    "name": "min"
+   },
+   {
+    "name": "name"
+   },
+   {
+    "name": "onBlur"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "onFocus"
+   },
+   {
+    "name": "onKeyDown"
+   },
+   {
+    "name": "onKeyUp"
+   },
+   {
+    "name": "onMouseDown"
+   },
+   {
+    "name": "placeholder"
+   },
+   {
+    "name": "readOnly"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "required"
+   },
+   {
+    "name": "size"
+   },
+   {
+    "name": "spellCheck"
+   },
+   {
+    "name": "step"
+   },
+   {
+    "name": "type",
+    "default": "text"
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "ariaLabel"
+   },
+   {
+    "name": "clearAriaLabel"
+   },
+   {
+    "name": "onClear"
+   },
+   {
+    "name": "tabIndex"
+   },
+   {
+    "name": "containerClassName"
+   }
+  ],
+  "InsightsWidget": [
+   {
+    "name": "data"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "healthyIndicationMessage"
+   },
+   {
+    "name": "isPopover"
+   },
+   {
+    "name": "isViewMoreVisible"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "viewMoreText"
+   }
+  ],
+  "Item": [],
+  "LabeledHoverTooltip": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "content"
+   },
+   {
+    "name": "as",
+    "default": "span"
+   },
+   {
+    "name": "triggerClassName"
+   },
+   {
+    "name": "triggerAttributes"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "textClassName"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "followMouse"
+   },
+   {
+    "name": "interactive"
+   },
+   {
+    "name": "noArrow"
+   },
+   {
+    "name": "offset"
+   },
+   {
+    "name": "showOnlyWhenTruncated"
+   },
+   {
+    "name": "placement"
+   },
+   {
+    "name": "role"
+   }
+  ],
+  "ListWidget": [
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "columns"
+   },
+   {
+    "name": "Row"
+   },
+   {
+    "name": "showLessText"
+   },
+   {
+    "name": "showMoreText"
+   }
+  ],
+  "Loading": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "aria-label",
+    "default": "Loading"
+   }
+  ],
+  "LoadingInline": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "aria-label",
+    "default": "Loading"
+   }
+  ],
+  "MaintenanceModal": [
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "title",
+    "default": ""
+   },
+   {
+    "name": "buttonText",
+    "default": ""
+   },
+   {
+    "name": "contactUsURL"
+   },
+   {
+    "name": "description",
+    "default": ""
+   },
+   {
+    "name": "handleClose"
+   },
+   {
+    "name": "icon"
+   }
+  ],
+  "Map": [
+   {
+    "name": "apiKey"
+   },
+   {
+    "name": "apiOptions"
+   },
+   {
+    "name": "clusterMarkerComponent"
+   },
+   {
+    "name": "clusterMode",
+    "default": true
+   },
+   {
+    "name": "defaultCenter"
+   },
+   {
+    "name": "defaultZoom"
+   },
+   {
+    "name": "hoverTooltipContent"
+   },
+   {
+    "name": "isLoading",
+    "default": false
+   },
+   {
+    "name": "legend",
+    "default": true
+   },
+   {
+    "name": "legendPosition",
+    "default": "outside"
+   },
+   {
+    "name": "legendComponent"
+   },
+   {
+    "name": "markerComponent"
+   },
+   {
+    "name": "onMarkerClick"
+   },
+   {
+    "name": "overlayBanner"
+   },
+   {
+    "name": "overlayBannerPosition"
+   },
+   {
+    "name": "points"
+   },
+   {
+    "name": "resetBoundsOnResize"
+   },
+   {
+    "name": "slideContent"
+   },
+   {
+    "name": "themeOptions"
+   },
+   {
+    "name": "zoomControls",
+    "default": true
+   },
+   {
+    "name": "shouldUseFlickerFix"
+   }
+  ],
+  "Menu.ButtonTrigger": [
+   {
+    "name": "variant"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "id"
+   }
+  ],
+  "Menu.Category": [],
+  "Menu.Divider": [
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "Menu.Header": [
+   {
+    "name": "search"
+   }
+  ],
+  "Menu.IconButtonTrigger": [
+   {
+    "name": "variant"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "id"
+   }
+  ],
+  "Menu.Item": [],
+  "Menu.List": [],
+  "Menu.Popover": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "placement"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "sameWidthAsRef",
+    "default": false
+   }
+  ],
+  "Menu.Root": [
+   {
+    "name": "value"
+   },
+   {
+    "name": "Context"
+   }
+  ],
+  "Menu.Search": [],
+  "Menu.Submenu": [],
+  "MicroFrontendNavHeader": [
+   {
+    "name": "leftNavigationItems"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "rightNavigationItems"
+   },
+   {
+    "name": "selected"
+   },
+   {
+    "name": "title"
+   }
+  ],
+  "Modal": [
+   {
+    "name": "backdrop",
+    "default": true
+   },
+   {
+    "name": "closeOnBackdropClick",
+    "default": true
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "closeOnEscape",
+    "default": true
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "headerClassName"
+   },
+   {
+    "name": "headerContentClassName"
+   },
+   {
+    "name": "isCloseIcon"
+   },
+   {
+    "name": "isEnableNavBar",
+    "default": false
+   },
+   {
+    "name": "onClose"
+   },
+   {
+    "name": "containerClassName"
+   },
+   {
+    "name": "OverlayingClassName"
+   },
+   {
+    "name": "show"
+   },
+   {
+    "name": "size",
+    "default": "lg"
+   },
+   {
+    "name": "subTitle"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "titleDataAttributes"
+   },
+   {
+    "name": "withBrandModalBackground",
+    "default": false
+   },
+   {
+    "name": "containerId"
+   },
+   {
+    "name": "closeAriaLabel",
+    "default": "Close"
+   },
+   {
+    "name": "backdropAriaLabel",
+    "default": "Close dialog"
+   },
+   {
+    "name": "ariaLabel"
+   }
+  ],
+  "Modal.Body": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "Modal.Footer": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "MultiFilters": [
+   {
+    "name": "label",
+    "default": "Filters"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "getDataAttr"
+   },
+   {
+    "name": "fields"
+   },
+   {
+    "name": "availableViews"
+   },
+   {
+    "name": "chipsOnly"
+   },
+   {
+    "name": "selectAllThreshold"
+   },
+   {
+    "name": "testIdPrefix"
+   },
+   {
+    "name": "children"
+   }
+  ],
+  "MultiFilters.Plugins.SavedViewsPlugin": [],
+  "MultiInput": [
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "getPseudoInputPlaceholder"
+   },
+   {
+    "name": "inputClassName"
+   },
+   {
+    "name": "label"
+   },
+   {
+    "name": "layout"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "placeholder"
+   },
+   {
+    "name": "separatorsRegExp"
+   },
+   {
+    "name": "size",
+    "default": "md"
+   },
+   {
+    "name": "validator"
+   },
+   {
+    "name": "value"
+   }
+  ],
+  "MultiSelectConstructor.PopoverContent": [],
+  "MultiSelectConstructor.TextOptionWithCheckbox": [],
+  "MultiSelectConstructor.TextOptionClickable": [],
+  "MultiSelectConstructor.TreeTextOptionWithCheckbox": [],
+  "MultiSelectConstructor.SelectAllCheckbox": [],
+  "MultiSelectConstructor.StickyWrapper": [
+   {
+    "name": "children"
+   }
+  ],
+  "MultiSelectConstructor.Search": [],
+  "MultiSelectConstructor.InfoMessage": [],
+  "MultiSelectConstructor.Footer": [
+   {
+    "name": "actions"
+   }
+  ],
+  "MultiSelectConstructor.VirtualizedContent": [
+   {
+    "name": "options"
+   },
+   {
+    "name": "renderOption"
+   },
+   {
+    "name": "estimatedItemHeight",
+    "default": 40
+   },
+   {
+    "name": "hasMore",
+    "default": false
+   },
+   {
+    "name": "loadingMore",
+    "default": false
+   },
+   {
+    "name": "onLoadMore"
+   },
+   {
+    "name": "height",
+    "default": 300
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "MultiSelectConstructor.Labels.TextLabel": [],
+  "MultiSelectConstructor.Labels.TextLabelWithIcon": [],
+  "MultiSelectConstructor.Wrappers.FlatCheckboxesWrapper": [],
+  "MultiSelectConstructor.Wrappers.ButtonWrapper": [
+   {
+    "name": "onOpenChange"
+   }
+  ],
+  "MultiSelectConstructor.Togglers.TextToggler": [
+   {
+    "name": "placeholder",
+    "default": "Placeholder..."
+   },
+   {
+    "name": "fullWidth",
+    "default": false
+   },
+   {
+    "name": "text"
+   },
+   {
+    "name": "tooltipText"
+   },
+   {
+    "name": "onClear"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "ariaLabel"
+   },
+   {
+    "name": "hasClearIcon"
+   },
+   {
+    "name": "hideTooltipWhenDisabled",
+    "default": false
+   }
+  ],
+  "MultiSelectConstructor.Togglers.IconToggler": [
+   {
+    "name": "icon"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "MultiSelectConstructor.Togglers.CustomToggler": [
+   {
+    "name": "render"
+   }
+  ],
+  "MultiSelectConstructor.Togglers.TagsToggler": [
+   {
+    "name": "selectedOptions"
+   },
+   {
+    "name": "placeholder",
+    "default": "Placeholder..."
+   },
+   {
+    "name": "onClear"
+   },
+   {
+    "name": "fullWidth",
+    "default": false
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "tagColor"
+   },
+   {
+    "name": "tagClassName"
+   },
+   {
+    "name": "iconClassName"
+   },
+   {
+    "name": "onRemoveOption"
+   },
+   {
+    "name": "showClearButton",
+    "default": true
+   },
+   {
+    "name": "ariaLabel"
+   },
+   {
+    "name": "getRemoveTagAriaLabel"
+   },
+   {
+    "name": "clearButtonAriaLabel",
+    "default": "Clear selection"
+   }
+  ],
+  "MultiSelectConstructor.Togglers.ButtonToggler": [
+   {
+    "name": "text"
+   },
+   {
+    "name": "placeholder",
+    "default": "Placeholder..."
+   },
+   {
+    "name": "buttonVariant"
+   },
+   {
+    "name": "pressedClassName"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "iconRightClassName"
+   }
+  ],
+  "MultiStatWidget": [
+   {
+    "name": "data"
+   },
+   {
+    "name": "rawData"
+   }
+  ],
+  "NavHeader.Container": [
+   {
+    "name": "children"
+   }
+  ],
+  "NavHeader.ControlsContainer": [
+   {
+    "name": "children"
+   }
+  ],
+  "NavHeader.SettingsTab": [
+   {
+    "name": "activeTab"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "disabled"
+   }
+  ],
+  "NavHeader.Title": [
+   {
+    "name": "as",
+    "default": "div"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "NavHeader.Tabs": [
+   {
+    "name": "activeTab"
+   },
+   {
+    "name": "activeTabClassName"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "compressTabs"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "tabClassName"
+   },
+   {
+    "name": "tabs"
+   }
+  ],
+  "NavHeader.TabSelect": [
+   {
+    "name": "tabs"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "activeTab"
+   },
+   {
+    "name": "placeholder"
+   }
+  ],
+  "NavHeader.Tab": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "active"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "activeClassName"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "clickableIfActive",
+    "default": false
+   }
+  ],
+  "NoLicenseModal": [
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "learnMoreURL"
+   },
+   {
+    "name": "contactSalesURL"
+   },
+   {
+    "name": "handleClose"
+   },
+   {
+    "name": "isEnableNavBar",
+    "default": true
+   }
+  ],
+  "Onboarding": [
+   {
+    "name": "badgeTitle"
+   },
+   {
+    "name": "badgeSubtitle"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "completedText"
+   },
+   {
+    "name": "steps"
+   },
+   {
+    "name": "position",
+    "default": "bottomLeft"
+   },
+   {
+    "name": "completedStepActionPanel"
+   },
+   {
+    "name": "show"
+   },
+   {
+    "name": "containerRef"
+   },
+   {
+    "name": "dataTestId",
+    "default": "onboarding"
+   },
+   {
+    "name": "containerClassName"
+   },
+   {
+    "name": "contentClassName"
+   },
+   {
+    "name": "isOpen"
+   },
+   {
+    "name": "onOpenChange"
+   }
+  ],
+  "OverlayingModal": [
+   {
+    "name": "backdrop"
+   },
+   {
+    "name": "closeOnBackdropClick"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "isOpened"
+   },
+   {
+    "name": "onClose"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "containerClassName"
+   },
+   {
+    "name": "isEnableNavBar",
+    "default": false
+   },
+   {
+    "name": "containerId"
+   },
+   {
+    "name": "backdropAriaLabel",
+    "default": "Close dialog"
+   }
+  ],
+  "PercentageTooltip": [
+   {
+    "name": "data"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "hideHeader"
+   },
+   {
+    "name": "hideLabels"
+   },
+   {
+    "name": "hideZeroValueField"
+   },
+   {
+    "name": "tooltipType"
+   },
+   {
+    "name": "percentageTooltipPlaceholder"
+   }
+  ],
+  "PieChart": [],
+  "Popover": [
+   {
+    "name": "opened"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "contentClassName"
+   },
+   {
+    "name": "wrapperClassName"
+   },
+   {
+    "name": "offset",
+    "default": 4
+   },
+   {
+    "name": "sameWidthAsRef",
+    "default": false
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "returnFocusTo"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "header"
+   },
+   {
+    "name": "close"
+   },
+   {
+    "name": "placement"
+   },
+   {
+    "name": "withScroll"
+   },
+   {
+    "name": "onScroll"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "backdrop"
+   },
+   {
+    "name": "preserveOutsideFocus"
+   },
+   {
+    "name": "ariaLabel"
+   }
+  ],
+  "Portal": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "containerId"
+   }
+  ],
+  "ProductivityRange": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "resetButtons"
+   },
+   {
+    "name": "hideGeneralResetButton"
+   },
+   {
+    "name": "trackLabels"
+   },
+   {
+    "name": "width"
+   },
+   {
+    "name": "ticks"
+   },
+   {
+    "name": "renderTickLabel"
+   }
+  ],
+  "ProgressBar": [
+   {
+    "name": "onHover"
+   },
+   {
+    "name": "progressLegendLabel"
+   },
+   {
+    "name": "progressValue"
+   },
+   {
+    "name": "totalLabelValue"
+   },
+   {
+    "name": "totalLegendLabel"
+   },
+   {
+    "name": "totalValue"
+   },
+   {
+    "name": "units"
+   }
+  ],
+  "ProgressBarPercentageStatWidget": [
+   {
+    "name": "progressBarData"
+   },
+   {
+    "name": "percentageStatsProps"
+   },
+   {
+    "name": "onHover"
+   }
+  ],
+  "PulseAlert": [
+   {
+    "name": "title"
+   },
+   {
+    "name": "description"
+   },
+   {
+    "name": "onClose"
+   },
+   {
+    "name": "onExited"
+   },
+   {
+    "name": "isOpen"
+   }
+  ],
+  "PulseAreaChart": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "width"
+   },
+   {
+    "name": "height"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "renderTooltip"
+   },
+   {
+    "name": "xAxisTitle"
+   },
+   {
+    "name": "yAxisTitle"
+   }
+  ],
+  "PulseAvatar": [
+   {
+    "name": "reference"
+   },
+   {
+    "name": "aria-label"
+   }
+  ],
+  "PulseBadge": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "prefixIcon"
+   },
+   {
+    "name": "suffixIcon"
+   }
+  ],
+  "PulseBadgeIcon": [
+   {
+    "name": "icon"
+   },
+   {
+    "name": "reference"
+   }
+  ],
+  "PulseBadgeNumber": [
+   {
+    "name": "reference"
+   }
+  ],
+  "PulseBarChart": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "width"
+   },
+   {
+    "name": "height"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "titleIcon"
+   },
+   {
+    "name": "titleTooltip"
+   },
+   {
+    "name": "renderTooltip"
+   },
+   {
+    "name": "statsItems"
+   },
+   {
+    "name": "emptyContent"
+   },
+   {
+    "name": "xAxisTitle"
+   },
+   {
+    "name": "yAxisTitle"
+   }
+  ],
+  "PulseButton": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "leftIcon"
+   },
+   {
+    "name": "rightIcon"
+   },
+   {
+    "name": "type",
+    "default": "button"
+   },
+   {
+    "name": "id"
+   },
+   {
+    "name": "autoFocus"
+   },
+   {
+    "name": "role"
+   },
+   {
+    "name": "tabIndex"
+   },
+   {
+    "name": "aria-haspopup"
+   },
+   {
+    "name": "aria-expanded"
+   },
+   {
+    "name": "aria-labelledby"
+   },
+   {
+    "name": "aria-describedby"
+   },
+   {
+    "name": "aria-controls"
+   }
+  ],
+  "PulseButtonSelect": [],
+  "PulseChartXAxisAnnotationPopover": [
+   {
+    "name": "anchor"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "closeOnClickOutside"
+   },
+   {
+    "name": "contentClassName"
+   },
+   {
+    "name": "dataTestId",
+    "default": "chart-x-axis-annotation-popover"
+   },
+   {
+    "name": "onClose"
+   },
+   {
+    "name": "opened"
+   },
+   {
+    "name": "placement"
+   }
+  ],
+  "PulseCheckbox": [],
+  "PulseColumnPicker": [
+   {
+    "name": "aria-label"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "icon"
+   },
+   {
+    "name": "placement",
+    "default": "bottom-end"
+   },
+   {
+    "name": "size"
+   },
+   {
+    "name": "variant"
+   }
+  ],
+  "PulseDefaultSelect": [],
+  "PulseDonutChart": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "width"
+   },
+   {
+    "name": "height"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "renderTooltip"
+   }
+  ],
+  "PulseGaugeChart": [
+   {
+    "name": "label"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "PulseIconButton": [
+   {
+    "name": "icon"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "type",
+    "default": "button"
+   },
+   {
+    "name": "id"
+   },
+   {
+    "name": "tabIndex"
+   },
+   {
+    "name": "autoFocus"
+   },
+   {
+    "name": "aria-haspopup"
+   },
+   {
+    "name": "aria-expanded"
+   },
+   {
+    "name": "aria-controls"
+   },
+   {
+    "name": "aria-describedby"
+   }
+  ],
+  "PulseInput": [],
+  "PulseLineChart": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "width"
+   },
+   {
+    "name": "height"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "renderTooltip"
+   },
+   {
+    "name": "xAxisTitle"
+   },
+   {
+    "name": "yAxisTitle"
+   }
+  ],
+  "PulseMap": [
+   {
+    "name": "reference"
+   },
+   {
+    "name": "renderMarker"
+   },
+   {
+    "name": "renderCluster"
+   },
+   {
+    "name": "interactive",
+    "default": true
+   },
+   {
+    "name": "legend"
+   }
+  ],
+  "PulseModal": [
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "isOpen"
+   },
+   {
+    "name": "returnFocusTo"
+   }
+  ],
+  "PulseModal.Header": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "description"
+   },
+   {
+    "name": "showCloseButton",
+    "default": true
+   },
+   {
+    "name": "suffix"
+   },
+   {
+    "name": "title"
+   }
+  ],
+  "PulseModal.Body": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "PulseModal.Footer": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "sideNote"
+   }
+  ],
+  "PulsePagination": [
+   {
+    "name": "totalItems"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "PulsePopover": [
+   {
+    "name": "opened"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "onClose"
+   },
+   {
+    "name": "onExited"
+   },
+   {
+    "name": "onScroll"
+   },
+   {
+    "name": "placement"
+   },
+   {
+    "name": "sameWidthAsRef",
+    "default": false
+   },
+   {
+    "name": "withScroll",
+    "default": false
+   },
+   {
+    "name": "closeOnClickOutside",
+    "default": true
+   },
+   {
+    "name": "backdrop"
+   },
+   {
+    "name": "mountContainer"
+   },
+   {
+    "name": "wrapperClassName"
+   },
+   {
+    "name": "contentClassName"
+   },
+   {
+    "name": "dataTestId"
+   }
+  ],
+  "PulseProgressBar": [
+   {
+    "name": "label"
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "PulseRadialProgress": [
+   {
+    "name": "label"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "PulseRadioInput": [],
+  "PulseSegmentedBar": [],
+  "PulseSidePanel": [
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "isOpen"
+   },
+   {
+    "name": "overlay"
+   }
+  ],
+  "PulseSidePanel.Header": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "description"
+   },
+   {
+    "name": "prefixIcon"
+   },
+   {
+    "name": "showCloseButton",
+    "default": true
+   },
+   {
+    "name": "title"
+   }
+  ],
+  "PulseSidePanel.Body": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "PulseSidePanel.Footer": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "PulseSkeleton": [
+   {
+    "name": "width"
+   },
+   {
+    "name": "height"
+   },
+   {
+    "name": "borderRadius",
+    "default": 4
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   }
+  ],
+  "PulseSwitch": [],
+  "PulseTabs.List": [
+   {
+    "name": "children"
+   }
+  ],
+  "PulseTabs.Panel": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "value"
+   }
+  ],
+  "PulseTabs.Root": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "onValueChange"
+   },
+   {
+    "name": "value"
+   }
+  ],
+  "PulseTabs.Tab": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "prefixIcon"
+   },
+   {
+    "name": "suffixIcon"
+   },
+   {
+    "name": "value"
+   }
+  ],
+  "PulseTag": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "prefixIcon"
+   },
+   {
+    "name": "suffixIcon"
+   },
+   {
+    "name": "reference"
+   }
+  ],
+  "PulseTextarea": [],
+  "PulseTextButtonSelect": [],
+  "PulseTimelineBar": [],
+  "RadialChart": [],
+  "RadioButtons": [
+   {
+    "name": "activeButtonClassname"
+   },
+   {
+    "name": "labelClassName"
+   },
+   {
+    "name": "buttonClassName"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "getDropdownItemDataAttributes"
+   },
+   {
+    "name": "getItemDataAttributes"
+   },
+   {
+    "name": "label"
+   },
+   {
+    "name": "layout",
+    "default": "horizontal"
+   },
+   {
+    "name": "name"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "options"
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "variant",
+    "default": "filled-10"
+   }
+  ],
+  "RadioGroup": [],
+  "RadioInput": [
+   {
+    "name": "labelClassName"
+   },
+   {
+    "name": "getItemDataAttributes"
+   },
+   {
+    "name": "name"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "option"
+   },
+   {
+    "name": "variant",
+    "default": "filled-10"
+   },
+   {
+    "name": "checked"
+   }
+  ],
+  "RadioInputs": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "getItemDataAttributes"
+   },
+   {
+    "name": "name"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "options"
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "variant",
+    "default": "filled-10"
+   },
+   {
+    "name": "aria-label"
+   },
+   {
+    "name": "aria-labelledby"
+   }
+  ],
+  "Range": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "resetButtons"
+   },
+   {
+    "name": "hideGeneralResetButton"
+   },
+   {
+    "name": "trackLabels"
+   },
+   {
+    "name": "width"
+   }
+  ],
+  "RefreshControl": [],
+  "RoiChart": [
+   {
+    "name": "getColorByKey"
+   },
+   {
+    "name": "LegendContent"
+   }
+  ],
+  "ScatterChart": [
+   {
+    "name": "data"
+   },
+   {
+    "name": "margin"
+   },
+   {
+    "name": "yAxisKey"
+   },
+   {
+    "name": "xAxisKey"
+   },
+   {
+    "name": "yMap"
+   },
+   {
+    "name": "customLegend"
+   },
+   {
+    "name": "customTooltip"
+   },
+   {
+    "name": "customShape"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "legendPosition"
+   },
+   {
+    "name": "legendVerticalAlign"
+   },
+   {
+    "name": "height"
+   },
+   {
+    "name": "granularity"
+   },
+   {
+    "name": "legendKeys"
+   },
+   {
+    "name": "legendColors"
+   },
+   {
+    "name": "criticalValues"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "customXAxisFormatter"
+   },
+   {
+    "name": "xAxisInterval"
+   }
+  ],
+  "Search": [
+   {
+    "name": "placeholder",
+    "default": "Search"
+   },
+   {
+    "name": "buttonText",
+    "default": "Search"
+   },
+   {
+    "name": "OptionComponent"
+   },
+   {
+    "name": "EmptyMessageComponent"
+   },
+   {
+    "name": "Icon"
+   },
+   {
+    "name": "loading"
+   },
+   {
+    "name": "clearIconDataAttributes"
+   },
+   {
+    "name": "loadingDataAttributes"
+   },
+   {
+    "name": "buttonDataAttributes"
+   },
+   {
+    "name": "inputDataAttributes"
+   }
+  ],
+  "SearchInput": [
+   {
+    "name": "value"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "chipAriaLabel"
+   },
+   {
+    "name": "clearDraftAriaLabel"
+   },
+   {
+    "name": "getDataAttr"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "SegmentedControl.Item": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "prefixIcon"
+   },
+   {
+    "name": "value"
+   }
+  ],
+  "SegmentedControl.Root": [],
+  "SelectConstructor.PopoverContent": [],
+  "SelectConstructor.TextOption": [],
+  "SelectConstructor.Search": [],
+  "SelectConstructor.StickyWrapper": [
+   {
+    "name": "children"
+   }
+  ],
+  "SelectConstructor.InfoMessage": [],
+  "SelectConstructor.VirtualizedContent": [
+   {
+    "name": "options"
+   },
+   {
+    "name": "renderOption"
+   },
+   {
+    "name": "estimatedItemHeight",
+    "default": 40
+   },
+   {
+    "name": "hasMore",
+    "default": false
+   },
+   {
+    "name": "loadingMore",
+    "default": false
+   },
+   {
+    "name": "onLoadMore"
+   },
+   {
+    "name": "height",
+    "default": 300
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "SelectConstructor.Togglers.TextToggler": [],
+  "SelectConstructor.Togglers.ButtonToggler": [
+   {
+    "name": "option"
+   },
+   {
+    "name": "placeholder",
+    "default": "Placeholder..."
+   }
+  ],
+  "SelectConstructor.Label.TextLabelWithCounter": [
+   {
+    "name": "label"
+   }
+  ],
+  "SelectConstructor.Wrappers.TextWrapper": [],
+  "SelectConstructor.Wrappers.ButtonWrapper": [],
+  "SeverityTag": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "pallet"
+   },
+   {
+    "name": "level"
+   },
+   {
+    "name": "useColorForText",
+    "default": true
+   },
+   {
+    "name": "icon"
+   }
+  ],
+  "SideNav": [],
+  "SideNav.Back": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   }
+  ],
+  "SideNav.Footer": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   }
+  ],
+  "SideNav.Group": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "icon"
+   },
+   {
+    "name": "label"
+   }
+  ],
+  "SideNav.Item": [
+   {
+    "name": "icon"
+   },
+   {
+    "name": "label"
+   }
+  ],
+  "SideNav.List": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   }
+  ],
+  "SideNav.Separator": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataTestId"
+   }
+  ],
+  "SideNav.SubItem": [
+   {
+    "name": "label"
+   },
+   {
+    "name": "render"
+   }
+  ],
+  "SideNav.View": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "id"
+   }
+  ],
+  "SingleStatWidget": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "data"
+   },
+   {
+    "name": "description"
+   },
+   {
+    "name": "fields"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "singleValueDataAttributes"
+   },
+   {
+    "name": "smallFont",
+    "default": false
+   },
+   {
+    "name": "stressIndicatorDataAttributes"
+   }
+  ],
+  "SparkLineStatWidget": [
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "label"
+   },
+   {
+    "name": "labelStyle"
+   },
+   {
+    "name": "labelTooltip"
+   },
+   {
+    "name": "onLabelClick"
+   },
+   {
+    "name": "stat"
+   }
+  ],
+  "Spinner": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "StackedRadialChart": [],
+  "StartTrialPage": [
+   {
+    "name": "title"
+   },
+   {
+    "name": "description"
+   },
+   {
+    "name": "buttonText"
+   },
+   {
+    "name": "menuItems"
+   },
+   {
+    "name": "footer"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "renderDisplayContent"
+   },
+   {
+    "name": "customClassNames"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "getMenuItemDataAttributes"
+   }
+  ],
+  "StatListWidget": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "StatListWidget.Item": [
+   {
+    "name": "value"
+   },
+   {
+    "name": "valueColor"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "color"
+   },
+   {
+    "name": "bordered"
+   }
+  ],
+  "StatListWidget.CustomItem": [
+   {
+    "name": "children"
+   }
+  ],
+  "Stepper.BaseStep": [
+   {
+    "name": "index"
+   },
+   {
+    "name": "status"
+   },
+   {
+    "name": "label"
+   },
+   {
+    "name": "labelLayout"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "Stepper.Wrapper": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "current"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "layout"
+   },
+   {
+    "name": "onChange"
+   }
+  ],
+  "Submenu": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "trigger"
+   },
+   {
+    "name": "triggerText"
+   },
+   {
+    "name": "disabled"
+   },
+   {
+    "name": "initialOpen",
+    "default": false
+   },
+   {
+    "name": "isOpen"
+   },
+   {
+    "name": "onTriggerClick"
+   },
+   {
+    "name": "submenuClassName"
+   },
+   {
+    "name": "triggerWrapperClassName"
+   },
+   {
+    "name": "childrenWrapperClassName"
+   },
+   {
+    "name": "closeOnOutsideClick"
+   },
+   {
+    "name": "noArrowTriggerAnimation"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "Switcher": [
+   {
+    "name": "id"
+   },
+   {
+    "name": "isActive"
+   },
+   {
+    "name": "onButtonClick"
+   },
+   {
+    "name": "disable"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "titleClassName"
+   },
+   {
+    "name": "variant"
+   },
+   {
+    "name": "color"
+   },
+   {
+    "name": "dataAttributes"
+   },
+   {
+    "name": "ariaLabel"
+   }
+  ],
+  "SwitcherIndicator": [
+   {
+    "name": "initialActive",
+    "default": false
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "loading",
+    "default": false
+   },
+   {
+    "name": "onToggle"
+   },
+   {
+    "name": "activeLabel",
+    "default": "Active"
+   },
+   {
+    "name": "inactiveLabel",
+    "default": "Inactive"
+   },
+   {
+    "name": "hideIndicator"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "Table.Component": [],
+  "Table.TableBar": [],
+  "Table.Plugins.ActionsPlugin": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "selectedItems"
+   },
+   {
+    "name": "onSelectionItemsChange"
+   },
+   {
+    "name": "hideSelectedCount"
+   }
+  ],
+  "Table.Plugins.ActiveRowPlugin": [
+   {
+    "name": "activeRowId"
+   },
+   {
+    "name": "onActiveRowChange"
+   }
+  ],
+  "Table.Plugins.CellContextMenuPlugin": [
+   {
+    "name": "cellActions"
+   },
+   {
+    "name": "headerActions"
+   },
+   {
+    "name": "customCellActions"
+   },
+   {
+    "name": "customHeaderActions"
+   }
+  ],
+  "Table.Plugins.CheckboxFilterPlugin": [
+   {
+    "name": "values"
+   },
+   {
+    "name": "onApply"
+   }
+  ],
+  "Table.Plugins.DisabledRowsPlugin": [
+   {
+    "name": "disabledIds"
+   }
+  ],
+  "Table.Plugins.FilterPluginControlled": [
+   {
+    "name": "showButton",
+    "default": true
+   }
+  ],
+  "Table.Plugins.HighlightPlugin": [
+   {
+    "name": "highlightedIds"
+   }
+  ],
+  "Table.Plugins.LoadingPlugin": [],
+  "Table.Plugins.PaginationPlugin": [],
+  "Table.Plugins.PulsePaginationPlugin": [],
+  "Table.Plugins.RowActionsPlugin": [
+   {
+    "name": "rowDropdownActions"
+   },
+   {
+    "name": "customRowDropdownActions"
+   },
+   {
+    "name": "customRowInlineActions"
+   },
+   {
+    "name": "pinned"
+   },
+   {
+    "name": "width"
+   }
+  ],
+  "Table.Plugins.SelectionPlugin": [
+   {
+    "name": "selectedItems"
+   },
+   {
+    "name": "onSelectionChange"
+   },
+   {
+    "name": "hideSelectedCount"
+   },
+   {
+    "name": "showSelectAllDropdown",
+    "default": true
+   }
+  ],
+  "Table.Plugins.SortListenerPlugin": [
+   {
+    "name": "sort"
+   },
+   {
+    "name": "onChangeSort"
+   }
+  ],
+  "Table.Plugins.SummaryPlugin": [
+   {
+    "name": "customFooter"
+   }
+  ],
+  "Table.Plugins.TextSearchPlugin": [],
+  "Table.Defaults.HeaderComponentView": [],
+  "Table.Defaults.HeaderComponent": [],
+  "Table.Defaults.NoDataComponent": [],
+  "Table.Defaults.CellComponent": [],
+  "Table.Defaults.CheckboxComponent": [],
+  "Table.Defaults.RowWrapperComponent": [
+   {
+    "name": "component"
+   }
+  ],
+  "Table.Defaults.ColumnFilterView": [
+   {
+    "name": "filterProps"
+   }
+  ],
+  "Table.Defaults.CheckboxListFilterView": [
+   {
+    "name": "config"
+   },
+   {
+    "name": "identifier"
+   },
+   {
+    "name": "buttonRef"
+   }
+  ],
+  "Table.Actions.UpdateColumn": [],
+  "Table.Actions.UpdateColumns": [],
+  "Table.Actions.UpdateRow": [],
+  "Table.Actions.UpdateRows": [],
+  "Table.Actions.SortByValue": [],
+  "Table.Actions.SortByColumn": [],
+  "Table.Actions.RemoveSorting": [],
+  "Table.Actions.SetFilterByKey": [],
+  "Table.Actions.RemoveFilterByKey": [],
+  "Table.Actions.RemoveFilters": [],
+  "Table.Actions.SetOffset": [],
+  "Table.Actions.RemoveOffset": [],
+  "Table.Actions.SetSelection": [],
+  "Table.Actions.RemoveSelection": [],
+  "Table.Actions.SetHighlightedRows": [],
+  "Table.Actions.RemoveHighlightedRows": [],
+  "Table.Actions.SetDisabledRows": [],
+  "Table.Actions.RemoveDisabledRows": [],
+  "Table.Actions.SetActiveRow": [],
+  "Table.Actions.RemoveActiveRow": [],
+  "Table.Actions.SetColumnDragAndDropDisabled": [],
+  "Table.Actions.SetSummary": [],
+  "Table.Actions.RemoveSummary": [],
+  "Table.Plugin.Components.PaginationComponent": [],
+  "Table.Plugin.Components.TextSearchComponent": [],
+  "Table.Plugin.Components.SimplePageSizeSelect": [],
+  "Tabs": [
+   {
+    "name": "activeTab"
+   },
+   {
+    "name": "activeTabClassName"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "compressTabs"
+   },
+   {
+    "name": "onChange"
+   },
+   {
+    "name": "tabClassName"
+   },
+   {
+    "name": "tabs"
+   }
+  ],
+  "Tag": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "text"
+   },
+   {
+    "name": "color"
+   },
+   {
+    "name": "useColorForText",
+    "default": true
+   },
+   {
+    "name": "backgroundColor"
+   },
+   {
+    "name": "iconsClassName"
+   },
+   {
+    "name": "IconLeft"
+   },
+   {
+    "name": "IconRight"
+   },
+   {
+    "name": "uppercased",
+    "default": true
+   }
+  ],
+  "TagOverflowPopover": [
+   {
+    "name": "count"
+   },
+   {
+    "name": "title"
+   },
+   {
+    "name": "triggerText"
+   },
+   {
+    "name": "triggerClassName"
+   },
+   {
+    "name": "triggerColor"
+   },
+   {
+    "name": "triggerVariant",
+    "default": "filled"
+   },
+   {
+    "name": "placement"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "popoverClassName"
+   },
+   {
+    "name": "search"
+   },
+   {
+    "name": "onSearchChange"
+   },
+   {
+    "name": "searchPlaceholder"
+   },
+   {
+    "name": "loading"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "TagOverflowPopover.Group": [
+   {
+    "name": "groupId"
+   },
+   {
+    "name": "groupLabel"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "TagOverflowPopover.ItemList": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "TagsInputCheckboxMultiSelect": [],
+  "Text": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "color"
+   },
+   {
+    "name": "component"
+   },
+   {
+    "name": "dataTestId"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "truncate"
+   },
+   {
+    "name": "variant"
+   }
+  ],
+  "Textarea": [
+   {
+    "name": "label"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "maxLength"
+   },
+   {
+    "name": "reference"
+   }
+  ],
+  "TextButton": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "reference"
+   },
+   {
+    "name": "leftIcon"
+   },
+   {
+    "name": "rightIcon"
+   },
+   {
+    "name": "type",
+    "default": "button"
+   },
+   {
+    "name": "id"
+   },
+   {
+    "name": "autoFocus"
+   },
+   {
+    "name": "role"
+   },
+   {
+    "name": "tabIndex"
+   },
+   {
+    "name": "aria-haspopup"
+   },
+   {
+    "name": "aria-expanded"
+   },
+   {
+    "name": "aria-labelledby"
+   },
+   {
+    "name": "aria-describedby"
+   },
+   {
+    "name": "aria-controls"
+   }
+  ],
+  "TextSelect": [
+   {
+    "name": "ariaLabel"
+   },
+   {
+    "name": "variant",
+    "default": "primary-20"
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "loading",
+    "default": false
+   },
+   {
+    "name": "fullWidth",
+    "default": false
+   },
+   {
+    "name": "options"
+   },
+   {
+    "name": "getLabel"
+   },
+   {
+    "name": "getId"
+   },
+   {
+    "name": "selectedOption"
+   },
+   {
+    "name": "setSelectedOption"
+   },
+   {
+    "name": "LabelComponent"
+   },
+   {
+    "name": "search"
+   },
+   {
+    "name": "onSearchChange"
+   },
+   {
+    "name": "searchPlaceholder"
+   },
+   {
+    "name": "placeholder"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "infoMessage"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "hasClearIcon"
+   },
+   {
+    "name": "defaultOption"
+   },
+   {
+    "name": "disabledIds"
+   },
+   {
+    "name": "pinnedId"
+   },
+   {
+    "name": "popoverClassName"
+   },
+   {
+    "name": "textTogglerClassName"
+   },
+   {
+    "name": "popoverWrapperClassName"
+   },
+   {
+    "name": "textOptionClassName"
+   },
+   {
+    "name": "onFocus"
+   },
+   {
+    "name": "onBlur"
+   },
+   {
+    "name": "searchAutoFocus",
+    "default": true
+   },
+   {
+    "name": "hasLabelTooltip",
+    "default": true
+   },
+   {
+    "name": "virtualized",
+    "default": false
+   },
+   {
+    "name": "estimatedItemHeight",
+    "default": 40
+   },
+   {
+    "name": "hasMore",
+    "default": false
+   },
+   {
+    "name": "loadingMore",
+    "default": false
+   },
+   {
+    "name": "onLoadMore"
+   },
+   {
+    "name": "popoverMaxHeight"
+   }
+  ],
+  "TextSlider": [
+   {
+    "name": "arrowClassName"
+   },
+   {
+    "name": "arrowVariant",
+    "default": "icon-20"
+   },
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "disabledNextArrow",
+    "default": false
+   },
+   {
+    "name": "disabledPrevArrow",
+    "default": false
+   },
+   {
+    "name": "hasNextArrow",
+    "default": true
+   },
+   {
+    "name": "hasPrevArrow",
+    "default": true
+   },
+   {
+    "name": "nextArrowAriaLabel",
+    "default": "Next"
+   },
+   {
+    "name": "prevArrowAriaLabel",
+    "default": "Previous"
+   },
+   {
+    "name": "onNextClick"
+   },
+   {
+    "name": "onPrevClick"
+   },
+   {
+    "name": "textClassName"
+   }
+  ],
+  "Timeline": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "Timeline.Header": [
+   {
+    "name": "time"
+   },
+   {
+    "name": "itemCount"
+   },
+   {
+    "name": "countText",
+    "default": "items"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "Timeline.Row": [
+   {
+    "name": "icon"
+   },
+   {
+    "name": "iconClassname"
+   },
+   {
+    "name": "text"
+   },
+   {
+    "name": "isSelected"
+   },
+   {
+    "name": "onClick"
+   },
+   {
+    "name": "getDataAttributes"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "textWrapperClassName"
+   }
+  ],
+  "TimeSelect": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "getSelectDateDataAttributes"
+   },
+   {
+    "name": "showIcon",
+    "default": true
+   },
+   {
+    "name": "timeRangePickerTooltip",
+    "default": "Select Time"
+   }
+  ],
+  "TinyBarChart": [
+   {
+    "name": "colorPalette"
+   },
+   {
+    "name": "data"
+   },
+   {
+    "name": "height"
+   },
+   {
+    "name": "keyID"
+   },
+   {
+    "name": "width"
+   }
+  ],
+  "TinyLineChart": [
+   {
+    "name": "colorPalette"
+   },
+   {
+    "name": "data"
+   },
+   {
+    "name": "height"
+   },
+   {
+    "name": "keyID"
+   },
+   {
+    "name": "width"
+   }
+  ],
+  "Toggle": [
+   {
+    "name": "reference"
+   },
+   {
+    "name": "id"
+   },
+   {
+    "name": "icon"
+   },
+   {
+    "name": "label"
+   },
+   {
+    "name": "prefix"
+   },
+   {
+    "name": "suffix"
+   },
+   {
+    "name": "aria-describedby"
+   }
+  ],
+  "ToggleGroup": [],
+  "ToggleTabs": [
+   {
+    "name": "tabs"
+   },
+   {
+    "name": "activeTab"
+   },
+   {
+    "name": "setActiveTab"
+   },
+   {
+    "name": "buttonClassName"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "dataAttributes"
+   }
+  ],
+  "TooltipLayout.Container": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "TooltipLayout.Header": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "TooltipLayout.Body": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "TreeCheckboxMultiSelect": [],
+  "TreeSelect": [],
+  "TreeTextSelect": [],
+  "TrendIndicator": [
+   {
+    "name": "direction"
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "label"
+   },
+   {
+    "name": "sentiment"
+   },
+   {
+    "name": "size"
+   },
+   {
+    "name": "badge"
+   },
+   {
+    "name": "className"
+   }
+  ],
+  "TrendTag": [
+   {
+    "name": "className"
+   },
+   {
+    "name": "value"
+   },
+   {
+    "name": "palette"
+   },
+   {
+    "name": "level"
+   },
+   {
+    "name": "trend"
+   },
+   {
+    "name": "ArrowDownIcon"
+   },
+   {
+    "name": "ArrowUpIcon"
+   }
+  ],
+  "UiKitProvider": [],
+  "WidgetLayout.Container": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "WidgetLayout.Header": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "WidgetLayout.Body": [
+   {
+    "name": "children"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "loading"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "WidgetsLayout": [
+   {
+    "name": "variant"
+   },
+   {
+    "name": "children"
+   }
+  ],
+  "WidgetsLayout.Item": [
+   {
+    "name": "children"
+   }
+  ],
+  "Wizard": [
+   {
+    "name": "isModal",
+    "default": false
+   },
+   {
+    "name": "modalProps"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "WizardSteps.ConfirmationStep": [
+   {
+    "name": "label"
+   },
+   {
+    "name": "icon"
+   },
+   {
+    "name": "className"
+   },
+   {
+    "name": "iconClassName"
+   },
+   {
+    "name": "labelClassName"
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ],
+  "WizardSteps.SummaryStep": [
+   {
+    "name": "sections"
+   },
+   {
+    "name": "disabled",
+    "default": false
+   },
+   {
+    "name": "getDataAttributes"
+   }
+  ]
+ }
+}

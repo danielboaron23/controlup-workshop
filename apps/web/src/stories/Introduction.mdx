@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction" />
+
+# ControlUp workshop: Pulse and the product
+
+This Storybook is the map of the workshop repo. It shows **Pulse**, ControlUp's design system,
+and the product screens that are built from it.
+
+Everything here is rendered from the real code in the repo. Change a token or a component and
+this Storybook changes with it.
+
+> This is a workshop demo built from ControlUp's design files. It is not ControlUp production code,
+> and all the data in it is made up.
+
+## What is inside
+
+- **Foundations.** Colors, typography, spacing, radius, shadows and icons. They live in `packages/ui-kit/tokens.json`.
+- **Pulse components.** The building blocks: buttons, fields, menus, tables, modals. They live in `packages/ui-kit` and are imported as `@cu/ui-kit`.
+- **Product → Components.** Small pieces built for this product from Pulse. They live in `apps/web/src/components`.
+- **Product → Screens.** The full pages, in each state the design shows. They live in `apps/web/src/screens`.
+
+## The three layers
+
+```
+tokens      →   components   →   screens
+(values)        (building        (pages)
+                 blocks)
+```
+
+- A **token** is a named value, like `--color-text-standard-primary` or `--spacing-space-400`.
+- A **component** comes from Pulse. It already uses the right tokens.
+- A **screen** is made of components, laid out with tokens. It adds no colors or sizes of its own.
+
+## Four themes
+
+Pulse has four themes: light and dark, each with the classic colors or the newer "Pulse colors".
+Use the **Theme** button in the toolbar above to switch. In the product the same switch is in the
+account menu (the avatar at the top right).
+
+## Run it
+
+```bash
+pnpm storybook
+```
+
+The product itself runs with `pnpm web`. Both read the same Pulse and the same tokens.

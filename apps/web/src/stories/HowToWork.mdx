@@ -1,0 +1,69 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="How to work with the system" />
+
+# How to work with the system
+
+Use this page when you ask Claude Code for a change. Naming the right layer gets you a better result.
+
+## 1. Adding something to a screen → compose Pulse components
+
+Example: "add a 'Last run by' column to the scripts table".
+
+- Look in **Pulse components** for parts that already exist. Most of what a screen needs is there.
+- Look in **Product → Screens** for the page you are changing, and in `apps/web/src/screens` for its code.
+- Lay things out with spacing tokens. Do not add colors or font sizes.
+
+## 2. Changing what a screen shows → change the data
+
+Example: "add three scripts that failed on every device".
+
+- All the content is mock data in `packages/data/src`. Scripts, devices, the menu, the risk levels.
+- Edit it there and the product and this Storybook update.
+
+## 3. A piece that repeats → make a product component
+
+Example: "a status chip that shows running / succeeded / failed".
+
+- Build it from Pulse components in `apps/web/src/components`.
+- Add it to **Product → Components** with every state it has.
+
+## 4. Changing a look that repeats everywhere → change a token
+
+Example: "make the primary blue darker".
+
+- Edit `packages/ui-kit/tokens.json`.
+- Run `pnpm tokens`. This rewrites the token stylesheet the product loads.
+- Check the result in **Foundations**, in all four themes.
+
+Do this rarely. A token change touches every screen, and in real life it is a decision for the
+design system team.
+
+## Rules
+
+1. **Pulse first.** If Pulse has the component, use it. Do not rebuild a button, a menu or a modal.
+2. **Tokens only.** No raw hex colors, no pixel font sizes. Colors, spacing, radius and text styles
+   all come from **Foundations**.
+3. **Semantic colors, not primitives.** `--color-text-standard-primary`, not `--color-gray-900`.
+   Only semantic tokens follow the theme.
+4. **Check every theme.** A change is done when it looks right in light, dark and both Pulse themes.
+5. **Every new component gets a story** with all of its states.
+
+## Good prompts
+
+- "Add a `Last run by` column to the scripts table, after `Last run`. Use the same cell style as
+  `Last updated`. Add the data to `packages/data/src/scripts.ts`."
+- "Build the banner from Pulse components only. Check **Pulse components → Everything in Pulse**
+  for an alert or banner component before making one."
+- "Show me which Pulse components the Run panel uses."
+- "Open **Product → Screens → Library: run panel** in all four themes and tell me what looks wrong."
+
+## What is known about Pulse here
+
+This repo has Pulse as a compiled package: the same code ControlUp ships, without its source or its
+documentation site. So:
+
+- Every component and icon is here and works.
+- The examples in **Pulse components** are taken from how the design files use each component.
+- For a component with no example page, the list in **Everything in Pulse** gives its name, its
+  parts and the prop names that could be read from the compiled code. Try it in a story first.

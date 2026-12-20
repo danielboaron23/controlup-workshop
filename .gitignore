@@ -1,0 +1,10 @@
+node_modules
+/apps/*/dist
+*.log
+.DS_Store
+storybook-static
+*.local
+*.tsbuildinfo
+
+# Internal planning notes (pricing, facilitator plan) — not shared with participants
+docs/BRIEF.md

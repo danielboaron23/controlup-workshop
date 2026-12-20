@@ -1,0 +1,15 @@
+{
+  "name": "controlup-workshop",
+  "private": true,
+  "scripts": {
+    "web": "pnpm --filter web dev",
+    "storybook": "pnpm --filter web storybook",
+    "tokens": "pnpm --filter @cu/ui-kit tokens",
+    "build": "pnpm --filter web build",
+    "check": "pnpm --filter web exec tsc -b && pnpm --filter web lint"
+  },
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=22.18"
+  }
+}

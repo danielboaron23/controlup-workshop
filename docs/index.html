@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Getting ready for the workshop · Claude Code for Designers</title>
+<meta name="description" content="Everything to install before the Claude Code for Designers workshop, step by step." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233676b4'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #212121;
+    --ink-soft: #4b5563;
+    --muted: #6b7280;
+    --line: #e4e4e7;
+    --bg: #ffffff;
+    --tint: #f3f9ff;
+    --surface: #fafafa;
+    --blue: #3676b4;
+    --blue-dark: #245c8e;
+    --blue-soft: #e3f3ff;
+    --green: #126b3c;
+    --green-soft: #dcfce7;
+    --amber-soft: #fff7e6;
+    --code: #11152a;
+    --radius: 20px;
+    --shadow: 0 1px 2px rgba(28, 33, 53, .04), 0 12px 32px rgba(28, 33, 53, .08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue-dark); }
+  .wrap { width: min(880px, 100% - 40px); margin-inline: auto; }
+
+  .bar { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar-in { display: flex; align-items: center; gap: 16px; height: 68px; }
+  .brand { font-weight: 600; font-size: 16px; white-space: nowrap; }
+  .bar .tag { font-size: 13px; color: var(--muted); border-inline-start: 1px solid var(--line); padding-inline-start: 16px; }
+  .meter { margin-inline-start: auto; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .track { width: 140px; height: 8px; border-radius: 99px; background: var(--blue-soft); overflow: hidden; }
+  .fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #8ec5f2, var(--blue)); transition: width .4s ease; }
+
+  .hero { background: radial-gradient(1000px 420px at 50% -80px, #dcefff 0%, rgba(220,239,255,0) 70%); padding: 72px 0 40px; text-align: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; font-size: 14px; font-weight: 500; box-shadow: var(--shadow); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  h1 { font-size: clamp(36px, 6.4vw, 60px); line-height: 1.12; font-weight: 500; letter-spacing: -.02em; margin: 24px 0 16px; }
+  .lead { font-size: 19px; color: var(--ink-soft); max-width: 600px; margin: 0 auto 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 500; font-size: 16px; padding: 13px 26px; border-radius: 99px; transition: background .15s; }
+  .btn:hover { background: var(--blue-dark); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; text-align: start; }
+  .fact { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow); }
+  .fact b { display: block; font-size: 22px; font-weight: 600; }
+  .fact span { font-size: 14px; color: var(--muted); }
+
+  .os { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 40px 0 0; flex-wrap: wrap; }
+  .os-label { font-weight: 500; }
+  .os-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 4px; }
+  .os-switch button { font: inherit; font-size: 15px; font-weight: 500; color: var(--ink-soft); background: none; border: 0; border-radius: 99px; padding: 8px 20px; cursor: pointer; }
+  .os-switch button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .os-switch button:focus-visible { outline: 3px solid var(--blue-soft); }
+  body[data-os="mac"] .win, body[data-os="win"] .mac { display: none; }
+
+  .notice { display: flex; gap: 14px; background: var(--amber-soft); border: 1px solid #fde3a7; border-radius: 16px; padding: 18px 20px; margin: 28px 0 8px; }
+  .notice .ico { font-size: 22px; line-height: 1.3; }
+  .notice p { margin: 0; }
+
+  .steps { padding: 24px 0 40px; }
+  .step { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin-top: 20px; transition: border-color .2s, background .2s; }
+  .step.done { border-color: #b7e4c7; background: #fbfffc; }
+  .step-head { display: flex; align-items: flex-start; gap: 16px; }
+  .num { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue-dark); font-weight: 600; font-size: 17px; transition: background .2s, color .2s; }
+  .step.done .num { background: var(--green); color: #fff; }
+  .step h2 { font-size: 23px; font-weight: 600; margin: 4px 0 2px; line-height: 1.3; }
+  .time { font-size: 14px; color: var(--muted); }
+  .body { margin-top: 16px; padding-inline-start: 56px; }
+  .body p { margin: 0 0 12px; }
+  ol.do { margin: 0 0 14px; padding-inline-start: 22px; }
+  ol.do li { margin-bottom: 8px; padding-inline-start: 4px; }
+  ol.do li::marker { color: var(--blue-dark); font-weight: 600; }
+  kbd { font-family: inherit; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+  .ui { font-weight: 500; background: var(--tint); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+  .cmd { display: flex; align-items: center; gap: 12px; background: var(--code); color: #e7ecff; border-radius: 12px; padding: 12px 12px 12px 16px; margin: 10px 0 14px; }
+  .cmd.win, .cmd.mac { display: flex; }
+  .cmd code { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14.5px; overflow-x: auto; white-space: nowrap; }
+  .copy { flex: none; font-family: inherit; font-size: 13px; font-weight: 500; color: #fff; background: rgba(255,255,255,.14); border: 0; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  .copy:hover { background: rgba(255,255,255,.24); }
+  .copy.ok { background: var(--green); }
+  .check { display: flex; gap: 12px; background: var(--green-soft); border-radius: 12px; padding: 14px 16px; margin: 4px 0 16px; font-size: 16px; }
+  .check b { display: block; }
+  .tip { background: var(--tint); border-radius: 12px; padding: 14px 16px; margin: 4px 0 16px; font-size: 16px; }
+  .mark { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; font-weight: 500; border: 1px solid var(--line); border-radius: 99px; padding: 10px 18px 10px 14px; background: var(--bg); position: relative; }
+  .mark input { position: absolute; opacity: 0; }
+  .box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #9aa1b1; display: grid; place-items: center; transition: all .15s; }
+  .box svg { opacity: 0; }
+  .mark input:checked + .box { background: var(--green); border-color: var(--green); }
+  .mark input:checked + .box svg { opacity: 1; }
+  .mark input:focus-visible + .box { outline: 3px solid var(--blue-soft); }
+  .step.done .mark { border-color: #b7e4c7; color: var(--green); }
+
+  .finish { text-align: center; background: linear-gradient(180deg, #245c8e, #3676b4); color: #fff; border-radius: 28px; padding: 48px 28px; margin: 12px 0 56px; }
+  .finish h2 { font-size: 30px; font-weight: 500; margin: 0 0 8px; }
+  .finish p { margin: 0 auto; max-width: 520px; opacity: .95; }
+  .finish .state { display: none; }
+  .finish.ready .state { display: block; }
+  .finish.ready .pending { display: none; }
+
+  .help h2 { font-size: 28px; font-weight: 500; margin: 0 0 16px; }
+  details { border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; margin-bottom: 10px; background: var(--bg); }
+  summary { cursor: pointer; font-weight: 500; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--blue-dark); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 0 0 16px; color: var(--ink-soft); }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 48px 0 56px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .bar .tag, .track { display: none; }
+    .facts { grid-template-columns: 1fr; }
+    .step { padding: 22px 18px; }
+    .body { padding-inline-start: 0; }
+    .hero { padding-top: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body data-os="mac">
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <span class="brand">Claude Code for Designers</span>
+    <span class="tag">ControlUp workshop</span>
+    <div class="meter" aria-live="polite">
+      <span id="count">0 of 6</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span> Workshop setup · with Daniel Boaron</span>
+    <h1>6 steps, and you are<br />ready for the workshop</h1>
+    <p class="lead">In the workshop we work on a real copy of a ControlUp screen, built with Pulse. To start working right away, a few things need to be installed first. Everything is explained here, step by step.</p>
+    <a class="btn" href="#step-1">Let’s start →</a>
+    <div class="facts">
+      <div class="fact"><b>About 30 minutes</b><span>Most of it is waiting for downloads</span></div>
+      <div class="fact"><b>Mac or Windows</b><span>With about 2 GB of free space</span></div>
+      <div class="fact"><b>The day before</b><span>Not on the morning of the workshop</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="os">
+    <span class="os-label" id="os-label">My computer is a</span>
+    <div class="os-switch" role="group" aria-labelledby="os-label">
+      <button type="button" data-os="mac" aria-pressed="true">Mac</button>
+      <button type="button" data-os="win" aria-pressed="false">Windows PC</button>
+    </div>
+  </div>
+
+  <div class="notice">
+    <span class="ico">💡</span>
+    <p><b>No coding experience is needed.</b> You will copy a few lines and paste them. Each step ends with a way to check that it worked.</p>
+  </div>
+
+  <section class="steps">
+
+    <article class="step" id="step-1">
+      <div class="step-head"><span class="num">1</span><div><h2>Install the Claude app</h2><span class="time">5 minutes</span></div></div>
+      <div class="body">
+        <p>This is the app we work in for the whole workshop.</p>
+        <ol class="do">
+          <li>Download the app from <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> and install it.</li>
+          <li>Open it and sign in with the account you will use in the workshop. If you are not sure which account that is, ask Daniel.</li>
+          <li>Check that you see the <span class="ui">Code</span> tab at the top and that it opens.</li>
+        </ol>
+        <div class="check"><span>✅</span><div><b>How do I know it worked?</b>The app is open, you are signed in, and the Code tab opens.</div></div>
+        <label class="mark"><input type="checkbox" data-step="1" /><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>I finished this step</label>
+      </div>
+    </article>
+
+    <article class="step" id="step-2">
+      <div class="step-head"><span class="num">2</span><div><h2>Install Node.js</h2><span class="time">5 minutes</span></div></div>
+      <div class="body">
+        <p>Node.js is the engine that runs the project on your computer. You install it once and forget about it.</p>
+        <ol class="do">
+          <li>Go to <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> and download the version marked <span class="ui">LTS</span>.</li>
+          <li>Open the file you downloaded and click <span class="ui">Continue</span><span class="win"> / <span class="ui">Next</span></span> until the end.</li>
+          <li class="mac">Now check that it worked. Open the Terminal: press <kbd>⌘ Command</kbd> + <kbd>Space</kbd>, type <span class="ui">Terminal</span> and press <kbd>Enter</kbd>.</li>
+          <li class="win">Now check that it worked. Open PowerShell: press the <kbd>Windows</kbd> key, type <span class="ui">PowerShell</span> and press <kbd>Enter</kbd>.</li>
+          <li>Copy the line below, paste it into the window that opened and press <kbd>Enter</kbd>:</li>
+        </ol>
+        <div class="cmd"><code>node -v</code><button class="copy" type="button">Copy</button></div>
+        <div class="check"><span>✅</span><div><b>How do I know it worked?</b>A version number appears, for example v24.14.0. The first number should be 22 or higher.</div></div>
+        <div class="tip">Keep the <span class="mac">Terminal</span><span class="win">PowerShell</span> window open. We use it in the next steps too.</div>
+        <label class="mark"><input type="checkbox" data-step="2" /><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>I finished this step</label>
+      </div>
+    </article>
+
+    <article class="step" id="step-3">
+      <div class="step-head"><span class="num">3</span><div><h2>Install pnpm</h2><span class="time">2 minutes</span></div></div>
+      <div class="body">
+        <p>pnpm is a small tool that downloads all the parts the project needs.</p>
+        <ol class="do">
+          <li>In the <span class="mac">Terminal</span><span class="win">PowerShell</span> window, paste the line below and press <kbd>Enter</kbd>:</li>
+        </ol>
+        <div class="cmd mac"><code>sudo npm install -g pnpm</code><button class="copy" type="button">Copy</button></div>
+        <div class="cmd win"><code>npm install -g pnpm</code><button class="copy" type="button">Copy</button></div>
+        <div class="tip mac"><b>The computer will ask for a password.</b> This is the password you use to sign in to your Mac. It is needed because the tool is installed for the whole computer. Nothing shows on screen while you type it, and that is normal. Type it and press <kbd>Enter</kbd>.</div>
+        <ol class="do" start="2">
+          <li>Check that it worked:</li>
+        </ol>
+        <div class="cmd"><code>pnpm -v</code><button class="copy" type="button">Copy</button></div>
+        <div class="check"><span>✅</span><div><b>How do I know it worked?</b>A version number appears, for example 10.30.3.</div></div>
+        <label class="mark"><input type="checkbox" data-step="3" /><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>I finished this step</label>
+      </div>
+    </article>
+
+    <article class="step" id="step-4">
+      <div class="step-head"><span class="num">4</span><div><h2>Install Git</h2><span class="time">5 to 10 minutes</span></div></div>
+      <div class="body">
+        <p>Git is the tool that downloads the project and keeps track of every change you make to it.</p>
+        <ol class="do mac">
+          <li>In the Terminal, paste the line below and press <kbd>Enter</kbd>:</li>
+        </ol>
+        <div class="cmd mac"><code>xcode-select --install</code><button class="copy" type="button">Copy</button></div>
+        <ol class="do mac" start="2">
+          <li>A window opens. Click <span class="ui">Install</span>, agree to the terms, and wait for it to finish.</li>
+          <li>If the Terminal says the tools are <b>already installed</b>, you have Git. Go on.</li>
+          <li>Check that it worked:</li>
+        </ol>
+        <ol class="do win">
+          <li>Download Git from <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com/download/win</a>.</li>
+          <li>Open the file you downloaded and click <span class="ui">Next</span> until the end. The suggested settings are fine.</li>
+          <li><b>Close PowerShell and open it again</b>, so it knows about Git.</li>
+          <li>Check that it worked:</li>
+        </ol>
+        <div class="cmd"><code>git --version</code><button class="copy" type="button">Copy</button></div>
+        <div class="check"><span>✅</span><div><b>How do I know it worked?</b>A line that starts with “git version” appears.</div></div>
+        <label class="mark"><input type="checkbox" data-step="4" /><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>I finished this step</label>
+      </div>
+    </article>
+
+    <article class="step" id="step-5">
+      <div class="step-head"><span class="num">5</span><div><h2>Get the project, with Claude</h2><span class="time">5 minutes</span></div></div>
+      <div class="body">
+        <p>We download the workshop project through Claude, exactly the way we will work in the workshop: you ask in words, and it does the work.</p>
+        <ol class="do">
+          <li>Open <span class="mac"><span class="ui">Finder</span></span><span class="win"><span class="ui">File Explorer</span></span>, go to your <span class="ui">Documents</span> folder and create a new, empty folder named <b>controlup-workshop</b>.</li>
+          <li>Open the Claude app and go to the <span class="ui">Code</span> tab.</li>
+          <li>Choose the <b>controlup-workshop</b> folder you created.</li>
+          <li>Copy the sentence below, paste it into the message box and send it:</li>
+        </ol>
+        <div class="cmd"><code>Clone https://github.com/danielboaron23/controlup-workshop.git into this folder and run pnpm install.</code><button class="copy" type="button">Copy</button></div>
+        <ol class="do" start="5">
+          <li>Before Claude runs anything on your computer, it shows what it is about to do and asks for your approval. Read the request. Here it should be downloading the project and installing it.</li>
+        </ol>
+        <div class="tip"><b>The folder must be empty, and you must choose exactly that folder</b>, not all of Documents. That way Claude also finds the project in the next step.</div>
+        <div class="check"><span>✅</span><div><b>How do I know it worked?</b>Claude writes that the download and the install finished, and the controlup-workshop folder now has files and folders in it, for example “apps” and “packages”.</div></div>
+        <label class="mark"><input type="checkbox" data-step="5" /><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>I finished this step</label>
+      </div>
+    </article>
+
+    <article class="step" id="step-6">
+      <div class="step-head"><span class="num">6</span><div><h2>Final check: run everything</h2><span class="time">5 minutes</span></div></div>
+      <div class="body">
+        <p>This is the moment you see that everything works, exactly the way we will work in the workshop.</p>
+        <ol class="do">
+          <li>Stay in the same conversation with Claude from the previous step. If you closed it, open the <span class="ui">Code</span> tab and choose the controlup-workshop folder again.</li>
+          <li>Copy the sentence below, paste it into the message box and send it:</li>
+        </ol>
+        <div class="cmd"><code>Run the web app and Storybook.</code><button class="copy" type="button">Copy</button></div>
+        <ol class="do" start="3">
+          <li>Here too Claude asks for approval before it runs. The request should be running the project you downloaded.</li>
+        </ol>
+        <div class="check"><span>✅</span><div><b>How do I know it worked?</b>You see two things in the browser inside the app: the ControlUp “Library” page with a table of scripts, and Storybook, with “Pulse components” in its side menu.</div></div>
+        <label class="mark"><input type="checkbox" data-step="6" /><span class="box"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>I finished this step</label>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="finish" id="finish">
+    <div class="pending">
+      <h2>Almost there</h2>
+      <p>Tick each step you finished. When all six are ticked, you are ready.</p>
+    </div>
+    <div class="state">
+      <h2>🎉 You are ready for the workshop</h2>
+      <p>Everything is installed and working. See you there! If something went wrong on the way and did not get solved, send Daniel a screenshot before the workshop.</p>
+    </div>
+  </section>
+
+  <section class="help">
+    <h2>Stuck? It happens</h2>
+    <details><summary>The <span class="mac">Terminal</span><span class="win">PowerShell</span> window says “command not found” or “is not recognized”</summary><p>Usually this means the install from the previous step did not finish, or the window was open before it finished. Close the window, open it again and try once more. If it comes back, repeat the Node.js step (step 2).</p></details>
+    <details class="mac"><summary>Installing pnpm failed (EACCES or permission denied)</summary><p>Check that you copied the whole line, including the word sudo at the start, and that you typed your Mac password. If you do not have administrator rights on your work computer, ask your IT team for help or send Daniel a screenshot.</p></details>
+    <details class="win"><summary>PowerShell says running scripts is disabled when I type pnpm</summary><p>Some work computers block this. Type <b>pnpm.cmd -v</b> instead. If that shows a version number, pnpm is installed and Claude will be able to use it. If not, ask your IT team for help or send Daniel a screenshot.</p></details>
+    <details><summary>Downloading the project fails</summary><p>If Claude writes that Git is missing, go back to step 4, then ask Claude to try again.</p><p>If Claude writes that the folder is not empty, check that you chose the new folder you created and not another one.</p></details>
+    <details><summary>Claude writes that a port is in use</summary><p>Another program on your computer is using the same channel. Close other projects that are running and try again, or send Daniel a screenshot.</p></details>
+    <details><summary>I do not see the Code tab in the Claude app</summary><p>Check that the app is up to date and that you are signed in with the account for the workshop. If the tab is still missing, send Daniel a screenshot.</p></details>
+    <details><summary>Something else does not work</summary><p>Take a screenshot of the message you got and send it to Daniel, with the number of the step you are stuck on. Before the day of the workshop is best, so there is time to solve it.</p></details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Setup page for the Claude Code for Designers workshop · Daniel Boaron, Design AI<br />This page was made for the ControlUp design team. It is not an official ControlUp page.</div>
+</footer>
+
+<script>
+  // Mac or Windows: remembered, and guessed from the browser on the first visit.
+  const OS_KEY = 'controlup-workshop-setup-os';
+  const osButtons = [...document.querySelectorAll('.os-switch button')];
+  function setOs(os) {
+    document.body.dataset.os = os;
+    osButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.os === os)));
+  }
+  let os = null;
+  try { os = localStorage.getItem(OS_KEY); } catch (e) {}
+  if (os !== 'mac' && os !== 'win') os = /Win/i.test(navigator.platform || navigator.userAgent) ? 'win' : 'mac';
+  setOs(os);
+  osButtons.forEach((b) => b.addEventListener('click', () => {
+    setOs(b.dataset.os);
+    try { localStorage.setItem(OS_KEY, b.dataset.os); } catch (e) {}
+  }));
+
+  const boxes = [...document.querySelectorAll('input[data-step]')];
+  const KEY = 'controlup-workshop-setup-steps';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+
+  function render() {
+    const done = boxes.filter((b) => b.checked).length;
+    boxes.forEach((b) => b.closest('.step').classList.toggle('done', b.checked));
+    document.getElementById('count').textContent = done + ' of ' + boxes.length;
+    document.getElementById('fill').style.width = (done / boxes.length) * 100 + '%';
+    document.getElementById('finish').classList.toggle('ready', done === boxes.length);
+  }
+  boxes.forEach((b) => {
+    b.checked = !!saved[b.dataset.step];
+    b.addEventListener('change', () => {
+      saved[b.dataset.step] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      render();
+      if (b.checked) {
+        const next = document.getElementById('step-' + (Number(b.dataset.step) + 1)) || document.getElementById('finish');
+        next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+  render();
+
+  document.querySelectorAll('.copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.parentElement.querySelector('code');
+      try { await navigator.clipboard.writeText(code.textContent); }
+      catch (e) {
+        const r = document.createRange(); r.selectNodeContents(code);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        document.execCommand('copy'); s.removeAllRanges();
+      }
+      btn.textContent = 'Copied ✓'; btn.classList.add('ok');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1600);
+    });
+  });
+</script>
+</body>
+</html>

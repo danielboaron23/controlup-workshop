@@ -1,0 +1,260 @@
+/* The app frame: top bar, side menu, content area, page header. */
+
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 600px;
+}
+
+/* --- top bar --- */
+.topbar {
+  position: relative;
+  z-index: 20;
+  flex: none;
+  height: 64px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-space-600);
+  padding: 0 var(--spacing-space-600);
+  background: var(--color-fill-surface-primary);
+  border-bottom: var(--border-width-100) solid var(--color-fill-neutral-secondary);
+}
+
+.topbar-start {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-600);
+  flex: none;
+}
+
+.company-logo {
+  display: block;
+  flex: none;
+  width: 144.5px;
+  height: 51.4px;
+  margin: 0 -7.8px 0 -8.7px;
+  color: var(--color-text-standard-primary);
+}
+
+.partner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-150);
+}
+
+.topbar-search {
+  flex: 0 1 473px;
+  min-width: 0;
+}
+
+.topbar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-400);
+  flex: none;
+}
+
+/* The red dot on the bell. */
+.notif {
+  position: relative;
+  display: inline-flex;
+}
+
+.notif > i {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border-radius: var(--border-radius-full);
+  background: var(--color-fill-destructive-primary);
+  border: 2px solid var(--color-fill-surface-primary);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .topbar-search,
+  .hide-narrow {
+    display: none;
+  }
+}
+
+/* --- account menu --- */
+.avatar-trigger {
+  padding: 0;
+  border-radius: var(--border-radius-full);
+}
+
+.account-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-300);
+  padding: var(--spacing-space-200) var(--spacing-space-300);
+}
+
+.account-name {
+  font: var(--font-text-body-medium-bold);
+  color: var(--color-text-standard-primary);
+}
+
+.account-email {
+  font: var(--font-text-body-small-normal);
+  color: var(--color-text-standard-secondary);
+}
+
+.theme-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-200);
+  padding: var(--spacing-space-200) var(--spacing-space-300) var(--spacing-space-300);
+}
+
+.theme-switcher-title {
+  font: var(--font-heading-7);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--color-text-neutral);
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-200);
+  min-height: 32px;
+}
+
+.theme-toggle-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--color-text-standard-secondary);
+}
+
+.theme-toggle-label {
+  flex: 1;
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-primary);
+  cursor: pointer;
+}
+
+/* --- side menu + content --- */
+.shell {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.nav-host {
+  position: relative;
+  z-index: 41;
+  display: flex;
+  flex: none;
+  height: 100%;
+}
+
+/* Every page renders one <main class="content">. The page fills it and scrolls inside. */
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--spacing-space-600);
+}
+
+/* For pages that bring their own padding, such as a form with a sticky footer. */
+.content--flush {
+  padding: 0;
+}
+
+/* --- page header: breadcrumb, title, tabs --- */
+.page-layout {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-300);
+  padding: var(--spacing-space-600) 0 var(--spacing-space-600);
+}
+
+.page-layout > * {
+  flex: none;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-100);
+  min-height: 24px;
+  font: var(--font-text-body-medium-normal);
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-100);
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-200);
+}
+
+.page-title {
+  margin: 0;
+  font: var(--font-heading-2);
+  color: var(--color-text-standard-primary);
+  overflow-wrap: anywhere;
+}
+
+.tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-space-400);
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.tabs-scroll {
+  flex: 0 0 auto;
+  overflow: visible;
+  scrollbar-width: none;
+}
+
+.tabs-scroll [role='tablist'] {
+  min-width: max-content;
+}
+
+/* --- a page that is not designed yet --- */
+.placeholder {
+  min-height: 360px;
+  margin-top: var(--spacing-space-300);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-space-200);
+  border: var(--border-width-100) dashed var(--color-border-neutral-secondary);
+  border-radius: var(--border-radius-600);
+  color: var(--color-text-standard-secondary);
+}
+
+.placeholder-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.placeholder-title {
+  font: var(--font-text-body-large-bold);
+  color: var(--color-text-standard-primary);
+}

@@ -1,0 +1,397 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--color-base-white:#ffffff;--color-base-black:#0d0d0d;--color-gray-50:#f9f9f9;--color-gray-100:#f5f5f5;--color-gray-150:#f2f2f2;--color-gray-200:#ececec;--color-gray-250:#e2e2e2;--color-gray-300:#dadada;--color-gray-400:#bebebe;--color-gray-500:#9e9e9e;--color-gray-600:#757575;--color-gray-700:#616161;--color-gray-750:#525252;--color-gray-800:#424242;--color-gray-850:#323232;--color-gray-900:#212121;--color-gray-925:#171717;--color-slate-50:#f6f6f6;--color-slate-100:#efeff0;--color-slate-150:#eaeaeb;--color-slate-200:#dedfe1;--color-slate-250:#d0d2d6;--color-slate-300:#c0c3c9;--color-slate-400:#9aa1ac;--color-slate-500:#697586;--color-slate-600:#505c6d;--color-slate-700:#3b4555;--color-slate-800:#29313e;--color-slate-900:#171f2b;--color-slate-950:#0c1017;--color-steel-50:#f7f9fb;--color-steel-100:#f2f5f8;--color-steel-150:#eef2f6;--color-steel-200:#e6ecf2;--color-steel-250:#dae2ea;--color-steel-300:#d1dae3;--color-steel-400:#b2beca;--color-steel-500:#8f9ead;--color-steel-600:#697581;--color-steel-650:#63707d;--color-steel-700:#55616d;--color-steel-750:#48525c;--color-steel-800:#3a424a;--color-steel-850:#2c3238;--color-steel-900:#1d2125;--color-steel-925:#14171a;--color-steel-950:#0b0d0f;--color-stone-50:#f5f9ff;--color-stone-100:#e9f0fa;--color-stone-150:#dde8f6;--color-stone-200:#c9d8e9;--color-stone-250:#a1b3c7;--color-stone-300:#76849a;--color-stone-400:#68768b;--color-stone-500:#4c596e;--color-stone-600:#334156;--color-stone-700:#212f45;--color-stone-750:#1b293f;--color-stone-800:#162338;--color-stone-850:#111d32;--color-stone-900:#0a172b;--color-stone-925:#071222;--color-stone-950:#050c16;--color-blue-50:#f7fcff;--color-blue-100:#f1f9ff;--color-blue-150:#dbf0ff;--color-blue-200:#afd7fa;--color-blue-250:#83bdf4;--color-blue-300:#56a4ef;--color-blue-400:#3e85c9;--color-blue-450:#3a7ebf;--color-blue-500:#3676b4;--color-blue-600:#245c8e;--color-blue-700:#124367;--color-blue-800:#002941;--color-blue-900:#001e2f;--color-blue-950:#001420;--color-red-50:#fcf0f0;--color-red-100:#fceaea;--color-red-150:#f9e4e4;--color-red-200:#f8cece;--color-red-250:#f4b7b7;--color-red-300:#f1a0a0;--color-red-400:#e46666;--color-red-500:#d32f2f;--color-red-600:#ae2626;--color-red-700:#881d1d;--color-red-800:#621414;--color-red-900:#3e0c0c;--color-red-950:#1f0606;--color-green-50:#eef8f2;--color-green-100:#def0e7;--color-green-150:#d0eedd;--color-green-200:#b8ddc8;--color-green-250:#9aceb3;--color-green-300:#7cc09e;--color-green-400:#41a771;--color-green-500:#17874b;--color-green-600:#126b3c;--color-green-700:#0d522e;--color-green-800:#083d21;--color-green-900:#042915;--color-green-950:#02140a;--color-yellow-50:#fefaee;--color-yellow-100:#fff7de;--color-yellow-150:#ffefc4;--color-yellow-200:#ffebb0;--color-yellow-250:#fee093;--color-yellow-300:#ffd469;--color-yellow-400:#ffc91e;--color-yellow-500:#ffb800;--color-yellow-600:#cc9308;--color-yellow-700:#996e04;--color-yellow-800:#664a01;--color-yellow-900:#3e2c01;--color-yellow-950:#201600;--color-orange-50:#fef6ed;--color-orange-100:#ffecde;--color-orange-150:#ffdec4;--color-orange-200:#ffcfab;--color-orange-250:#ffbb89;--color-orange-300:#ffa667;--color-orange-400:#ff9c53;--color-orange-500:#ff7b1a;--color-orange-600:#d55f0d;--color-orange-700:#aa4e0d;--color-orange-800:#803b0a;--color-orange-900:#502507;--color-orange-950:#281306;--color-pink-50:#fcebf0;--color-pink-100:#fbd5e1;--color-pink-150:#f9bed0;--color-pink-200:#f7a8bf;--color-pink-250:#f48eac;--color-pink-300:#f2759a;--color-pink-400:#ed3d73;--color-pink-500:#e60060;--color-pink-600:#c20051;--color-pink-700:#7a0033;--color-pink-800:#7a0033;--color-pink-900:#570024;--color-pink-950:#2e0013;--color-purple-50:#f6ecf9;--color-purple-100:#f1d6f6;--color-purple-150:#eac0f1;--color-purple-200:#e2a9ec;--color-purple-250:#da91e6;--color-purple-300:#d278e0;--color-purple-400:#c149d2;--color-purple-500:#ab1bc3;--color-purple-600:#8e15a3;--color-purple-700:#721083;--color-purple-800:#560b63;--color-purple-900:#3d0747;--color-purple-950:#200326;--color-iris-50:#f1f4fd;--color-iris-100:#e4e9fb;--color-iris-150:#d3daf8;--color-iris-200:#bec9f4;--color-iris-250:#9aaaea;--color-iris-300:#7b8fe0;--color-iris-400:#6178d6;--color-iris-500:#445fca;--color-iris-600:#243c9e;--color-iris-700:#0f1f5f;--color-iris-800:#0c194e;--color-iris-900:#08133d;--color-iris-950:#060c28;--color-chart-purple-1a:#445fca;--color-chart-purple-1b:#4b66d2;--color-chart-purple-2a:#7291ed;--color-chart-purple-2b:#9ab4ff;--color-chart-purple-3a:#6e68fd;--color-chart-purple-3b:#6e68fd;--color-chart-purple-4a:#aa76ff;--color-chart-purple-4b:#aa76ff;--color-chart-cyan-1a:#489dc7;--color-chart-cyan-1b:#74ccf8;--color-chart-cyan-2a:#3f83a6;--color-chart-cyan-2b:#60b4dd;--color-chart-cyan-3a:#008fd7;--color-chart-cyan-3b:#008fd7;--color-chart-red-1a:#c10000;--color-chart-red-1b:#dc1212;--color-chart-red-2a:#ff4848;--color-chart-red-2b:#ff4848;--color-chart-orange-1a:#e77400;--color-chart-orange-1b:#f67d03;--color-chart-yellow-1a:#b48f00;--color-chart-yellow-1b:#facc15;--color-chart-gray-1a:#8595ab;--color-chart-green-1a:#03a94c;--color-chart-gray-1b:#7789a1;--color-chart-green-1b:#128a3e;--color-transparent-white-0:#ffffff00;--color-transparent-white-5:#ffffff0d;--color-transparent-white-10:#ffffff1a;--color-transparent-white-15:#ffffff26;--color-transparent-white-20:#ffffff33;--color-transparent-white-25:#ffffff40;--color-transparent-white-30:#ffffff4d;--color-transparent-white-35:#ffffff59;--color-transparent-white-40:#ffffff66;--color-transparent-white-50:#ffffff80;--color-transparent-white-60:#ffffff99;--color-transparent-white-70:#ffffffb3;--color-transparent-white-80:#ffffffcc;--color-transparent-white-90:#ffffffe6;--color-transparent-black-0:#0d0d0d00;--color-transparent-black-5:#0d0d0d0d;--color-transparent-black-10:#0d0d0d1a;--color-transparent-black-15:#0d0d0d26;--color-transparent-black-20:#0d0d0d33;--color-transparent-black-25:#0d0d0d40;--color-transparent-black-30:#0d0d0d4d;--color-transparent-black-35:#0d0d0d59;--color-transparent-black-40:#0d0d0d66;--color-transparent-black-50:#0d0d0d80;--color-transparent-black-60:#0d0d0d99;--color-transparent-black-70:#0d0d0db3;--color-transparent-black-80:#0d0d0dcc;--color-transparent-black-90:#0d0d0de6;--color-transparent-stone-900-0:#0d152600;--color-transparent-stone-900-5:#0d15260d;--color-transparent-stone-900-10:#0d15261a;--color-transparent-stone-900-15:#0d152626;--color-transparent-stone-900-20:#0d152633;--color-transparent-stone-900-25:#0d152640;--color-transparent-stone-900-30:#0d15264d;--color-transparent-stone-900-35:#0d152659;--color-transparent-stone-900-40:#0d152666;--color-transparent-stone-900-50:#0d152680;--color-transparent-stone-900-60:#0d152699;--color-transparent-stone-900-70:#0d1526b3;--color-transparent-stone-900-80:#0d1526cc;--color-transparent-stone-900-90:#0d1526e6;--color-transparent-stone-700-0:#25314900;--color-transparent-stone-700-5:#2531490d;--color-transparent-stone-700-10:#2531491a;--color-transparent-stone-700-15:#25314926;--color-transparent-stone-700-20:#25314933;--color-transparent-stone-700-25:#25314940;--color-transparent-stone-700-30:#2531494d;--color-transparent-stone-700-35:#25314959;--color-transparent-stone-700-40:#25314966;--color-transparent-stone-700-50:#25314980;--color-transparent-stone-700-60:#25314999;--color-transparent-stone-700-70:#253149b3;--color-transparent-stone-700-80:#253149cc;--color-transparent-stone-700-90:#253149e6;--color-gray-650:#707070;--color-gray-950:#0d0d0d;--color-stone-25:#fafcff;--color-blue-750:#093654;--color-blue-850:#002438;--color-blue-925:#001928;--color-chart-green-2a:#186d38;--color-chart-green-2b:#22c55e;--color-random-color-1a:#a00d5e;--color-random-color-1b:#c2447e;--color-random-color-2a:#d51589;--color-random-color-2b:#d12d8a;--color-random-color-3a:#cd67aa;--color-random-color-3b:#cd67aa;--color-random-color-4a:#c215d5;--color-random-color-4b:#bd2dce;--color-random-color-5a:#740da0;--color-random-color-5b:#994ac5;--color-random-color-6a:#7461d3;--color-random-color-6b:#8b7de8;--color-random-color-7a:#0d0da0;--color-random-color-7b:#375edb;--color-random-color-8a:#154fd5;--color-random-color-8b:#2a64eb;--color-random-color-9a:#596573;--color-random-color-9b:#687381;--color-random-color-10a:#74b3e7;--color-random-color-10b:#6aa3d2;--color-random-color-11a:#087bb7;--color-random-color-11b:#3a90c8;--color-random-color-12a:#74e7e7;--color-random-color-12b:#57bfbf;--color-random-color-13a:#099b94;--color-random-color-13b:#099b94;--color-random-color-14a:#15d59c;--color-random-color-14b:#0bbd8a;--color-random-color-15a:#0da00d;--color-random-color-15b:#33a72f;--color-random-color-16a:#a6c20a;--color-random-color-16b:#94ad07;--color-random-color-17a:#e6e64c;--color-random-color-17b:#b9b825;--color-random-color-18a:#9c6904;--color-random-color-18b:#b18137;--color-random-color-19a:#e6914c;--color-random-color-19b:#d38648;--color-random-color-20a:#ec5f3c;--color-random-color-20b:#e56545;--color-fill-brand-pink:#e60060;--color-fill-brand-orange:#ff7b1a;--color-fill-brand-gold:#ffb800;--color-fill-brand-purple:#ab1bc3;--color-fill-brand-blue:#001e2f;--color-fill-brand-light-blue:#124367;--color-fill-standard-primary:#3676b4;--color-fill-standard-primary-hover:#245c8e;--color-fill-standard-primary-active:#124367;--color-fill-standard-primary-disabled:#bebebe;--color-fill-standard-secondary:#f7fcff;--color-fill-standard-secondary-hover:#f1f9ff;--color-fill-standard-secondary-active:#dbf0ff;--color-fill-standard-secondary-disabled:#dadada;--color-fill-standard-tertiary:#ffffff;--color-fill-standard-tertiary-hover:#f7fcff;--color-fill-standard-tertiary-active:#f1f9ff;--color-fill-standard-tertiary-disabled:#e2e2e2;--color-fill-transparent-primary:#25314926;--color-fill-transparent-primary-hover:#25314933;--color-fill-transparent-primary-active:#25314940;--color-fill-transparent-primary-disabled:#bebebe;--color-fill-transparent-secondary:#2531490d;--color-fill-transparent-secondary-hover:#2531491a;--color-fill-transparent-secondary-active:#25314926;--color-fill-transparent-secondary-disabled:#dadada;--color-fill-transparent-tertiary:#ffffff00;--color-fill-transparent-tertiary-hover:#2531490d;--color-fill-transparent-tertiary-active:#2531491a;--color-fill-transparent-tertiary-disabled:#ffffff00;--color-fill-destructive-primary:#d32f2f;--color-fill-destructive-primary-hover:#ae2626;--color-fill-destructive-primary-active:#881d1d;--color-fill-destructive-primary-disabled:#bebebe;--color-fill-destructive-secondary:#fcf0f0;--color-fill-destructive-secondary-hover:#fceaea;--color-fill-destructive-secondary-active:#f8cece;--color-fill-destructive-secondary-disabled:#dadada;--color-fill-destructive-tertiary:#ffffff;--color-fill-destructive-tertiary-hover:#fcf0f0;--color-fill-destructive-tertiary-active:#fceaea;--color-fill-destructive-tertiary-disabled:#dadada;--color-fill-warning-primary:#ffc91e;--color-fill-warning-primary-hover:#ffb800;--color-fill-warning-primary-active:#cc9308;--color-fill-warning-primary-disabled:#bebebe;--color-fill-warning-secondary:#fefaee;--color-fill-warning-secondary-hover:#fff7de;--color-fill-warning-secondary-active:#ffebb0;--color-fill-warning-secondary-disabled:#dadada;--color-fill-warning-tertiary:#ffffff;--color-fill-warning-tertiary-hover:#fefaee;--color-fill-warning-tertiary-active:#fff7de;--color-fill-warning-tertiary-disabled:#dadada;--color-fill-success-primary:#17874b;--color-fill-success-primary-hover:#126b3c;--color-fill-success-primary-active:#0d522e;--color-fill-success-primary-disabled:#bebebe;--color-fill-success-secondary:#eef8f2;--color-fill-success-secondary-hover:#def0e7;--color-fill-success-secondary-active:#def0e7;--color-fill-success-secondary-disabled:#dadada;--color-fill-success-tertiary:#ffffff;--color-fill-success-tertiary-hover:#eef8f2;--color-fill-success-tertiary-active:#def0e7;--color-fill-success-tertiary-disabled:#dadada;--color-fill-premium-primary:#e60060;--color-fill-premium-primary-hover:#c20051;--color-fill-premium-primary-active:#7a0033;--color-fill-premium-primary-disabled:#bebebe;--color-fill-premium-secondary:#fcebf0;--color-fill-premium-secondary-hover:#fbd5e1;--color-fill-premium-secondary-active:#f7a8bf;--color-fill-premium-secondary-disabled:#dadada;--color-fill-premium-tertiary:#ffffff;--color-fill-premium-tertiary-hover:#fcebf0;--color-fill-premium-tertiary-active:#fbd5e1;--color-fill-premium-tertiary-disabled:#dadada;--color-fill-urgent-primary:#ff9c53;--color-fill-urgent-primary-hover:#ff7b1a;--color-fill-urgent-primary-active:#d55f0d;--color-fill-urgent-primary-disabled:#bebebe;--color-fill-urgent-secondary:#fef6ed;--color-fill-urgent-secondary-hover:#ffecde;--color-fill-urgent-secondary-active:#ffcfab;--color-fill-urgent-secondary-disabled:#dadada;--color-fill-urgent-tertiary:#ffffff;--color-fill-urgent-tertiary-hover:#fef6ed;--color-fill-urgent-tertiary-active:#ffecde;--color-fill-urgent-tertiary-disabled:#dadada;--color-fill-neutral-primary:#dae2ea;--color-fill-neutral-primary-hover:#b2beca;--color-fill-neutral-primary-active:#8f9ead;--color-fill-neutral-primary-disabled:#bebebe;--color-fill-neutral-secondary:#eef2f6;--color-fill-neutral-secondary-hover:#e6ecf2;--color-fill-neutral-secondary-active:#dae2ea;--color-fill-neutral-secondary-disabled:#dadada;--color-fill-neutral-tertiary:#ffffff;--color-fill-neutral-tertiary-hover:#f2f5f8;--color-fill-neutral-tertiary-active:#eef2f6;--color-fill-neutral-tertiary-disabled:#dadada;--color-fill-surface-primary:#ffffff;--color-fill-surface-primary-hover:#f5f5f5;--color-fill-surface-primary-active:#f2f2f2;--color-fill-surface-primary-disabled:#dadada;--color-fill-surface-secondary:#f9f9f9;--color-fill-surface-secondary-hover:#f2f2f2;--color-fill-surface-secondary-active:#ececec;--color-fill-surface-secondary-disabled:#dadada;--color-fill-surface-tertiary:#ffffff;--color-fill-surface-tertiary-hover:#f5f5f5;--color-fill-surface-tertiary-active:#ececec;--color-fill-surface-tertiary-disabled:#ffffff;--color-fill-surface-inverse-primary:#212121;--color-fill-surface-inverse-primary-hover:#323232;--color-fill-surface-inverse-primary-active:#424242;--color-fill-surface-inverse-primary-disabled:#616161;--color-fill-surface-inverse-secondary:#323232;--color-fill-surface-inverse-secondary-hover:#424242;--color-fill-surface-inverse-secondary-active:#525252;--color-fill-surface-inverse-secondary-disabled:#616161;--color-fill-surface-inverse-tertiary:#424242;--color-fill-surface-inverse-tertiary-hover:#525252;--color-fill-surface-inverse-tertiary-active:#616161;--color-fill-surface-inverse-tertiary-disabled:#616161;--color-fill-chart-category-1:#445fca;--color-fill-chart-category-2:#7291ed;--color-fill-chart-category-3:#6e68fd;--color-fill-chart-category-4:#aa76ff;--color-fill-chart-category-5:#489dc7;--color-fill-chart-category-6:#3f83a6;--color-fill-chart-category-7:#008fd7;--color-fill-chart-severity-critical:#c10000;--color-fill-chart-severity-high:#ff4848;--color-fill-chart-severity-medium:#e77400;--color-fill-chart-severity-low:#b48f00;--color-fill-chart-severity-good:#03a94c;--color-border-standard-primary:#56a4ef;--color-border-standard-primary-hover:#3e85c9;--color-border-standard-primary-active:#3676b4;--color-border-standard-primary-disabled:#9e9e9e;--color-border-standard-secondary:#afd7fa;--color-border-standard-secondary-hover:#83bdf4;--color-border-standard-secondary-active:#56a4ef;--color-border-standard-secondary-disabled:#bebebe;--color-border-standard-tertiary:#f7fcff;--color-border-standard-tertiary-hover:#f1f9ff;--color-border-standard-tertiary-active:#afd7fa;--color-border-standard-tertiary-disabled:#bebebe;--color-border-surface-primary:#dadada;--color-border-surface-primary-hover:#bebebe;--color-border-surface-primary-active:#9e9e9e;--color-border-surface-primary-disabled:#9e9e9e;--color-border-surface-secondary:#ececec;--color-border-surface-secondary-hover:#e2e2e2;--color-border-surface-secondary-active:#dadada;--color-border-surface-secondary-disabled:#bebebe;--color-border-surface-tertiary:#ffffff;--color-border-surface-tertiary-hover:#f9f9f9;--color-border-surface-tertiary-active:#f5f5f5;--color-border-surface-tertiary-disabled:#bebebe;--color-border-surface-inverse-primary:#ffffff;--color-border-surface-inverse-primary-hover:#f9f9f9;--color-border-surface-inverse-primary-active:#f5f5f5;--color-border-surface-inverse-primary-disabled:#ffffff;--color-border-surface-inverse-secondary:#f5f5f5;--color-border-surface-inverse-secondary-hover:#ececec;--color-border-surface-inverse-secondary-active:#dadada;--color-border-surface-inverse-secondary-disabled:#bebebe;--color-border-surface-inverse-tertiary:#ffffff;--color-border-surface-inverse-tertiary-hover:#f9f9f9;--color-border-surface-inverse-tertiary-active:#f5f5f5;--color-border-surface-inverse-tertiary-disabled:#bebebe;--color-border-neutral-primary:#b2beca;--color-border-neutral-primary-hover:#8f9ead;--color-border-neutral-primary-active:#63707d;--color-border-neutral-primary-disabled:#9e9e9e;--color-border-neutral-secondary:#dae2ea;--color-border-neutral-secondary-hover:#dae2ea;--color-border-neutral-secondary-active:#b2beca;--color-border-neutral-secondary-disabled:#bebebe;--color-border-neutral-tertiary:#ffffff;--color-border-neutral-tertiary-hover:#f2f5f8;--color-border-neutral-tertiary-active:#eef2f6;--color-border-neutral-tertiary-disabled:#bebebe;--color-border-destructive-primary:#e46666;--color-border-destructive-primary-hover:#d32f2f;--color-border-destructive-primary-active:#ae2626;--color-border-destructive-primary-disabled:#9e9e9e;--color-border-destructive-secondary:#f1a0a0;--color-border-destructive-secondary-hover:#e46666;--color-border-destructive-secondary-active:#d32f2f;--color-border-destructive-secondary-disabled:#bebebe;--color-border-destructive-tertiary:#ffffff;--color-border-destructive-tertiary-hover:#fceaea;--color-border-destructive-tertiary-active:#f8cece;--color-border-destructive-tertiary-disabled:#bebebe;--color-border-warning-primary:#ffc91e;--color-border-warning-primary-hover:#ffb800;--color-border-warning-primary-active:#cc9308;--color-border-warning-primary-disabled:#9e9e9e;--color-border-warning-secondary:#ffd469;--color-border-warning-secondary-hover:#ffc91e;--color-border-warning-secondary-active:#ffb800;--color-border-warning-secondary-disabled:#bebebe;--color-border-warning-tertiary:#fefaee;--color-border-warning-tertiary-hover:#fff7de;--color-border-warning-tertiary-active:#ffebb0;--color-border-warning-tertiary-disabled:#bebebe;--color-border-success-primary:#41a771;--color-border-success-primary-hover:#17874b;--color-border-success-primary-active:#126b3c;--color-border-success-primary-disabled:#9e9e9e;--color-border-success-secondary:#7cc09e;--color-border-success-secondary-hover:#41a771;--color-border-success-secondary-active:#17874b;--color-border-success-secondary-disabled:#bebebe;--color-border-success-tertiary:#eef8f2;--color-border-success-tertiary-hover:#def0e7;--color-border-success-tertiary-active:#b8ddc8;--color-border-success-tertiary-disabled:#bebebe;--color-border-premium-primary:#ed3d73;--color-border-premium-primary-hover:#e60060;--color-border-premium-primary-active:#c20051;--color-border-premium-primary-disabled:#9e9e9e;--color-border-premium-secondary:#fcebf0;--color-border-premium-secondary-hover:#fbd5e1;--color-border-premium-secondary-active:#f7a8bf;--color-border-premium-secondary-disabled:#bebebe;--color-border-premium-tertiary:#fcebf0;--color-border-premium-tertiary-hover:#fbd5e1;--color-border-premium-tertiary-active:#f7a8bf;--color-border-premium-tertiary-disabled:#bebebe;--color-border-urgent-primary:#ff9c53;--color-border-urgent-primary-hover:#ff7b1a;--color-border-urgent-primary-active:#d55f0d;--color-border-urgent-primary-disabled:#9e9e9e;--color-border-urgent-secondary:#ffa667;--color-border-urgent-secondary-hover:#ff9c53;--color-border-urgent-secondary-active:#ff7b1a;--color-border-urgent-secondary-disabled:#bebebe;--color-border-urgent-tertiary:#fef6ed;--color-border-urgent-tertiary-hover:#ffecde;--color-border-urgent-tertiary-active:#ffcfab;--color-border-urgent-tertiary-disabled:#bebebe;--color-border-transparent-primary:#0d15264d;--color-border-transparent-secondary:#0d152633;--color-text-standard-primary:#212121;--color-text-standard-primary-active:#0d0d0d;--color-text-standard-primary-hover:#171717;--color-text-standard-secondary:#525252;--color-text-standard-secondary-active:#323232;--color-text-standard-secondary-hover:#424242;--color-text-destructive:#d32f2f;--color-text-destructive-active:#621414;--color-text-destructive-hover:#881d1d;--color-text-success:#17874b;--color-text-success-active:#083d21;--color-text-success-hover:#0d522e;--color-text-warning:#cc9308;--color-text-warning-active:#201600;--color-text-warning-hover:#3e2c01;--color-text-urgent:#d55f0d;--color-text-urgent-active:#502507;--color-text-urgent-hover:#803b0a;--color-text-premium:#e60060;--color-text-premium-active:#7a0033;--color-text-premium-hover:#c20051;--color-text-standard-inverse:#ffffff;--color-text-standard-inverse-active:#e9f0fa;--color-text-standard-inverse-hover:#f5f9ff;--color-text-neutral:#63707d;--color-text-neutral-active:#3a424a;--color-text-neutral-hover:#48525c;--color-text-neutral-inverse:#9aa1ac;--color-text-neutral-inverse-active:#d0d2d6;--color-text-neutral-inverse-hover:#c0c3c9;--color-text-light:#ffffff;--color-text-light-active:#e9f0fa;--color-text-light-hover:#f5f9ff;--color-text-dark:#162338;--color-text-dark-active:#0a172b;--color-text-dark-hover:#111d32;--color-text-disabled:#757575;--color-text-link:#3676b4;--color-text-link-active:#093654;--color-text-link-hover:#124367;--color-border-neutral-inverse-primary-active:#9aa1ac;--color-border-neutral-inverse-primary-disabled:#757575;--color-border-neutral-inverse-primary-hover:#697586;--color-border-neutral-inverse-primary:#505c6d;--color-border-neutral-inverse-secondary-active:#697586;--color-border-neutral-inverse-secondary-disabled:#616161;--color-border-neutral-inverse-secondary-hover:#505c6d;--color-border-neutral-inverse-secondary:#3b4555;--color-border-neutral-inverse-tertiary-active:#29313e;--color-border-neutral-inverse-tertiary-disabled:#616161;--color-border-neutral-inverse-tertiary-hover:#171f2b;--color-border-neutral-inverse-tertiary:#0c1017;--color-border-standard-inverse-primary-active:#3e85c9;--color-border-standard-inverse-primary-disabled:#757575;--shadow-fill-raised:0 1px 2px #00000014, 0 1px 4px -1px #0000000d;--shadow-fill-overlay:0 4px 8px #0000001a, 0 2px 10px -2px #0000000f;--shadow-fill-dialog:0 8px 16px #0000001f, 0 4px 20px -4px #00000012;--shadow-fill-panel:0 12px 24px #00000024, 0 6px 28px -6px #00000014;--shadow-fill-floating:0 20px 40px #0000002e, 0 8px 48px -8px #0000001a;--shadow-fill-inset:inset 0 2px 4px #00000014, inset 0 1px 2px #0000000a;--shadow-fill-none:none;--spacing-space-0:0px;--spacing-space-25:1px;--spacing-space-50:2px;--spacing-space-100:4px;--spacing-space-150:6px;--spacing-space-200:8px;--spacing-space-250:10px;--spacing-space-300:12px;--spacing-space-350:14px;--spacing-space-400:16px;--spacing-space-450:18px;--spacing-space-500:20px;--spacing-space-600:24px;--spacing-space-700:28px;--spacing-space-800:32px;--spacing-space-900:36px;--spacing-space-1000:40px;--spacing-space-1100:44px;--spacing-space-1200:48px;--spacing-space-1300:52px;--spacing-space-1400:56px;--spacing-space-1500:60px;--spacing-space-1600:64px;--spacing-space-1700:68px;--spacing-space-1800:72px;--spacing-space-1900:76px;--spacing-space-2000:80px;--spacing-space-2100:84px;--spacing-space-2200:88px;--spacing-space-2300:92px;--spacing-space-2400:96px;--border-radius-100:4px;--border-radius-200:6px;--border-radius-300:8px;--border-radius-400:10px;--border-radius-600:16px;--border-radius-none:0px;--border-radius-full:9999px;--border-width-100:1px;--border-width-125:1.25px;--border-width-133:1.33px;--border-width-150:1.5px;--border-width-167:1.67px;--border-width-200:2px;--border-width-300:3px;--border-width-none:0px;--font-default:"Wix Madefor Text", sans-serif;--font-heading:"Wix Madefor Display", sans-serif;--text-heading-1:700 34px/42px var(--font-heading);--text-heading-2:700 24px/30px var(--font-heading);--text-heading-3:700 18px/24px var(--font-heading);--text-heading-4:700 16px/24px var(--font-heading);--text-heading-5:500 13px/18px var(--font-heading);--text-heading-6:700 11px/14px var(--font-heading);--text-heading-7:500 11px/14px var(--font-heading);--text-body-large-thin:400 16px/24px var(--font-default);--text-body-large-normal:500 16px/24px var(--font-default);--text-body-large-bold:700 16px/24px var(--font-default);--text-body-medium-thin:400 14px/20px var(--font-default);--text-body-medium-normal:500 14px/20px var(--font-default);--text-body-medium-bold:700 14px/20px var(--font-default);--text-body-small-thin:400 12px/18px var(--font-default);--text-body-small-normal:500 12px/18px var(--font-default);--text-body-small-bold:700 12px/18px var(--font-default);--text-body-tiny-thin:400 10px/12px var(--font-default);--text-body-tiny-normal:500 10px/12px var(--font-default);--text-body-tiny-bold:700 10px/12px var(--font-default);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operations — Library — New script</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/pulse/components/bundle.css">
+<script src="ds/pulse/components/bundle-loader.js"></script>
+<link rel="stylesheet" href="inner-page/style.css">
+<script src="inner-page/inner-page.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html,body{margin:0;overflow:hidden}
+[role="tooltip" i]{transition:none!important}
+body>[class*="uiKitPortalContainer"]{z-index:1000}
+.ai-wrap>.ai,.ai-wrap:not([data-pos=sidebar])>.ai{background:var(--color-fill-surface-primary)!important}
+.ai>.ai-glow,.ai>.ai-glow-top,.ai>.ai-trail{display:none!important}
+.content{overflow:hidden;display:flex;flex-direction:column;padding:0}
+.ns-scroll{flex:1 1 0;min-height:0;overflow:auto;padding:var(--spacing-space-600)}
+.ns-col{display:flex;flex-direction:column;gap:var(--spacing-space-600);width:100%;max-width:800px;margin:0 auto;box-sizing:border-box}
+.ns-section{display:flex;flex-direction:column;gap:var(--spacing-space-400)}
+.ns-sub{margin:0;font:var(--font-heading-5);color:var(--color-text-standard-primary)}
+.ns-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--spacing-space-400);align-items:start}
+.ns-footer{flex:none;border-top:var(--border-width-100) solid var(--color-border-neutral-secondary);background:var(--color-fill-surface-primary);padding:var(--spacing-space-300) var(--spacing-space-600)}
+.ns-footer-inner{display:flex;align-items:center;justify-content:flex-end;gap:var(--spacing-space-200);width:100%;max-width:800px;margin:0 auto;box-sizing:border-box}
+@media (max-width:640px){.ns-row2{grid-template-columns:minmax(0,1fr)}}
+.ns-field{display:flex;flex-direction:column;gap:var(--spacing-space-150)}
+.ns-label{font:var(--font-text-body-small-bold);color:var(--color-text-standard-primary)}
+.ns-editor{flex:none;height:420px;display:flex;flex-direction:column;overflow:hidden;border:var(--border-width-100) solid var(--color-border-neutral-secondary);border-radius:var(--border-radius-400);background:var(--color-fill-surface-primary)}
+.ns-editor-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-space-300)}
+.ns-code{flex:1 1 0;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:transparent transparent;padding:var(--spacing-space-300) 0;font:var(--font-text-body-small-normal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.6}
+.ns-code:hover{scrollbar-color:var(--color-border-neutral-secondary) transparent}
+.ns-line{display:flex;gap:var(--spacing-space-400);padding:0 var(--spacing-space-400)}
+.ns-ln{flex:none;width:3ch;text-align:right;color:var(--color-text-standard-tertiary);user-select:none}
+.ns-src{white-space:pre;min-height:1.6em;color:var(--color-text-standard-primary)}
+.tk-com{color:var(--color-text-standard-secondary);font-style:italic}
+.tk-str,.tk-cmd{color:var(--color-text-success)}
+.tk-var{color:var(--color-text-link)}
+.tk-type,.tk-par,.tk-num{color:var(--color-text-warning)}
+.ns-select{width:100%}
+.ns-timeout{display:flex;align-items:center;gap:var(--spacing-space-200)}
+.ns-num{width:96px}
+.ns-unit{color:var(--color-text-standard-secondary);font:var(--font-text-body-medium-normal)}
+.ns-radios [role="radiogroup"]{display:flex;align-items:center;gap:var(--spacing-space-600);min-height:32px}
+.ns-radio{display:inline-flex;align-items:center;gap:var(--spacing-space-200);font:var(--font-text-body-medium-normal);color:var(--color-text-standard-primary);cursor:pointer}
+.ns-tags [class*="styles_tags"]{display:contents}
+.ns-tags [class*="styles_tagSearchInput"]{flex:1 1 64px;min-width:64px;order:0}
+.ns-tags [class*="styles_field"][class*="withTags"]{align-content:flex-start;max-height:calc(3 * var(--tag-row-height) + 2 * var(--tag-row-gap) + 2 * var(--spacing-space-150) + 2 * var(--border-width-100));overflow-y:auto;scrollbar-width:thin;scrollbar-color:transparent transparent}
+.ns-tags [class*="styles_field"][class*="withTags"]:hover{scrollbar-color:var(--color-border-neutral-secondary) transparent}
+.ns-phead-row{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-space-300);flex-wrap:wrap}
+.ns-ptitle{margin:0;font:var(--font-text-body-large-bold);color:var(--color-text-standard-primary)}
+.ns-pactions{display:flex;align-items:center;gap:var(--spacing-space-200)}
+.ns-ptable{display:flex;flex-direction:column;max-height:calc((var(--spacing-space-800) + var(--border-width-100)) + 5.5 * (var(--spacing-space-800) + 2 * var(--spacing-space-200) + var(--border-width-100)));overflow-y:auto;scrollbar-width:thin;scrollbar-color:transparent transparent}
+.ns-ptable:hover{scrollbar-color:var(--color-border-neutral-secondary) transparent}
+.ns-prow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr) 88px 32px;gap:var(--spacing-space-300);align-items:center;padding:var(--spacing-space-200) 0;box-sizing:border-box;flex:none;height:calc(var(--spacing-space-800) + 2 * var(--spacing-space-200) + var(--border-width-100))}
+.ns-prow+.ns-prow{border-top:var(--border-width-100) solid var(--color-border-neutral-secondary)}
+.ns-pcols{font:var(--font-text-body-small-normal);text-transform:uppercase;color:var(--color-text-standard-secondary);height:calc(var(--spacing-space-800) + var(--border-width-100));position:sticky;top:0;z-index:1;background:var(--color-fill-surface-tertiary)}
+.ns-pcheck{display:flex;justify-content:center}
+.ns-pempty{padding:var(--spacing-space-400) var(--spacing-space-300);font:var(--font-text-body-medium-normal);color:var(--color-text-standard-secondary)}
+.ns-empty{font:var(--font-text-body-medium-normal);color:var(--color-text-standard-secondary)}
+</style>
+</helmet>
+<x-import component-from-global-scope="InnerPageProto.Env" theme="{{theme}}" glow-width="{{glowWidth}}" glow-height="{{glowHeight}}" glow-x="{{glowX}}" glow-y="{{glowY}}" glow-softness="{{glowSoftness}}" glow-angle="{{glowAngle}}" glow-second-lobe="{{glowSecondLobe}}" glow-top-amount="{{glowTopAmount}}" snake-border="{{snakeBorder}}" arrow-nudge="{{arrowNudge}}" send-arrow-lift="{{sendArrowLift}}" composer-state="{{composerState}}"></x-import>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-start">
+      <x-import component-from-global-scope="CuUiKit.Icons.CompanyLogo" aria-label="ControlUp" class="company-logo" role="img"></x-import>
+      <div class="partner">
+        <x-import component-from-global-scope="CuUiKit.PulseAvatar" initials="RL" size="medium"></x-import>
+        <x-import component-from-global-scope="CuUiKit.TextButton" right-icon="{{icons.chevronDown}}" underline="{{false}}" variant="neutral" weight="bold">Ralph Lauren</x-import>
+      </div>
+    </div>
+    <div class="topbar-search">
+      <x-import component-from-global-scope="CuUiKit.PulseInput" aria-label="Search" placeholder="Search resources, products, users…" prefix-icon="{{icons.search}}" value="{{query}}" on-value-change="{{setQuery}}"></x-import>
+    </div>
+    <div class="topbar-end">
+      <x-import component-from-global-scope="CuUiKit.PulseButton" class="hide-narrow" left-icon="{{icons.plus}}" size="large" variant="standard-ghost">Feedback</x-import>
+      <x-import component-from-global-scope="CuUiKit.PulseButton" aria-pressed="{{aiOpen}}" left-icon="{{icons.spark}}" on-click="{{toggleAi}}" size="large" variant="standard-ghost">AI Assistant</x-import>
+      <span class="notif">
+        <x-import component-from-global-scope="CuUiKit.PulseIconButton" aria-label="Notifications, 1 new" icon="{{icons.bell}}" variant="standard-ghost"></x-import>
+        <i aria-hidden="true"></i>
+      </span>
+      <x-import component-from-global-scope="CuUiKit.PulseIconButton" aria-label="Help" icon="{{icons.help}}" variant="standard-ghost"></x-import>
+      <x-import component-from-global-scope="InnerPageProto.AccountMenu" theme="{{theme}}" on-theme="{{setTheme}}"></x-import>
+    </div>
+  </header>
+  <div class="shell">
+    <div class="nav-host">
+      <x-import component-from-global-scope="CuUiKit.SideNav" aria-label="Main navigation" drill-down-views="{{drillViews}}" initially-expanded="{{expandedGroups}}" on-item-click="{{onNavClick}}" on-open-change="{{setNavOpen}}" open="{{navOpen}}">
+        <x-import component-from-global-scope="CuUiKit.SideNav.View" id="main">
+          <x-import component-from-global-scope="CuUiKit.SideNav.List">
+            <sc-for list="{{navMain}}" as="g" hint-placeholder-count="4">
+              <sc-if value="{{g.hasItems}}" hint-placeholder-val="{{true}}">
+                <x-import component-from-global-scope="CuUiKit.SideNav.Group" badge="{{g.badge}}" icon="{{g.icon}}" id="{{g.id}}" label="{{g.label}}">
+                  <sc-for list="{{g.items}}" as="o" hint-placeholder-count="2">
+                    <x-import component-from-global-scope="CuUiKit.SideNav.SubItem" badge="{{o.badge}}" id="{{o.id}}" label="{{o.label}}" selected="{{o.selected}}"></x-import>
+                  </sc-for>
+                </x-import>
+              </sc-if>
+              <sc-if value="{{g.noItems}}" hint-placeholder-val="{{false}}">
+                <x-import component-from-global-scope="CuUiKit.SideNav.Item" badge="{{g.badge}}" icon="{{g.icon}}" id="{{g.id}}" label="{{g.label}}" selected="{{g.selected}}"></x-import>
+              </sc-if>
+            </sc-for>
+          </x-import>
+          <x-import component-from-global-scope="CuUiKit.SideNav.Separator"></x-import>
+          <x-import component-from-global-scope="CuUiKit.SideNav.Footer">
+            <sc-for list="{{navFooter}}" as="g" hint-placeholder-count="2">
+              <sc-if value="{{g.hasItems}}" hint-placeholder-val="{{true}}">
+                <x-import component-from-global-scope="CuUiKit.SideNav.Group" icon="{{g.icon}}" id="{{g.id}}" label="{{g.label}}">
+                  <sc-for list="{{g.items}}" as="o" hint-placeholder-count="6">
+                    <x-import component-from-global-scope="CuUiKit.SideNav.SubItem" id="{{o.id}}" label="{{o.label}}" selected="{{o.selected}}"></x-import>
+                  </sc-for>
+                </x-import>
+              </sc-if>
+              <sc-if value="{{g.noItems}}" hint-placeholder-val="{{false}}">
+                <x-import component-from-global-scope="CuUiKit.SideNav.Item" icon="{{g.icon}}" id="{{g.id}}" label="{{g.label}}" selected="{{g.selected}}"></x-import>
+              </sc-if>
+            </sc-for>
+          </x-import>
+        </x-import>
+        <x-import component-from-global-scope="CuUiKit.SideNav.View" id="settings">
+          <x-import component-from-global-scope="CuUiKit.SideNav.Back">Back to main menu</x-import>
+          <x-import component-from-global-scope="CuUiKit.SideNav.List">
+            <sc-for list="{{navSettings}}" as="g" hint-placeholder-count="2">
+              <x-import component-from-global-scope="CuUiKit.SideNav.Group" id="{{g.id}}" label="{{g.label}}">
+                <sc-for list="{{g.items}}" as="o" hint-placeholder-count="3">
+                  <x-import component-from-global-scope="CuUiKit.SideNav.SubItem" id="{{o.id}}" label="{{o.label}}" selected="{{o.selected}}"></x-import>
+                </sc-for>
+              </x-import>
+            </sc-for>
+          </x-import>
+        </x-import>
+      </x-import>
+    </div>
+    <main class="content">
+      <div class="ns-scroll">
+        <div class="ns-col" style="gap: 24px">
+          <div class="breadcrumbs">
+            <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Root" aria-label="Breadcrumb">
+              <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Item" on-click="{{leavePage}}">Operations</x-import>
+              <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Separator"></x-import>
+              <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Item" on-click="{{leavePage}}">Library</x-import>
+              <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Separator"></x-import>
+              <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Item" on-click="{{leavePage}}">Scripts</x-import>
+              <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Separator"></x-import>
+              <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Item" current="{{true}}">New script</x-import>
+            </x-import>
+          </div>
+          <h1 class="page-title">New script</h1>
+          <div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 14px"><div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 36px"><section class="ns-section" aria-labelledby="ns-details-title">
+            <h2 class="ns-sub" id="ns-details-title" style="font-size: 16px; font-weight: 700">Details</h2>
+            <div class="ns-field">
+              <label class="ns-label" for="ns-name">Name</label>
+              <x-import component-from-global-scope="CuUiKit.PulseInput" id="ns-name" placeholder="Script name" value="{{name}}" on-value-change="{{setName}}"></x-import>
+            </div>
+            <div class="ns-field">
+              <label class="ns-label" for="ns-desc">Description</label>
+              <x-import component-from-global-scope="CuUiKit.PulseTextarea" id="ns-desc" min-rows="{{3}}" placeholder="What does this script do?" value="{{desc}}" on-value-change="{{setDesc}}"></x-import>
+            </div>
+            <div class="ns-field">
+              <span class="ns-label" id="ns-tags-label">Tags</span>
+              <div class="ns-tags"><x-import component-from-global-scope="CuUiKit.TagsInputCheckboxMultiSelect" aria-labelledby="ns-tags-label" get-id="{{getOptId}}" options="{{tagOptions}}" placeholder="Add tag" search="{{tagQ}}" on-search-change="{{setTagQ}}" selected-options="{{tags}}" set-selected-options="{{setTags}}" size="medium"></x-import></div>
+            </div>
+          </section><section class="ns-section" aria-labelledby="ns-script-title">
+            <h2 class="ns-sub" id="ns-script-title" style="font-size: 16px; font-weight: 700">Script</h2>
+            <div class="ns-editor-bar">
+              <x-import component-from-global-scope="CuUiKit.SegmentedControl.Root" aria-label="Script language" layout="hug" value="{{lang}}" on-value-change="{{setLang}}">
+                <x-import component-from-global-scope="CuUiKit.SegmentedControl.Item" value="powershell">PowerShell</x-import>
+                <x-import component-from-global-scope="CuUiKit.SegmentedControl.Item" value="cmd">cmd</x-import>
+              </x-import>
+              <x-import component-from-global-scope="CuUiKit.TextButton" left-icon="{{icons.upload}}" size="medium" underline="{{false}}" variant="standard" weight="bold">Upload file</x-import>
+            </div>
+            <div class="ns-editor">
+              <div class="ns-code" tabindex="0" role="region" aria-label="Script source">
+                <sc-for list="{{codeLines}}" as="ln" hint-placeholder-count="12">
+                  <div class="ns-line"><span class="ns-ln" aria-hidden="true">{{ln.n}}</span><span class="ns-src"><sc-for list="{{ln.tokens}}" as="t" hint-placeholder-count="3"><span class="{{t.cls}}">{{t.text}}</span></sc-for></span></div>
+                </sc-for>
+              </div>
+            </div>
+          </section><section class="ns-section" aria-labelledby="ns-params-title">
+              <div class="ns-phead-row">
+                <h2 class="ns-sub" id="ns-params-title" style="font-size: 16px; font-weight: 700">Parameters</h2>
+                <div class="ns-pactions">
+                  
+                  <x-import component-from-global-scope="CuUiKit.TextButton" left-icon="{{icons.plus}}" on-click="{{addParam}}" size="medium" underline="{{false}}" variant="standard" weight="bold">Add parameter</x-import>
+                </div>
+              </div>
+              <div class="ns-ptable" role="table" aria-label="Parameters">
+                <div class="ns-prow ns-pcols" role="row">
+                  <span role="columnheader">Name</span>
+                  <span role="columnheader">Type</span>
+                  <span role="columnheader">Default value</span>
+                  <span class="ns-pcheck" role="columnheader">Required</span>
+                  <span></span>
+                </div>
+                <sc-for list="{{paramRows}}" as="pr" hint-placeholder-count="2">
+                  <div class="ns-prow" role="row">
+                    <x-import component-from-global-scope="CuUiKit.PulseInput" aria-label="Parameter name" placeholder="Name" value="{{pr.name}}" on-value-change="{{pr.setName}}"></x-import>
+                    <div class="ns-select"><x-import component-from-global-scope="CuUiKit.PulseDefaultSelect" aria-label="Parameter type" options="{{paramTypes}}" selected-option="{{pr.type}}" set-selected-option="{{pr.setType}}"></x-import></div>
+                    <x-import component-from-global-scope="CuUiKit.PulseInput" aria-label="Default value" placeholder="No default" value="{{pr.def}}" on-value-change="{{pr.setDef}}"></x-import>
+                    <div class="ns-pcheck"><x-import component-from-global-scope="CuUiKit.PulseCheckbox" aria-label="Required" value="{{pr.required}}" on-change="{{pr.setReq}}"></x-import></div>
+                    <x-import component-from-global-scope="CuUiKit.PulseIconButton" aria-label="Delete parameter" icon="{{icons.trash}}" on-click="{{pr.remove}}" size="small" variant="standard-ghost"></x-import>
+                  </div>
+                </sc-for>
+                <sc-if value="{{noParams}}" hint-placeholder-val="{{false}}">
+                  <div class="ns-pempty">No parameters yet. Add one, or detect them from the script.</div>
+                </sc-if>
+              </div>
+          </section><section class="ns-section" aria-labelledby="ns-execution-title">
+            <h2 class="ns-sub" id="ns-execution-title" style="font-size: 16px; font-weight: 700">Execution</h2>
+            <div class="ns-row2">
+              <div class="ns-field">
+                <span class="ns-label" id="ns-runas-label">Run as</span>
+                <div class="ns-radios">
+                  <x-import component-from-global-scope="CuUiKit.RadioGroup" aria-label="Run as" value="{{runAs}}" on-change="{{setRunAs}}">
+                    <label class="ns-radio" for="ns-runas-system"><x-import component-from-global-scope="CuUiKit.PulseRadioInput" id="ns-runas-system" value="system" aria-label="System"></x-import><span>System</span></label>
+                    <label class="ns-radio" for="ns-runas-user"><x-import component-from-global-scope="CuUiKit.PulseRadioInput" id="ns-runas-user" value="user" aria-label="Logged-on user"></x-import><span>Logged-on user</span></label>
+                  </x-import>
+                </div>
+              </div>
+              <div class="ns-field">
+                <label class="ns-label" for="ns-timeout">Timeout</label>
+                <div class="ns-timeout">
+                  <div class="ns-num"><x-import component-from-global-scope="CuUiKit.PulseInput" id="ns-timeout" type="number" value="{{timeout}}" on-value-change="{{setTimeoutVal}}"></x-import></div>
+                  <span class="ns-unit">sec</span>
+                </div>
+              </div>
+            </div>
+            <div class="ns-field">
+              <span class="ns-label" id="ns-risk-label">Risk</span>
+              <div class="ns-select"><x-import component-from-global-scope="CuUiKit.PulseDefaultSelect" aria-labelledby="ns-risk-label" get-prefix="{{riskPrefix}}" options="{{riskOptions}}" selected-option="{{risk}}" set-selected-option="{{setRisk}}"></x-import></div>
+            </div>
+          </section></div></div>
+          
+          
+        </div>
+      </div>
+      <footer class="ns-footer">
+        <div class="ns-footer-inner">
+          <x-import component-from-global-scope="CuUiKit.PulseButton" on-click="{{leavePage}}" variant="standard-secondary">Cancel</x-import>
+          <x-import component-from-global-scope="CuUiKit.PulseButton" on-click="{{goBack}}" variant="standard-primary">Save</x-import>
+        </div>
+      </footer>
+    </main>
+    <x-import component-from-global-scope="CuUiKit.ConfirmationModal" is-open="{{confirmOpen}}" title="Leave without saving?" description="Your changes to this script will be lost." confirm-text="Discard changes" cancel-text="Keep editing" variant="destructive" on-confirm="{{confirmLeave}}" on-cancel="{{stayHere}}" on-close="{{stayHere}}"></x-import>
+    <sc-if value="{{aiOpen}}" hint-placeholder-val="{{false}}">
+      <x-import component-from-global-scope="InnerPageProto.AssistantPanel" glow="{{glow}}" glow-cursor-size="{{glowCursorSize}}" glow-cursor-trail="{{glowCursorTrail}}" history-view="{{historyView}}" panel-view="{{panelView}}" send-animation="{{sendAnimation}}" on-close="{{closeAi}}" on-pos="{{onPos}}"></x-import>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;pulse-light&quot;,&quot;dark&quot;,&quot;pulse-dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;section&quot;:&quot;Appearance&quot;},&quot;$preview&quot;:{&quot;width&quot;:1920,&quot;height&quot;:1080}}">
+const RISK_OPTIONS = [
+  { value: '0', label: 'Inspects only' },
+  { value: '1', label: 'User context' },
+  { value: '2', label: 'Service restart' },
+  { value: '3', label: 'Disruptive' },
+  { value: '4', label: 'Device restart' },
+  { value: '5', label: 'Security-sensitive' }
+];
+const RISK_VARIANT = (n) => (n >= 4 ? 'destructive-secondary' : n >= 3 ? 'urgent-secondary' : n >= 2 ? 'warning-secondary' : 'neutral-secondary');
+const TAG_OPTIONS = ['Cache', 'Citrix', 'Cleanup', 'Compliance', 'Diagnostics', 'Inventory', 'Maintenance', 'Migration', 'Network', 'Printing', 'Security', 'Storage', 'Teams', 'Troubleshooting', 'VDI'].map((t) => ({ id: t, label: t }));
+const CODE = { powershell: ["param(", "    [switch]$IncludeClassic,", "    [int]$MaxAgeDays = 7", ")", "", "$ErrorActionPreference = 'Stop'", "$cutoff = (Get-Date).AddDays(-$MaxAgeDays)", "$cleared = 0", "", "# Close Teams so the cache files are not locked", "Get-Process -Name 'ms-teams', 'Teams' -ErrorAction SilentlyContinue |", "    Stop-Process -Force", "", "$paths = @(", "    \"$env:LOCALAPPDATA\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache\\Microsoft\\MSTeams\"", ")", "if ($IncludeClassic) {", "    $paths += \"$env:APPDATA\\Microsoft\\Teams\"", "}", "", "foreach ($path in $paths) {", "    if (Test-Path $path) {", "        Get-ChildItem -Path $path -Recurse -File -Force -ErrorAction SilentlyContinue |", "            Where-Object { $_.LastWriteTime -lt $cutoff } |", "            ForEach-Object {", "                Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue", "                $cleared++", "            }", "    }", "}", "", "Write-Output \"Cleared $cleared files\""], cmd: ["@echo off", "setlocal", "REM Close Teams so the cache files are not locked", "taskkill /F /IM ms-teams.exe /IM Teams.exe >nul 2>&1", "", "set \"CACHE=%LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache\\Microsoft\\MSTeams\"", "if exist \"%CACHE%\" rd /S /Q \"%CACHE%\"", "", "if /I \"%~1\"==\"classic\" if exist \"%APPDATA%\\Microsoft\\Teams\" rd /S /Q \"%APPDATA%\\Microsoft\\Teams\"", "", "endlocal"] };
+const PARAM_TYPES = [{ value: 'text', label: 'Text' }, { value: 'number', label: 'Number' }, { value: 'switch', label: 'Switch' }];
+const INITIAL_PARAMS = [{ id: 1, name: 'IncludeClassic', type: 'switch', def: '', required: false }, { id: 2, name: 'MaxAgeDays', type: 'number', def: '7', required: false }];
+function detectParams(lines) {
+  const out = []; let inside = false;
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!inside) { if (/^param\(/i.test(line)) inside = true; continue; }
+    if (line.charAt(0) === ')') break;
+    const m = line.match(/^\[(\w+)\]\s*\$(\w+)(?:\s*=\s*(.+?))?,?$/);
+    if (m) { const t = m[1].toLowerCase(); out.push({ name: m[2], type: t === 'switch' ? 'switch' : (t === 'int' || t === 'double' || t === 'long' ? 'number' : 'text'), def: (m[3] || '').replace(/^['"]|['"]$/g, ''), required: false }); }
+  }
+  return out;
+}
+const RULES = {
+  powershell: [['com', /^#.*/], ['str', /^"(?:[^"`]|`.)*"|^'[^']*'/], ['type', /^\[[A-Za-z][\w.]*\]/], ['var', /^\$[A-Za-z_][\w:]*/], ['par', /^-[A-Za-z]+/], ['cmd', /^[A-Z][a-z]+-[A-Z][A-Za-z]+/], ['num', /^\d+/]],
+  cmd: [['com', /^REM\b.*/i], ['str', /^"[^"]*"/], ['var', /^%[^%\s"]+%|^%~?\d/], ['par', /^\/[A-Za-z]\b/], ['cmd', /^(?:echo|setlocal|endlocal|taskkill|set|if|exist|rd|del|goto|exit)\b/i], ['num', /^\d+/]]
+};
+function tokenize(line, lang) {
+  const rules = RULES[lang] || [], out = [];
+  let rest = line;
+  const push = (cls, text) => { const last = out[out.length - 1]; if (cls === 'plain' && last && last.cls === 'plain') last.text += text; else out.push({ cls: cls, text: text }); };
+  while (rest.length) {
+    let hit = null;
+    for (const r of rules) { const m = rest.match(r[1]); if (m && m[0].length) { hit = [r[0], m[0]]; break; } }
+    if (!hit) hit = ['plain', rest[0]];
+    push(hit[0] === 'plain' ? 'plain' : 'tk-' + hit[0], hit[1]);
+    rest = rest.slice(hit[1].length);
+  }
+  return out.length ? out : [{ cls: 'plain', text: ' ' }];
+}
+// The kit has Lucide's Download but no plain Upload icon, so this is Lucide's Upload geometry (the mirror of Download).
+const UploadIcon = (props) => React.createElement('svg', Object.assign({ xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: 'false' }, props),
+  React.createElement('path', { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' }),
+  React.createElement('polyline', { points: '17 8 12 3 7 8' }),
+  React.createElement('line', { x1: 12, x2: 12, y1: 3, y2: 15 }));
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.getOptId = (o) => o.id;
+    this.riskPrefix = (o) => React.createElement(window.CuUiKit.PulseBadge, { size: 'medium', variant: RISK_VARIANT(Number(o.value)) }, 'L' + o.value);
+    this.state = { name: 'Clear Teams cache', desc: 'Closes Teams and clears old new and classic Teams cache files for the signed-on user.', lang: 'powershell', runAs: 'user', timeout: '300', risk: RISK_OPTIONS[1], tags: [TAG_OPTIONS[12], TAG_OPTIONS[0]], tagQ: '', dirty: false, confirmOpen: false, pendingHref: null, params: INITIAL_PARAMS, nextParamId: 3 };
+  }
+  nav(href) {
+    try { const a = document.createElement('a'); a.href = href; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+  }
+  updateParam(id, patch) { this.setState({ params: this.state.params.map((p) => (p.id === id ? Object.assign({}, p, patch) : p)), dirty: true }); }
+  addParam() { const id = this.state.nextParamId; this.setState({ params: this.state.params.concat([{ id: id, name: '', type: 'text', def: '', required: false }]), nextParamId: id + 1, dirty: true }); }
+  removeParam(id) { this.setState({ params: this.state.params.filter((p) => p.id !== id), dirty: true }); }
+  detectParams() { let id = this.state.nextParamId; const found = detectParams(CODE[this.state.lang || 'powershell']).map((p) => Object.assign({ id: id++ }, p)); this.setState({ params: found, nextParamId: id, dirty: true }); }
+  guard(href) {
+    if (this.state.dirty) this.setState({ confirmOpen: true, pendingHref: href }); else this.nav(href);
+  }
+  renderVals() {
+    const p = this.props, st = this.state || {};
+    const K = window.CuUiKit, P = window.InnerPageProto, I = K.Icons;
+    const theme = st.theme ?? p.theme ?? 'light';
+    const mk = (g) => ({
+      id: g.id, label: g.label, badge: g.badge, icon: g.icon, selected: g.id === 'library',
+      hasItems: !!g.items, noItems: !g.items,
+      items: (g.items || []).map((o) => ({ id: o.id, label: o.label, badge: o.badge, selected: o.id === 'library' })),
+    });
+    const lang = st.lang || 'powershell';
+    const codeLines = CODE[lang].map((line, i) => ({ n: i + 1, tokens: tokenize(line, lang) }));
+    const typeBy = (v) => PARAM_TYPES.find((t) => t.value === v) || PARAM_TYPES[0];
+    const paramRows = (st.params || []).map((p) => ({
+      id: p.id, name: p.name, def: p.def, required: !!p.required, type: typeBy(p.type),
+      setName: (v) => this.updateParam(p.id, { name: v }),
+      setDef: (v) => this.updateParam(p.id, { def: v }),
+      setType: (o) => this.updateParam(p.id, { type: o.value }),
+      setReq: (v) => this.updateParam(p.id, { required: v === true }),
+      remove: () => this.removeParam(p.id)
+    }));
+    const tq = (st.tagQ || '').trim().toLowerCase();
+    return {
+      theme,
+      glow: 'fixed-bottom', glowWidth: 47, glowHeight: 58, glowX: 65, glowY: 62, glowSoftness: 82, glowAngle: 7,
+      glowSecondLobe: 0, glowTopAmount: 100, glowCursorSize: 90, glowCursorTrail: 3,
+      snakeBorder: false, arrowNudge: false, historyView: true, panelView: 'chat', sendArrowLift: false,
+      sendAnimation: 'today', composerState: 'auto',
+      aiOpen: st.aiOpen ?? false,
+      navOpen: st.navOpen ?? true,
+      query: st.query ?? '',
+      name: st.name, setName: (v) => this.setState({ name: v, dirty: true }),
+      desc: st.desc, setDesc: (v) => this.setState({ desc: v, dirty: true }),
+      lang: lang, setLang: (v) => this.setState({ lang: v, dirty: true }),
+      codeLines: codeLines,
+      paramRows: paramRows, hasParams: paramRows.length > 0, noParams: paramRows.length === 0, paramTypes: PARAM_TYPES,
+      addParam: () => this.addParam(), detectParams: () => this.detectParams(), cannotDetect: lang !== 'powershell',
+      riskPrefix: this.riskPrefix,
+      riskOptions: RISK_OPTIONS, risk: st.risk, setRisk: (o) => this.setState({ risk: o, dirty: true }),
+      runAs: st.runAs, setRunAs: (v) => this.setState({ runAs: v, dirty: true }),
+      timeout: st.timeout, setTimeoutVal: (v) => this.setState({ timeout: v, dirty: true }),
+      getOptId: this.getOptId,
+      tagOptions: TAG_OPTIONS.filter((o) => !tq || o.label.toLowerCase().indexOf(tq) >= 0),
+      tags: st.tags, setTags: (v) => this.setState({ tags: v, dirty: true }),
+      tagQ: st.tagQ || '', setTagQ: (v) => this.setState({ tagQ: v }),
+      goBack: () => { this.setState({ dirty: false }); this.nav('Main.dc.html'); },
+      leavePage: () => this.guard('Main.dc.html'),
+      confirmOpen: !!st.confirmOpen,
+      confirmLeave: () => { const href = this.state.pendingHref || 'Main.dc.html'; this.setState({ confirmOpen: false, dirty: false, pendingHref: null }); this.nav(href); },
+      stayHere: () => this.setState({ confirmOpen: false, pendingHref: null }),
+      icons: { chevronDown: I.ChevronDown, search: I.Search, plus: I.Plus, bell: I.AlertBell, help: I.CircleQuestionMark, spark: P.SparkIcon, upload: UploadIcon, trash: I.Trash2 },
+      navMain: P.navRmm.main.map(mk),
+      navFooter: P.navRmm.footer.map(mk),
+      navSettings: P.navRmm.settingsMain.map(mk),
+      drillViews: ['settings'],
+      expandedGroups: ['operations'],
+      setQuery: (v) => this.setState({ query: v }),
+      setTheme: (v) => this.setState({ theme: v }),
+      setNavOpen: (v) => this.setState({ navOpen: v }),
+      onNavClick: (id) => { if (id === 'library' || this.state.dirty) this.guard('Main.dc.html'); },
+      toggleAi: () => this.setState({ aiOpen: !(this.state && this.state.aiOpen) }),
+      closeAi: () => this.setState({ aiOpen: false }),
+      onPos: (pos) => {
+        if (pos === 'fullscreen') {
+          if (this._navPrior === undefined) this._navPrior = this.state.navOpen ?? true;
+          this.setState({ navOpen: false });
+        } else if (this._navPrior !== undefined) {
+          const prior = this._navPrior; this._navPrior = undefined;
+          this.setState({ navOpen: prior });
+        }
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

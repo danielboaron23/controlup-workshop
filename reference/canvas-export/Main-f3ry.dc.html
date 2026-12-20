@@ -1,0 +1,782 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--color-base-white:#ffffff;--color-base-black:#0d0d0d;--color-gray-50:#f9f9f9;--color-gray-100:#f5f5f5;--color-gray-150:#f2f2f2;--color-gray-200:#ececec;--color-gray-250:#e2e2e2;--color-gray-300:#dadada;--color-gray-400:#bebebe;--color-gray-500:#9e9e9e;--color-gray-600:#757575;--color-gray-700:#616161;--color-gray-750:#525252;--color-gray-800:#424242;--color-gray-850:#323232;--color-gray-900:#212121;--color-gray-925:#171717;--color-slate-50:#f6f6f6;--color-slate-100:#efeff0;--color-slate-150:#eaeaeb;--color-slate-200:#dedfe1;--color-slate-250:#d0d2d6;--color-slate-300:#c0c3c9;--color-slate-400:#9aa1ac;--color-slate-500:#697586;--color-slate-600:#505c6d;--color-slate-700:#3b4555;--color-slate-800:#29313e;--color-slate-900:#171f2b;--color-slate-950:#0c1017;--color-steel-50:#f7f9fb;--color-steel-100:#f2f5f8;--color-steel-150:#eef2f6;--color-steel-200:#e6ecf2;--color-steel-250:#dae2ea;--color-steel-300:#d1dae3;--color-steel-400:#b2beca;--color-steel-500:#8f9ead;--color-steel-600:#697581;--color-steel-650:#63707d;--color-steel-700:#55616d;--color-steel-750:#48525c;--color-steel-800:#3a424a;--color-steel-850:#2c3238;--color-steel-900:#1d2125;--color-steel-925:#14171a;--color-steel-950:#0b0d0f;--color-stone-50:#f5f9ff;--color-stone-100:#e9f0fa;--color-stone-150:#dde8f6;--color-stone-200:#c9d8e9;--color-stone-250:#a1b3c7;--color-stone-300:#76849a;--color-stone-400:#68768b;--color-stone-500:#4c596e;--color-stone-600:#334156;--color-stone-700:#212f45;--color-stone-750:#1b293f;--color-stone-800:#162338;--color-stone-850:#111d32;--color-stone-900:#0a172b;--color-stone-925:#071222;--color-stone-950:#050c16;--color-blue-50:#f7fcff;--color-blue-100:#f1f9ff;--color-blue-150:#dbf0ff;--color-blue-200:#afd7fa;--color-blue-250:#83bdf4;--color-blue-300:#56a4ef;--color-blue-400:#3e85c9;--color-blue-450:#3a7ebf;--color-blue-500:#3676b4;--color-blue-600:#245c8e;--color-blue-700:#124367;--color-blue-800:#002941;--color-blue-900:#001e2f;--color-blue-950:#001420;--color-red-50:#fcf0f0;--color-red-100:#fceaea;--color-red-150:#f9e4e4;--color-red-200:#f8cece;--color-red-250:#f4b7b7;--color-red-300:#f1a0a0;--color-red-400:#e46666;--color-red-500:#d32f2f;--color-red-600:#ae2626;--color-red-700:#881d1d;--color-red-800:#621414;--color-red-900:#3e0c0c;--color-red-950:#1f0606;--color-green-50:#eef8f2;--color-green-100:#def0e7;--color-green-150:#d0eedd;--color-green-200:#b8ddc8;--color-green-250:#9aceb3;--color-green-300:#7cc09e;--color-green-400:#41a771;--color-green-500:#17874b;--color-green-600:#126b3c;--color-green-700:#0d522e;--color-green-800:#083d21;--color-green-900:#042915;--color-green-950:#02140a;--color-yellow-50:#fefaee;--color-yellow-100:#fff7de;--color-yellow-150:#ffefc4;--color-yellow-200:#ffebb0;--color-yellow-250:#fee093;--color-yellow-300:#ffd469;--color-yellow-400:#ffc91e;--color-yellow-500:#ffb800;--color-yellow-600:#cc9308;--color-yellow-700:#996e04;--color-yellow-800:#664a01;--color-yellow-900:#3e2c01;--color-yellow-950:#201600;--color-orange-50:#fef6ed;--color-orange-100:#ffecde;--color-orange-150:#ffdec4;--color-orange-200:#ffcfab;--color-orange-250:#ffbb89;--color-orange-300:#ffa667;--color-orange-400:#ff9c53;--color-orange-500:#ff7b1a;--color-orange-600:#d55f0d;--color-orange-700:#aa4e0d;--color-orange-800:#803b0a;--color-orange-900:#502507;--color-orange-950:#281306;--color-pink-50:#fcebf0;--color-pink-100:#fbd5e1;--color-pink-150:#f9bed0;--color-pink-200:#f7a8bf;--color-pink-250:#f48eac;--color-pink-300:#f2759a;--color-pink-400:#ed3d73;--color-pink-500:#e60060;--color-pink-600:#c20051;--color-pink-700:#7a0033;--color-pink-800:#7a0033;--color-pink-900:#570024;--color-pink-950:#2e0013;--color-purple-50:#f6ecf9;--color-purple-100:#f1d6f6;--color-purple-150:#eac0f1;--color-purple-200:#e2a9ec;--color-purple-250:#da91e6;--color-purple-300:#d278e0;--color-purple-400:#c149d2;--color-purple-500:#ab1bc3;--color-purple-600:#8e15a3;--color-purple-700:#721083;--color-purple-800:#560b63;--color-purple-900:#3d0747;--color-purple-950:#200326;--color-iris-50:#f1f4fd;--color-iris-100:#e4e9fb;--color-iris-150:#d3daf8;--color-iris-200:#bec9f4;--color-iris-250:#9aaaea;--color-iris-300:#7b8fe0;--color-iris-400:#6178d6;--color-iris-500:#445fca;--color-iris-600:#243c9e;--color-iris-700:#0f1f5f;--color-iris-800:#0c194e;--color-iris-900:#08133d;--color-iris-950:#060c28;--color-chart-purple-1a:#445fca;--color-chart-purple-1b:#4b66d2;--color-chart-purple-2a:#7291ed;--color-chart-purple-2b:#9ab4ff;--color-chart-purple-3a:#6e68fd;--color-chart-purple-3b:#6e68fd;--color-chart-purple-4a:#aa76ff;--color-chart-purple-4b:#aa76ff;--color-chart-cyan-1a:#489dc7;--color-chart-cyan-1b:#74ccf8;--color-chart-cyan-2a:#3f83a6;--color-chart-cyan-2b:#60b4dd;--color-chart-cyan-3a:#008fd7;--color-chart-cyan-3b:#008fd7;--color-chart-red-1a:#c10000;--color-chart-red-1b:#dc1212;--color-chart-red-2a:#ff4848;--color-chart-red-2b:#ff4848;--color-chart-orange-1a:#e77400;--color-chart-orange-1b:#f67d03;--color-chart-yellow-1a:#b48f00;--color-chart-yellow-1b:#facc15;--color-chart-gray-1a:#8595ab;--color-chart-green-1a:#03a94c;--color-chart-gray-1b:#7789a1;--color-chart-green-1b:#128a3e;--color-transparent-white-0:#ffffff00;--color-transparent-white-5:#ffffff0d;--color-transparent-white-10:#ffffff1a;--color-transparent-white-15:#ffffff26;--color-transparent-white-20:#ffffff33;--color-transparent-white-25:#ffffff40;--color-transparent-white-30:#ffffff4d;--color-transparent-white-35:#ffffff59;--color-transparent-white-40:#ffffff66;--color-transparent-white-50:#ffffff80;--color-transparent-white-60:#ffffff99;--color-transparent-white-70:#ffffffb3;--color-transparent-white-80:#ffffffcc;--color-transparent-white-90:#ffffffe6;--color-transparent-black-0:#0d0d0d00;--color-transparent-black-5:#0d0d0d0d;--color-transparent-black-10:#0d0d0d1a;--color-transparent-black-15:#0d0d0d26;--color-transparent-black-20:#0d0d0d33;--color-transparent-black-25:#0d0d0d40;--color-transparent-black-30:#0d0d0d4d;--color-transparent-black-35:#0d0d0d59;--color-transparent-black-40:#0d0d0d66;--color-transparent-black-50:#0d0d0d80;--color-transparent-black-60:#0d0d0d99;--color-transparent-black-70:#0d0d0db3;--color-transparent-black-80:#0d0d0dcc;--color-transparent-black-90:#0d0d0de6;--color-transparent-stone-900-0:#0d152600;--color-transparent-stone-900-5:#0d15260d;--color-transparent-stone-900-10:#0d15261a;--color-transparent-stone-900-15:#0d152626;--color-transparent-stone-900-20:#0d152633;--color-transparent-stone-900-25:#0d152640;--color-transparent-stone-900-30:#0d15264d;--color-transparent-stone-900-35:#0d152659;--color-transparent-stone-900-40:#0d152666;--color-transparent-stone-900-50:#0d152680;--color-transparent-stone-900-60:#0d152699;--color-transparent-stone-900-70:#0d1526b3;--color-transparent-stone-900-80:#0d1526cc;--color-transparent-stone-900-90:#0d1526e6;--color-transparent-stone-700-0:#25314900;--color-transparent-stone-700-5:#2531490d;--color-transparent-stone-700-10:#2531491a;--color-transparent-stone-700-15:#25314926;--color-transparent-stone-700-20:#25314933;--color-transparent-stone-700-25:#25314940;--color-transparent-stone-700-30:#2531494d;--color-transparent-stone-700-35:#25314959;--color-transparent-stone-700-40:#25314966;--color-transparent-stone-700-50:#25314980;--color-transparent-stone-700-60:#25314999;--color-transparent-stone-700-70:#253149b3;--color-transparent-stone-700-80:#253149cc;--color-transparent-stone-700-90:#253149e6;--color-gray-650:#707070;--color-gray-950:#0d0d0d;--color-stone-25:#fafcff;--color-blue-750:#093654;--color-blue-850:#002438;--color-blue-925:#001928;--color-chart-green-2a:#186d38;--color-chart-green-2b:#22c55e;--color-random-color-1a:#a00d5e;--color-random-color-1b:#c2447e;--color-random-color-2a:#d51589;--color-random-color-2b:#d12d8a;--color-random-color-3a:#cd67aa;--color-random-color-3b:#cd67aa;--color-random-color-4a:#c215d5;--color-random-color-4b:#bd2dce;--color-random-color-5a:#740da0;--color-random-color-5b:#994ac5;--color-random-color-6a:#7461d3;--color-random-color-6b:#8b7de8;--color-random-color-7a:#0d0da0;--color-random-color-7b:#375edb;--color-random-color-8a:#154fd5;--color-random-color-8b:#2a64eb;--color-random-color-9a:#596573;--color-random-color-9b:#687381;--color-random-color-10a:#74b3e7;--color-random-color-10b:#6aa3d2;--color-random-color-11a:#087bb7;--color-random-color-11b:#3a90c8;--color-random-color-12a:#74e7e7;--color-random-color-12b:#57bfbf;--color-random-color-13a:#099b94;--color-random-color-13b:#099b94;--color-random-color-14a:#15d59c;--color-random-color-14b:#0bbd8a;--color-random-color-15a:#0da00d;--color-random-color-15b:#33a72f;--color-random-color-16a:#a6c20a;--color-random-color-16b:#94ad07;--color-random-color-17a:#e6e64c;--color-random-color-17b:#b9b825;--color-random-color-18a:#9c6904;--color-random-color-18b:#b18137;--color-random-color-19a:#e6914c;--color-random-color-19b:#d38648;--color-random-color-20a:#ec5f3c;--color-random-color-20b:#e56545;--color-fill-brand-pink:#e60060;--color-fill-brand-orange:#ff7b1a;--color-fill-brand-gold:#ffb800;--color-fill-brand-purple:#ab1bc3;--color-fill-brand-blue:#001e2f;--color-fill-brand-light-blue:#124367;--color-fill-standard-primary:#3676b4;--color-fill-standard-primary-hover:#245c8e;--color-fill-standard-primary-active:#124367;--color-fill-standard-primary-disabled:#bebebe;--color-fill-standard-secondary:#f7fcff;--color-fill-standard-secondary-hover:#f1f9ff;--color-fill-standard-secondary-active:#dbf0ff;--color-fill-standard-secondary-disabled:#dadada;--color-fill-standard-tertiary:#ffffff;--color-fill-standard-tertiary-hover:#f7fcff;--color-fill-standard-tertiary-active:#f1f9ff;--color-fill-standard-tertiary-disabled:#e2e2e2;--color-fill-transparent-primary:#25314926;--color-fill-transparent-primary-hover:#25314933;--color-fill-transparent-primary-active:#25314940;--color-fill-transparent-primary-disabled:#bebebe;--color-fill-transparent-secondary:#2531490d;--color-fill-transparent-secondary-hover:#2531491a;--color-fill-transparent-secondary-active:#25314926;--color-fill-transparent-secondary-disabled:#dadada;--color-fill-transparent-tertiary:#ffffff00;--color-fill-transparent-tertiary-hover:#2531490d;--color-fill-transparent-tertiary-active:#2531491a;--color-fill-transparent-tertiary-disabled:#ffffff00;--color-fill-destructive-primary:#d32f2f;--color-fill-destructive-primary-hover:#ae2626;--color-fill-destructive-primary-active:#881d1d;--color-fill-destructive-primary-disabled:#bebebe;--color-fill-destructive-secondary:#fcf0f0;--color-fill-destructive-secondary-hover:#fceaea;--color-fill-destructive-secondary-active:#f8cece;--color-fill-destructive-secondary-disabled:#dadada;--color-fill-destructive-tertiary:#ffffff;--color-fill-destructive-tertiary-hover:#fcf0f0;--color-fill-destructive-tertiary-active:#fceaea;--color-fill-destructive-tertiary-disabled:#dadada;--color-fill-warning-primary:#ffc91e;--color-fill-warning-primary-hover:#ffb800;--color-fill-warning-primary-active:#cc9308;--color-fill-warning-primary-disabled:#bebebe;--color-fill-warning-secondary:#fefaee;--color-fill-warning-secondary-hover:#fff7de;--color-fill-warning-secondary-active:#ffebb0;--color-fill-warning-secondary-disabled:#dadada;--color-fill-warning-tertiary:#ffffff;--color-fill-warning-tertiary-hover:#fefaee;--color-fill-warning-tertiary-active:#fff7de;--color-fill-warning-tertiary-disabled:#dadada;--color-fill-success-primary:#17874b;--color-fill-success-primary-hover:#126b3c;--color-fill-success-primary-active:#0d522e;--color-fill-success-primary-disabled:#bebebe;--color-fill-success-secondary:#eef8f2;--color-fill-success-secondary-hover:#def0e7;--color-fill-success-secondary-active:#def0e7;--color-fill-success-secondary-disabled:#dadada;--color-fill-success-tertiary:#ffffff;--color-fill-success-tertiary-hover:#eef8f2;--color-fill-success-tertiary-active:#def0e7;--color-fill-success-tertiary-disabled:#dadada;--color-fill-premium-primary:#e60060;--color-fill-premium-primary-hover:#c20051;--color-fill-premium-primary-active:#7a0033;--color-fill-premium-primary-disabled:#bebebe;--color-fill-premium-secondary:#fcebf0;--color-fill-premium-secondary-hover:#fbd5e1;--color-fill-premium-secondary-active:#f7a8bf;--color-fill-premium-secondary-disabled:#dadada;--color-fill-premium-tertiary:#ffffff;--color-fill-premium-tertiary-hover:#fcebf0;--color-fill-premium-tertiary-active:#fbd5e1;--color-fill-premium-tertiary-disabled:#dadada;--color-fill-urgent-primary:#ff9c53;--color-fill-urgent-primary-hover:#ff7b1a;--color-fill-urgent-primary-active:#d55f0d;--color-fill-urgent-primary-disabled:#bebebe;--color-fill-urgent-secondary:#fef6ed;--color-fill-urgent-secondary-hover:#ffecde;--color-fill-urgent-secondary-active:#ffcfab;--color-fill-urgent-secondary-disabled:#dadada;--color-fill-urgent-tertiary:#ffffff;--color-fill-urgent-tertiary-hover:#fef6ed;--color-fill-urgent-tertiary-active:#ffecde;--color-fill-urgent-tertiary-disabled:#dadada;--color-fill-neutral-primary:#dae2ea;--color-fill-neutral-primary-hover:#b2beca;--color-fill-neutral-primary-active:#8f9ead;--color-fill-neutral-primary-disabled:#bebebe;--color-fill-neutral-secondary:#eef2f6;--color-fill-neutral-secondary-hover:#e6ecf2;--color-fill-neutral-secondary-active:#dae2ea;--color-fill-neutral-secondary-disabled:#dadada;--color-fill-neutral-tertiary:#ffffff;--color-fill-neutral-tertiary-hover:#f2f5f8;--color-fill-neutral-tertiary-active:#eef2f6;--color-fill-neutral-tertiary-disabled:#dadada;--color-fill-surface-primary:#ffffff;--color-fill-surface-primary-hover:#f5f5f5;--color-fill-surface-primary-active:#f2f2f2;--color-fill-surface-primary-disabled:#dadada;--color-fill-surface-secondary:#f9f9f9;--color-fill-surface-secondary-hover:#f2f2f2;--color-fill-surface-secondary-active:#ececec;--color-fill-surface-secondary-disabled:#dadada;--color-fill-surface-tertiary:#ffffff;--color-fill-surface-tertiary-hover:#f5f5f5;--color-fill-surface-tertiary-active:#ececec;--color-fill-surface-tertiary-disabled:#ffffff;--color-fill-surface-inverse-primary:#212121;--color-fill-surface-inverse-primary-hover:#323232;--color-fill-surface-inverse-primary-active:#424242;--color-fill-surface-inverse-primary-disabled:#616161;--color-fill-surface-inverse-secondary:#323232;--color-fill-surface-inverse-secondary-hover:#424242;--color-fill-surface-inverse-secondary-active:#525252;--color-fill-surface-inverse-secondary-disabled:#616161;--color-fill-surface-inverse-tertiary:#424242;--color-fill-surface-inverse-tertiary-hover:#525252;--color-fill-surface-inverse-tertiary-active:#616161;--color-fill-surface-inverse-tertiary-disabled:#616161;--color-fill-chart-category-1:#445fca;--color-fill-chart-category-2:#7291ed;--color-fill-chart-category-3:#6e68fd;--color-fill-chart-category-4:#aa76ff;--color-fill-chart-category-5:#489dc7;--color-fill-chart-category-6:#3f83a6;--color-fill-chart-category-7:#008fd7;--color-fill-chart-severity-critical:#c10000;--color-fill-chart-severity-high:#ff4848;--color-fill-chart-severity-medium:#e77400;--color-fill-chart-severity-low:#b48f00;--color-fill-chart-severity-good:#03a94c;--color-border-standard-primary:#56a4ef;--color-border-standard-primary-hover:#3e85c9;--color-border-standard-primary-active:#3676b4;--color-border-standard-primary-disabled:#9e9e9e;--color-border-standard-secondary:#afd7fa;--color-border-standard-secondary-hover:#83bdf4;--color-border-standard-secondary-active:#56a4ef;--color-border-standard-secondary-disabled:#bebebe;--color-border-standard-tertiary:#f7fcff;--color-border-standard-tertiary-hover:#f1f9ff;--color-border-standard-tertiary-active:#afd7fa;--color-border-standard-tertiary-disabled:#bebebe;--color-border-surface-primary:#dadada;--color-border-surface-primary-hover:#bebebe;--color-border-surface-primary-active:#9e9e9e;--color-border-surface-primary-disabled:#9e9e9e;--color-border-surface-secondary:#ececec;--color-border-surface-secondary-hover:#e2e2e2;--color-border-surface-secondary-active:#dadada;--color-border-surface-secondary-disabled:#bebebe;--color-border-surface-tertiary:#ffffff;--color-border-surface-tertiary-hover:#f9f9f9;--color-border-surface-tertiary-active:#f5f5f5;--color-border-surface-tertiary-disabled:#bebebe;--color-border-surface-inverse-primary:#ffffff;--color-border-surface-inverse-primary-hover:#f9f9f9;--color-border-surface-inverse-primary-active:#f5f5f5;--color-border-surface-inverse-primary-disabled:#ffffff;--color-border-surface-inverse-secondary:#f5f5f5;--color-border-surface-inverse-secondary-hover:#ececec;--color-border-surface-inverse-secondary-active:#dadada;--color-border-surface-inverse-secondary-disabled:#bebebe;--color-border-surface-inverse-tertiary:#ffffff;--color-border-surface-inverse-tertiary-hover:#f9f9f9;--color-border-surface-inverse-tertiary-active:#f5f5f5;--color-border-surface-inverse-tertiary-disabled:#bebebe;--color-border-neutral-primary:#b2beca;--color-border-neutral-primary-hover:#8f9ead;--color-border-neutral-primary-active:#63707d;--color-border-neutral-primary-disabled:#9e9e9e;--color-border-neutral-secondary:#dae2ea;--color-border-neutral-secondary-hover:#dae2ea;--color-border-neutral-secondary-active:#b2beca;--color-border-neutral-secondary-disabled:#bebebe;--color-border-neutral-tertiary:#ffffff;--color-border-neutral-tertiary-hover:#f2f5f8;--color-border-neutral-tertiary-active:#eef2f6;--color-border-neutral-tertiary-disabled:#bebebe;--color-border-destructive-primary:#e46666;--color-border-destructive-primary-hover:#d32f2f;--color-border-destructive-primary-active:#ae2626;--color-border-destructive-primary-disabled:#9e9e9e;--color-border-destructive-secondary:#f1a0a0;--color-border-destructive-secondary-hover:#e46666;--color-border-destructive-secondary-active:#d32f2f;--color-border-destructive-secondary-disabled:#bebebe;--color-border-destructive-tertiary:#ffffff;--color-border-destructive-tertiary-hover:#fceaea;--color-border-destructive-tertiary-active:#f8cece;--color-border-destructive-tertiary-disabled:#bebebe;--color-border-warning-primary:#ffc91e;--color-border-warning-primary-hover:#ffb800;--color-border-warning-primary-active:#cc9308;--color-border-warning-primary-disabled:#9e9e9e;--color-border-warning-secondary:#ffd469;--color-border-warning-secondary-hover:#ffc91e;--color-border-warning-secondary-active:#ffb800;--color-border-warning-secondary-disabled:#bebebe;--color-border-warning-tertiary:#fefaee;--color-border-warning-tertiary-hover:#fff7de;--color-border-warning-tertiary-active:#ffebb0;--color-border-warning-tertiary-disabled:#bebebe;--color-border-success-primary:#41a771;--color-border-success-primary-hover:#17874b;--color-border-success-primary-active:#126b3c;--color-border-success-primary-disabled:#9e9e9e;--color-border-success-secondary:#7cc09e;--color-border-success-secondary-hover:#41a771;--color-border-success-secondary-active:#17874b;--color-border-success-secondary-disabled:#bebebe;--color-border-success-tertiary:#eef8f2;--color-border-success-tertiary-hover:#def0e7;--color-border-success-tertiary-active:#b8ddc8;--color-border-success-tertiary-disabled:#bebebe;--color-border-premium-primary:#ed3d73;--color-border-premium-primary-hover:#e60060;--color-border-premium-primary-active:#c20051;--color-border-premium-primary-disabled:#9e9e9e;--color-border-premium-secondary:#fcebf0;--color-border-premium-secondary-hover:#fbd5e1;--color-border-premium-secondary-active:#f7a8bf;--color-border-premium-secondary-disabled:#bebebe;--color-border-premium-tertiary:#fcebf0;--color-border-premium-tertiary-hover:#fbd5e1;--color-border-premium-tertiary-active:#f7a8bf;--color-border-premium-tertiary-disabled:#bebebe;--color-border-urgent-primary:#ff9c53;--color-border-urgent-primary-hover:#ff7b1a;--color-border-urgent-primary-active:#d55f0d;--color-border-urgent-primary-disabled:#9e9e9e;--color-border-urgent-secondary:#ffa667;--color-border-urgent-secondary-hover:#ff9c53;--color-border-urgent-secondary-active:#ff7b1a;--color-border-urgent-secondary-disabled:#bebebe;--color-border-urgent-tertiary:#fef6ed;--color-border-urgent-tertiary-hover:#ffecde;--color-border-urgent-tertiary-active:#ffcfab;--color-border-urgent-tertiary-disabled:#bebebe;--color-border-transparent-primary:#0d15264d;--color-border-transparent-secondary:#0d152633;--color-text-standard-primary:#212121;--color-text-standard-primary-active:#0d0d0d;--color-text-standard-primary-hover:#171717;--color-text-standard-secondary:#525252;--color-text-standard-secondary-active:#323232;--color-text-standard-secondary-hover:#424242;--color-text-destructive:#d32f2f;--color-text-destructive-active:#621414;--color-text-destructive-hover:#881d1d;--color-text-success:#17874b;--color-text-success-active:#083d21;--color-text-success-hover:#0d522e;--color-text-warning:#cc9308;--color-text-warning-active:#201600;--color-text-warning-hover:#3e2c01;--color-text-urgent:#d55f0d;--color-text-urgent-active:#502507;--color-text-urgent-hover:#803b0a;--color-text-premium:#e60060;--color-text-premium-active:#7a0033;--color-text-premium-hover:#c20051;--color-text-standard-inverse:#ffffff;--color-text-standard-inverse-active:#e9f0fa;--color-text-standard-inverse-hover:#f5f9ff;--color-text-neutral:#63707d;--color-text-neutral-active:#3a424a;--color-text-neutral-hover:#48525c;--color-text-neutral-inverse:#9aa1ac;--color-text-neutral-inverse-active:#d0d2d6;--color-text-neutral-inverse-hover:#c0c3c9;--color-text-light:#ffffff;--color-text-light-active:#e9f0fa;--color-text-light-hover:#f5f9ff;--color-text-dark:#162338;--color-text-dark-active:#0a172b;--color-text-dark-hover:#111d32;--color-text-disabled:#757575;--color-text-link:#3676b4;--color-text-link-active:#093654;--color-text-link-hover:#124367;--color-border-neutral-inverse-primary-active:#9aa1ac;--color-border-neutral-inverse-primary-disabled:#757575;--color-border-neutral-inverse-primary-hover:#697586;--color-border-neutral-inverse-primary:#505c6d;--color-border-neutral-inverse-secondary-active:#697586;--color-border-neutral-inverse-secondary-disabled:#616161;--color-border-neutral-inverse-secondary-hover:#505c6d;--color-border-neutral-inverse-secondary:#3b4555;--color-border-neutral-inverse-tertiary-active:#29313e;--color-border-neutral-inverse-tertiary-disabled:#616161;--color-border-neutral-inverse-tertiary-hover:#171f2b;--color-border-neutral-inverse-tertiary:#0c1017;--color-border-standard-inverse-primary-active:#3e85c9;--color-border-standard-inverse-primary-disabled:#757575;--shadow-fill-raised:0 1px 2px #00000014, 0 1px 4px -1px #0000000d;--shadow-fill-overlay:0 4px 8px #0000001a, 0 2px 10px -2px #0000000f;--shadow-fill-dialog:0 8px 16px #0000001f, 0 4px 20px -4px #00000012;--shadow-fill-panel:0 12px 24px #00000024, 0 6px 28px -6px #00000014;--shadow-fill-floating:0 20px 40px #0000002e, 0 8px 48px -8px #0000001a;--shadow-fill-inset:inset 0 2px 4px #00000014, inset 0 1px 2px #0000000a;--shadow-fill-none:none;--spacing-space-0:0px;--spacing-space-25:1px;--spacing-space-50:2px;--spacing-space-100:4px;--spacing-space-150:6px;--spacing-space-200:8px;--spacing-space-250:10px;--spacing-space-300:12px;--spacing-space-350:14px;--spacing-space-400:16px;--spacing-space-450:18px;--spacing-space-500:20px;--spacing-space-600:24px;--spacing-space-700:28px;--spacing-space-800:32px;--spacing-space-900:36px;--spacing-space-1000:40px;--spacing-space-1100:44px;--spacing-space-1200:48px;--spacing-space-1300:52px;--spacing-space-1400:56px;--spacing-space-1500:60px;--spacing-space-1600:64px;--spacing-space-1700:68px;--spacing-space-1800:72px;--spacing-space-1900:76px;--spacing-space-2000:80px;--spacing-space-2100:84px;--spacing-space-2200:88px;--spacing-space-2300:92px;--spacing-space-2400:96px;--border-radius-100:4px;--border-radius-200:6px;--border-radius-300:8px;--border-radius-400:10px;--border-radius-600:16px;--border-radius-none:0px;--border-radius-full:9999px;--border-width-100:1px;--border-width-125:1.25px;--border-width-133:1.33px;--border-width-150:1.5px;--border-width-167:1.67px;--border-width-200:2px;--border-width-300:3px;--border-width-none:0px;--font-default:"Wix Madefor Text", sans-serif;--font-heading:"Wix Madefor Display", sans-serif;--text-heading-1:700 34px/42px var(--font-heading);--text-heading-2:700 24px/30px var(--font-heading);--text-heading-3:700 18px/24px var(--font-heading);--text-heading-4:700 16px/24px var(--font-heading);--text-heading-5:500 13px/18px var(--font-heading);--text-heading-6:700 11px/14px var(--font-heading);--text-heading-7:500 11px/14px var(--font-heading);--text-body-large-thin:400 16px/24px var(--font-default);--text-body-large-normal:500 16px/24px var(--font-default);--text-body-large-bold:700 16px/24px var(--font-default);--text-body-medium-thin:400 14px/20px var(--font-default);--text-body-medium-normal:500 14px/20px var(--font-default);--text-body-medium-bold:700 14px/20px var(--font-default);--text-body-small-thin:400 12px/18px var(--font-default);--text-body-small-normal:500 12px/18px var(--font-default);--text-body-small-bold:700 12px/18px var(--font-default);--text-body-tiny-thin:400 10px/12px var(--font-default);--text-body-tiny-normal:500 10px/12px var(--font-default);--text-body-tiny-bold:700 10px/12px var(--font-default);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operations — Library — Scripts</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/pulse/components/bundle.css">
+<script src="ds/pulse/components/bundle-loader.js"></script>
+<link rel="stylesheet" href="inner-page/style.css">
+<script src="inner-page/inner-page.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html,body{margin:0;overflow:hidden}
+[role="tooltip" i]{transition:none!important}
+.ai-wrap>.ai,.ai-wrap:not([data-pos=sidebar])>.ai{background:var(--color-fill-surface-primary)!important}
+.ai>.ai-glow,.ai>.ai-glow-top,.ai>.ai-trail{display:none!important}
+.content{overflow:hidden;display:flex;flex-direction:column}
+.content>.page-layout{flex:1 1 0;min-height:0;min-width:0;overflow:hidden}
+.page-layout>.scr-table{flex:1 1 0;min-height:0}
+.scr-summary{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-space-300);flex-wrap:wrap}
+.scr-summary-text{display:flex;align-items:center;gap:var(--spacing-space-200);color:var(--color-text-standard-secondary);font:var(--font-text-body-medium-regular)}
+.scr-toolbar{display:flex;align-items:center;gap:var(--spacing-space-200);flex-wrap:wrap;margin-top:var(--spacing-space-300)}
+.scr-toolbar-spacer{flex:1}
+.scr-fw{display:inline-flex}
+.scr-fw div:has(>[role="combobox"]):not(:has(>[role="combobox"]:only-child)) [role="combobox"]>span>span~svg{display:none}
+.scr-fw div:has(>[role="combobox"]){border-radius:var(--border-radius-300)}
+.scr-fw div:has(>[role="combobox"]:only-child){background-color:var(--color-fill-transparent-tertiary);border-color:var(--color-border-neutral-secondary)}
+.scr-fw div:has(>[role="combobox"]:only-child):has(>button:hover:not(:disabled)){background-color:var(--color-fill-neutral-tertiary-hover);border-color:var(--color-border-neutral-secondary-hover)}
+.scr-fw div:has(>[role="combobox"]:only-child):has(>button:active:not(:disabled)){background-color:var(--color-fill-neutral-tertiary-active);border-color:var(--color-border-neutral-secondary-active)}
+.scr-fw div:has(>[role="combobox"]:only-child) [role="combobox"],.scr-fw div:has(>[role="combobox"]:only-child) [role="combobox"] *{color:var(--color-text-standard-primary)}
+[role="listbox"][aria-label="Language"],[role="listbox"][aria-label="Tag"],[role="listbox"][aria-label="Status"]{min-width:280px}
+.scr-toolbar-actions{display:flex;align-items:center;gap:var(--spacing-space-200);flex:none}
+.scr-sw{display:inline-flex}
+.scr-sw [class*="SearchInput_chip"]{box-sizing:border-box;height:32px;min-width:32px;max-width:32px;border:var(--border-width-100) solid var(--color-border-neutral-secondary);border-radius:var(--border-radius-300);background:var(--color-fill-transparent-tertiary)}
+.scr-sw [class*="SearchInput_chipExpanded"]{min-width:250px;max-width:250px}
+.scr-sw [class*="SearchInput_trigger"]{width:30px;height:30px;color:var(--color-text-standard-primary)}
+.scr-sw [class*="SearchInput_chip"] input{color:var(--color-text-standard-primary)}
+.scr-table{min-width:0;width:100%}
+.scr-cell{display:flex;align-items:center;gap:var(--spacing-space-200);height:100%;padding:0 var(--spacing-space-200);min-width:0;white-space:nowrap;color:var(--color-text-standard-primary);font:var(--font-text-body-medium-regular)}
+.scr-cell.is-end{justify-content:flex-end}
+.scr-muted{color:var(--color-text-standard-secondary)}
+.scr-sep{color:var(--color-text-standard-secondary);padding:0 var(--spacing-space-50)}
+.scr-ic{width:16px;height:16px;flex:none;color:var(--color-text-standard-secondary)}
+.scr-actions{display:flex;align-items:center;gap:var(--spacing-space-200)}
+.scr-run-wrap{display:inline-flex;cursor:not-allowed}
+.scr-run-wrap [disabled]{pointer-events:none}
+.scr-cell .scr-run:hover{text-decoration:underline}
+.scr-cell.scr-res{gap:var(--spacing-space-100)}
+.scr-res-part{display:inline-flex;align-items:center}
+.scr-risk{display:inline-flex;align-items:center;gap:var(--spacing-space-200)}
+.scr-tags{display:flex;align-items:center;gap:var(--spacing-space-100);min-width:0;overflow:hidden}
+.scr-empty{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-space-300);padding:var(--spacing-space-800) 0;color:var(--color-text-standard-secondary);font:var(--font-text-body-medium-regular)}
+body>[class*="uiKitPortalContainer"]{z-index:1000}
+[role="dialog"]:has(.imp-layout){--imp-left:370px;--imp-col:560px;--modal-width:min(calc(var(--imp-left) + var(--imp-col) + var(--spacing-space-500) + 2 * var(--spacing-space-400)),calc(100vw - 48px));--modal-min-width:0px;--modal-max-width:calc(100vw - 48px);--modal-min-height:0px;--modal-max-height:none;height:min(720px,calc(100vh - 48px))}
+[role="dialog"]:has(.imp-layout) [class*="styles_body"]{overflow:hidden;display:flex;flex-direction:column}
+.imp-layout{flex:1 1 0;min-height:0;display:grid;grid-template-columns:var(--imp-left) minmax(0,1fr);gap:var(--spacing-space-500)}
+.imp-left{display:flex;flex-direction:column;gap:var(--spacing-space-300);min-height:0;min-width:0}
+.imp-left input::placeholder{color:var(--color-text-standard-secondary);opacity:1}
+.imp-empty{padding:var(--spacing-space-300);font:var(--font-text-body-medium-normal);color:var(--color-text-standard-secondary)}
+.imp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;flex:1 1 0;gap:var(--spacing-space-50);min-height:0;overflow-y:scroll;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:transparent transparent}
+.imp-search{overflow-y:scroll;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:transparent transparent;padding:calc(2 * var(--border-width-100));margin:calc(-2 * var(--border-width-100))}
+.imp-list:hover,.imp-pv:hover,.imp-code:hover{scrollbar-color:var(--color-border-neutral-secondary) transparent}
+.imp-list li{flex:none;height:calc(var(--spacing-space-800) + var(--spacing-space-400));min-height:calc(var(--spacing-space-800) + var(--spacing-space-400))}
+.imp-list [data-test-id$=".item.imp-selected"]{background-color:var(--color-fill-neutral-tertiary-hover)!important}
+.imp-pv{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:var(--spacing-space-400);padding:var(--spacing-space-400);border-radius:var(--border-radius-400);background:var(--color-fill-surface-secondary);scrollbar-width:thin;scrollbar-color:transparent transparent}
+@keyframes imp-pv-end{0%,99%{border-bottom-left-radius:0;border-bottom-right-radius:0}100%{border-bottom-left-radius:var(--border-radius-400);border-bottom-right-radius:var(--border-radius-400)}}
+@supports (animation-timeline:scroll()){.imp-pv{animation:imp-pv-end auto linear both;animation-timeline:scroll(self block)}}
+.imp-pv-title{margin:0;font:var(--font-heading-5);color:var(--color-text-standard-primary)}
+.imp-span2{grid-column:1 / -1}
+.imp-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-space-400)}
+.imp-f{display:flex;flex-direction:column;gap:var(--spacing-space-100);min-width:0}
+.imp-k{font:var(--font-text-body-small-bold);color:var(--color-text-standard-secondary)}
+.imp-v{font:var(--font-text-body-medium-normal);color:var(--color-text-standard-primary);overflow-wrap:anywhere}
+.imp-risk{display:inline-flex;align-items:center;gap:var(--spacing-space-200)}
+.imp-tags{display:flex;flex-wrap:wrap;gap:var(--spacing-space-100)}
+.imp-params{display:flex;flex-direction:column}
+.imp-param{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:var(--spacing-space-300);align-items:center;padding:var(--spacing-space-200) 0;border-top:var(--border-width-100) solid var(--color-border-neutral-secondary)}
+.imp-param-name{font:var(--font-text-body-medium-bold);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--color-text-standard-primary)}
+.imp-code{max-height:300px;overflow:auto;padding:var(--spacing-space-300) 0;border:var(--border-width-100) solid var(--color-border-neutral-secondary);border-radius:var(--border-radius-300);background:var(--color-fill-surface-primary);font:var(--font-text-body-small-normal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.6;scrollbar-width:thin;scrollbar-color:transparent transparent}
+.imp-line{display:flex;gap:var(--spacing-space-400);padding:0 var(--spacing-space-400)}
+.imp-ln{flex:none;width:3ch;text-align:right;color:var(--color-text-standard-tertiary);user-select:none}
+.imp-src{white-space:pre;min-height:1.6em;color:var(--color-text-standard-primary)}
+.tk-com{color:var(--color-text-standard-secondary);font-style:italic}
+.tk-str,.tk-cmd{color:var(--color-text-success)}
+.tk-var{color:var(--color-text-link)}
+.tk-type,.tk-par,.tk-num{color:var(--color-text-warning)}
+[data-overlay-dialog]:has(.run-body){--side-panel-width:680px!important;width:680px!important;max-width:680px!important}
+.run-body{display:flex;flex-direction:column;gap:var(--spacing-space-600)}
+.run-risk{display:flex;align-items:center;gap:var(--spacing-space-200)}
+.run-risk-name{font:var(--font-text-body-medium-normal);color:var(--color-text-standard-primary)}
+.run-foot{display:flex;align-items:center;justify-content:flex-end;gap:var(--spacing-space-200)}
+[class*="item--disabled"]:has(.run-dot.is-off){position:relative;pointer-events:auto;cursor:not-allowed}
+[class*="item--disabled"]:has(.run-dot.is-off),[class*="item--disabled"]:has(.run-dot.is-off) [class*="styles_label"]{color:var(--color-text-disabled)}
+[class*="item--disabled"]:has(.run-dot.is-off):hover{background-color:var(--color-fill-neutral-tertiary-hover)}
+[class*="item--disabled"]:has(.run-dot.is-off):hover::after{content:"You can\2019t select offline devices";position:absolute;right:var(--spacing-space-200);top:50%;transform:translateY(-50%);z-index:2;padding:var(--spacing-space-100) var(--spacing-space-200);border-radius:4px;background-color:var(--base-60,var(--color-fill-inverse-primary));color:var(--base-10,var(--color-text-inverse-primary));font:var(--font-body-30);white-space:nowrap;pointer-events:none}
+.run-radios [role="radiogroup"]{display:flex;align-items:center;gap:var(--spacing-space-600);min-height:32px}
+.run-radio{display:inline-flex;align-items:center;gap:var(--spacing-space-200);font:var(--font-text-body-medium-normal);color:var(--color-text-standard-primary);cursor:pointer}
+.run-sec{display:flex;flex-direction:column;gap:var(--spacing-space-200)}
+.run-label{font:var(--font-text-body-medium-bold);color:var(--color-text-standard-primary)}
+.run-count{font:var(--font-text-body-medium-normal);color:var(--color-text-standard-secondary)}
+.run-hint{font:var(--font-text-body-small-normal);color:var(--color-text-standard-secondary)}
+.run-params{display:flex;flex-direction:column}
+.run-prow{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1.6fr) 32px;gap:var(--spacing-space-300);align-items:center;padding:var(--spacing-space-200) 0}
+.run-prow+.run-prow{border-top:var(--border-width-100) solid var(--color-border-neutral-secondary)}
+.run-pcols{padding:var(--spacing-space-100) 0;font:var(--font-text-body-small-normal);text-transform:uppercase;color:var(--color-text-standard-secondary)}
+.run-pnamecell{display:flex;align-items:center;gap:var(--spacing-space-200);min-width:0}
+.run-ptype{font:var(--font-text-body-medium-normal);color:var(--color-text-standard-secondary)}
+.run-pact{display:flex;justify-content:flex-end}
+.run-pname{font:var(--font-text-body-medium-normal);color:var(--color-text-standard-primary);overflow-wrap:anywhere}
+.run-dotwrap{position:relative;z-index:1;display:inline-flex;align-items:center;pointer-events:auto}
+.run-dot{display:inline-block;width:var(--spacing-space-200);height:var(--spacing-space-200);border-radius:50%;flex:none}
+.run-dot.is-on{background-color:var(--color-fill-success-primary)}
+.run-dot.is-off{background-color:var(--color-fill-neutral-primary)}
+.run-dev [class*="styles_tags"]{display:contents}
+.run-dev [class*="styles_tagSearchInput"]{flex:1 1 64px;min-width:64px;order:0}
+.run-dev [class*="styles_field"][class*="withTags"]{align-content:flex-start;max-height:calc(3.5 * var(--tag-row-height) + 3 * var(--tag-row-gap) + 2 * var(--spacing-space-150) + 2 * var(--border-width-100));overflow-y:auto;scrollbar-width:thin;scrollbar-color:transparent transparent}
+.run-dev [class*="styles_field"][class*="withTags"]:hover{scrollbar-color:var(--color-border-neutral-secondary) transparent}
+.scr-nodata{width:100%;height:100%;display:flex;justify-content:center;align-items:center}
+.scr-nodata-box{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-space-400);padding:var(--spacing-space-600);text-align:center}
+.scr-nodata-icon{width:48px;height:48px;color:var(--color-text-neutral)}
+.scr-nodata-text{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-space-100)}
+.scr-nodata-title{color:var(--color-text-standard-primary);font:var(--font-text-body-large-bold)}
+.scr-nodata-desc{color:var(--color-text-standard-secondary);font:var(--font-text-body-medium-normal)}
+.scr-more{display:inline-flex;align-items:center}
+.scr-more-pop{display:flex;flex-direction:column;gap:var(--spacing-space-300);min-width:240px;max-width:360px}
+.scr-more-head{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-space-400)}
+.scr-more-title{font:var(--font-text-body-medium-bold);color:var(--color-text-standard-primary)}
+.scr-more-tags{display:flex;flex-wrap:wrap;gap:var(--spacing-space-200)}
+.scr-empty-title{color:var(--color-text-standard-primary);font:var(--font-text-body-large-bold)}
+</style>
+</helmet>
+<x-import component-from-global-scope="InnerPageProto.Env" theme="{{theme}}" glow-width="{{glowWidth}}" glow-height="{{glowHeight}}" glow-x="{{glowX}}" glow-y="{{glowY}}" glow-softness="{{glowSoftness}}" glow-angle="{{glowAngle}}" glow-second-lobe="{{glowSecondLobe}}" glow-top-amount="{{glowTopAmount}}" snake-border="{{snakeBorder}}" arrow-nudge="{{arrowNudge}}" send-arrow-lift="{{sendArrowLift}}" composer-state="{{composerState}}"></x-import>
+<div class="app" style="position: absolute; left: 0px; top: 0px; width: 1918px">
+  <header class="topbar">
+    <div class="topbar-start">
+      <x-import component-from-global-scope="CuUiKit.Icons.CompanyLogo" aria-label="ControlUp" class="company-logo" role="img"></x-import>
+      <div class="partner">
+        <x-import component-from-global-scope="CuUiKit.PulseAvatar" initials="RL" size="medium"></x-import>
+        <x-import component-from-global-scope="CuUiKit.TextButton" right-icon="{{icons.chevronDown}}" underline="{{false}}" variant="neutral" weight="bold">Ralph Lauren</x-import>
+      </div>
+    </div>
+    <div class="topbar-search">
+      <x-import component-from-global-scope="CuUiKit.PulseInput" aria-label="Search" placeholder="Search resources, products, users…" prefix-icon="{{icons.search}}" value="{{query}}" on-value-change="{{setQuery}}"></x-import>
+    </div>
+    <div class="topbar-end">
+      <x-import component-from-global-scope="CuUiKit.PulseButton" class="hide-narrow" left-icon="{{icons.plus}}" size="large" variant="standard-ghost">Feedback</x-import>
+      <x-import component-from-global-scope="CuUiKit.PulseButton" aria-pressed="{{aiOpen}}" left-icon="{{icons.spark}}" on-click="{{toggleAi}}" size="large" variant="standard-ghost">AI Assistant</x-import>
+      <span class="notif">
+        <x-import component-from-global-scope="CuUiKit.PulseIconButton" aria-label="Notifications, 1 new" icon="{{icons.bell}}" variant="standard-ghost"></x-import>
+        <i aria-hidden="true"></i>
+      </span>
+      <x-import component-from-global-scope="CuUiKit.PulseIconButton" aria-label="Help" icon="{{icons.help}}" variant="standard-ghost"></x-import>
+      <x-import component-from-global-scope="InnerPageProto.AccountMenu" theme="{{theme}}" on-theme="{{setTheme}}"></x-import>
+    </div>
+  </header>
+  <div class="shell">
+    <div class="nav-host">
+      <x-import component-from-global-scope="CuUiKit.SideNav" aria-label="Main navigation" drill-down-views="{{drillViews}}" initially-expanded="{{expandedGroups}}" on-item-click="{{onNavClick}}" on-open-change="{{setNavOpen}}" open="{{navOpen}}">
+        <x-import component-from-global-scope="CuUiKit.SideNav.View" id="main">
+          <x-import component-from-global-scope="CuUiKit.SideNav.List">
+            <sc-for list="{{navMain}}" as="g" hint-placeholder-count="4">
+              <sc-if value="{{g.hasItems}}" hint-placeholder-val="{{true}}">
+                <x-import component-from-global-scope="CuUiKit.SideNav.Group" badge="{{g.badge}}" icon="{{g.icon}}" id="{{g.id}}" label="{{g.label}}">
+                  <sc-for list="{{g.items}}" as="o" hint-placeholder-count="2">
+                    <x-import component-from-global-scope="CuUiKit.SideNav.SubItem" badge="{{o.badge}}" id="{{o.id}}" label="{{o.label}}" selected="{{o.selected}}"></x-import>
+                  </sc-for>
+                </x-import>
+              </sc-if>
+              <sc-if value="{{g.noItems}}" hint-placeholder-val="{{false}}">
+                <x-import component-from-global-scope="CuUiKit.SideNav.Item" badge="{{g.badge}}" icon="{{g.icon}}" id="{{g.id}}" label="{{g.label}}" selected="{{g.selected}}"></x-import>
+              </sc-if>
+            </sc-for>
+          </x-import>
+          <x-import component-from-global-scope="CuUiKit.SideNav.Separator"></x-import>
+          <x-import component-from-global-scope="CuUiKit.SideNav.Footer">
+            <sc-for list="{{navFooter}}" as="g" hint-placeholder-count="2">
+              <sc-if value="{{g.hasItems}}" hint-placeholder-val="{{true}}">
+                <x-import component-from-global-scope="CuUiKit.SideNav.Group" icon="{{g.icon}}" id="{{g.id}}" label="{{g.label}}">
+                  <sc-for list="{{g.items}}" as="o" hint-placeholder-count="6">
+                    <x-import component-from-global-scope="CuUiKit.SideNav.SubItem" id="{{o.id}}" label="{{o.label}}" selected="{{o.selected}}"></x-import>
+                  </sc-for>
+                </x-import>
+              </sc-if>
+              <sc-if value="{{g.noItems}}" hint-placeholder-val="{{false}}">
+                <x-import component-from-global-scope="CuUiKit.SideNav.Item" icon="{{g.icon}}" id="{{g.id}}" label="{{g.label}}" selected="{{g.selected}}"></x-import>
+              </sc-if>
+            </sc-for>
+          </x-import>
+        </x-import>
+        <x-import component-from-global-scope="CuUiKit.SideNav.View" id="settings">
+          <x-import component-from-global-scope="CuUiKit.SideNav.Back">Back to main menu</x-import>
+          <x-import component-from-global-scope="CuUiKit.SideNav.List">
+            <sc-for list="{{navSettings}}" as="g" hint-placeholder-count="2">
+              <x-import component-from-global-scope="CuUiKit.SideNav.Group" id="{{g.id}}" label="{{g.label}}">
+                <sc-for list="{{g.items}}" as="o" hint-placeholder-count="3">
+                  <x-import component-from-global-scope="CuUiKit.SideNav.SubItem" id="{{o.id}}" label="{{o.label}}" selected="{{o.selected}}"></x-import>
+                </sc-for>
+              </x-import>
+            </sc-for>
+          </x-import>
+        </x-import>
+      </x-import>
+    </div>
+    <main class="content">
+      <div class="page-layout" style="position: relative">
+        <sc-if value="{{page.isGrouped}}" hint-placeholder-val="{{true}}">
+        <div class="breadcrumbs">
+          <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Root" aria-label="Breadcrumb">
+            <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Item">{{page.group}}</x-import>
+            <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Separator"></x-import>
+            <x-import component-from-global-scope="CuUiKit.Breadcrumbs.Item" current="{{true}}">{{page.label}}</x-import>
+          </x-import>
+          <sc-if value="{{page.hasSiblings}}" hint-placeholder-val="{{true}}">
+            <x-import component-from-global-scope="CuUiKit.Menu.Root">
+              <x-import component-from-global-scope="CuUiKit.Menu.IconButtonTrigger" aria-label="Switch page" icon="{{icons.chevronDown}}" size="tiny" variant="standard-ghost"></x-import>
+              <x-import component-from-global-scope="CuUiKit.Menu.Popover" placement="bottom-start">
+                <x-import component-from-global-scope="CuUiKit.Menu.List" aria-label="Pages in this section">
+                  <sc-for list="{{page.siblings}}" as="sib" hint-placeholder-count="6">
+                    <x-import component-from-global-scope="CuUiKit.Menu.Item" id="{{sib.id}}" label="{{sib.label}}" on-click="{{sib.pick}}" suffix-icon="{{sib.check}}"></x-import>
+                  </sc-for>
+                </x-import>
+              </x-import>
+            </x-import>
+          </sc-if>
+        </div>
+        </sc-if>
+        <div class="title-block">
+          <div class="title-row">
+            <h1 class="page-title">{{page.label}}</h1>
+          </div>
+        </div>
+        <div class="tabs-row">
+          <sc-if value="{{page.hasTabs}}" hint-placeholder-val="{{true}}">
+          <div class="tabs-scroll">
+            <x-import component-from-global-scope="CuUiKit.PulseTabs.Root" value="{{tab}}" on-value-change="{{setTab}}">
+              <x-import component-from-global-scope="CuUiKit.PulseTabs.List">
+                <sc-for list="{{page.tabs}}" as="t" hint-placeholder-count="3">
+                  <x-import component-from-global-scope="CuUiKit.PulseTabs.Tab" value="{{t.value}}">{{t.value}}</x-import>
+                </sc-for>
+              </x-import>
+            </x-import>
+          </div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{page.isScripts}}" hint-placeholder-val="{{true}}">
+        
+        <div class="scr-toolbar" style="position: relative">
+          <div class="scr-sw"><x-import component-from-global-scope="CuUiKit.SearchInput" chip-aria-label="Search scripts" clear-draft-aria-label="Clear search" value="{{q}}" on-change="{{setQ}}"></x-import></div>
+          <div class="scr-fw"><x-import component-from-global-scope="CuUiKit.ButtonCheckboxMultiSelect" aria-label="Type" placeholder="Type" placement="bottom-start" variant="standard-secondary" get-id="{{getOptId}}" clearable="{{true}}" options="{{typeOptions}}" selected-options="{{typeSel}}" set-selected-options="{{setTypeSel}}" get-trigger-label="{{typeLabel}}"></x-import></div>
+          <div class="scr-fw"><x-import component-from-global-scope="CuUiKit.ButtonCheckboxMultiSelect" aria-label="Language" placeholder="Language" placement="bottom-start" variant="standard-secondary" get-id="{{getOptId}}" clearable="{{true}}" options="{{langOptions}}" selected-options="{{langSel}}" set-selected-options="{{setLangSel}}" get-trigger-label="{{langLabel}}"></x-import></div>
+          <div class="scr-fw"><x-import component-from-global-scope="CuUiKit.ButtonCheckboxMultiSelect" aria-label="Tag" placeholder="Tag" placement="bottom-start" variant="standard-secondary" get-id="{{getOptId}}" clearable="{{true}}" options="{{tagOptions}}" selected-options="{{tagSel}}" set-selected-options="{{setTagSel}}" search="{{tagQ}}" on-search-change="{{setTagQ}}" search-placeholder="Search tags" get-trigger-label="{{tagLabel}}"></x-import></div>
+          <div class="scr-fw"><x-import component-from-global-scope="CuUiKit.ButtonCheckboxMultiSelect" aria-label="Status" placeholder="Status" placement="bottom-start" variant="standard-secondary" get-id="{{getOptId}}" clearable="{{true}}" options="{{statusOptions}}" selected-options="{{statusSel}}" set-selected-options="{{setStatusSel}}" get-trigger-label="{{statusLabel}}"></x-import></div>
+          <span class="scr-toolbar-spacer"></span>
+          <x-import component-from-global-scope="CuUiKit.DatePicker" period="{{period}}" selected-predefined-period="{{periodKey}}" on-change-period="{{setPeriod}}" on-change-predefined-period="{{setPeriodKey}}" max-date="{{maxDate}}" popover-aria-label="Time range for run statistics"></x-import>
+          <div class="scr-toolbar-actions">
+            <x-import component-from-global-scope="CuUiKit.PulseButton" left-icon="{{icons.download}}" variant="standard-secondary">Export</x-import>
+            <x-import component-from-global-scope="CuUiKit.Menu.Root">
+              <x-import component-from-global-scope="CuUiKit.Menu.ButtonTrigger" left-icon="{{icons.plus}}" right-icon="{{icons.chevronDown}}" variant="standard-primary">Add script</x-import>
+              <x-import component-from-global-scope="CuUiKit.Menu.Popover" placement="bottom-end">
+                <x-import component-from-global-scope="CuUiKit.Menu.List" aria-label="Add script">
+                  <x-import component-from-global-scope="CuUiKit.Menu.Item" id="create-new-script" label="Create new script" on-click="{{openNew}}" prefix-icon="{{icons.filePen}}"></x-import>
+                  <x-import component-from-global-scope="CuUiKit.Menu.Item" id="import-from-library" label="Import from ControlUp library" on-click="{{importFromLibrary}}" prefix-icon="{{icons.library}}"></x-import>
+                </x-import>
+              </x-import>
+            </x-import>
+          </div>
+        </div>
+        <sc-if value="{{hasRows}}" hint-placeholder-val="{{true}}">
+        <div class="scr-table">
+          <x-import component-from-global-scope="CuUiKit.Table.Component" aria-label="Scripts" data="{{rows}}" columns="{{columns}}" initial-state="{{tableInitial}}" row-identifier-func="{{rowId}}" stretching="{{stretchSmart}}">
+            <x-import component-from-global-scope="CuUiKit.Table.Plugins.SortListenerPlugin" on-change-sort="{{setSort}}"></x-import>
+            <x-import component-from-global-scope="CuUiKit.Table.TableBar" position="bar-bottom-left">
+              <x-import component-from-global-scope="CuUiKit.Table.Plugins.PulsePaginationPlugin" show-summary-when-unpaginated="{{true}}" page-sizes="{{pageSizes}}" pagination-configuration="{{pageConfig}}"></x-import>
+            </x-import>
+          </x-import>
+        </div>
+        </sc-if>
+        <sc-if value="{{noMatch}}" hint-placeholder-val="{{false}}">
+        <div class="scr-empty">
+          <span class="scr-empty-title">No matching scripts</span>
+          <span>Try another search, or clear the filters.</span>
+          <x-import component-from-global-scope="CuUiKit.PulseButton" on-click="{{clearFilters}}" variant="standard-secondary">Clear filters</x-import>
+        </div>
+        </sc-if>
+        <sc-if value="{{noScripts}}" hint-placeholder-val="{{false}}">
+        <div class="scr-table">
+          <x-import component-from-global-scope="CuUiKit.Table.Component" aria-label="Scripts" data="{{rows}}" columns="{{columns}}" no-data-component="{{noDataComponent}}" row-identifier-func="{{rowId}}" stretching="{{stretchSmart}}"></x-import>
+        </div>
+        </sc-if>
+        </sc-if>
+
+        <sc-if value="{{page.showPlaceholder}}" hint-placeholder-val="{{false}}">
+        <div class="placeholder">
+          <x-import component-from-global-scope="CuUiKit.Icons.LayoutGrid" aria-hidden="true" class="placeholder-icon"></x-import>
+          <div class="placeholder-title">Page content placeholder</div>
+          <div class="placeholder-desc">Replace this block with your page content</div>
+        </div>
+        </sc-if>
+      </div>
+    </main>
+    <x-import component-from-global-scope="CuUiKit.ConfirmationModal" is-open="{{deleteOpen}}" title="Delete script?" description="{{deleteDesc}}" confirm-text="Delete script" cancel-text="Cancel" variant="destructive" on-confirm="{{confirmDelete}}" on-cancel="{{cancelDelete}}" on-close="{{cancelDelete}}"></x-import>
+    <x-import component-from-global-scope="CuUiKit.PulseSidePanel" is-open="{{runOpen}}" on-close="{{closeRun}}" overlay="{{true}}" width="{{runWidth}}">
+      <x-import component-from-global-scope="CuUiKit.PulseSidePanel.Header" title="{{runTitle}}"></x-import>
+      <x-import component-from-global-scope="CuUiKit.PulseSidePanel.Body">
+        <div class="run-body">
+          <div class="run-risk"><x-import component-from-global-scope="CuUiKit.PulseBadge" size="medium" variant="{{runRiskVariant}}">{{runRiskLevel}}</x-import><span class="run-risk-name">{{runRiskName}}</span></div>
+        <div class="run-sec">
+          <span class="run-label" id="run-dev-label">Devices <span class="run-count">({{runDeviceCount}})</span></span>
+          <div class="run-dev"><x-import component-from-global-scope="CuUiKit.TagsInputCheckboxMultiSelect" aria-labelledby="run-dev-label" open-on-focus="{{true}}" get-option-disabled="{{devDisabled}}" get-id="{{getOptId}}" get-prefix="{{devPrefix}}" options="{{runDeviceOptions}}" placeholder="Add devices" search="{{runQ}}" on-search-change="{{setRunQ}}" selected-options="{{runDevices}}" set-selected-options="{{setRunDevices}}" size="medium"></x-import></div>
+          
+        </div>
+        <div class="run-sec">
+          <span class="run-label">Parameters</span>
+          <sc-if value="{{runHasParams}}" hint-placeholder-val="{{true}}">
+            <div class="run-params" role="table" aria-label="Parameters">
+              <div class="run-prow run-pcols" role="row">
+                <span role="columnheader">Name</span>
+                <span role="columnheader">Type</span>
+                <span role="columnheader">Value</span>
+                <span></span>
+              </div>
+              <sc-for list="{{runParamRows}}" as="pr" hint-placeholder-count="3">
+                <div class="run-prow" role="row">
+                  <div class="run-pnamecell">
+                    <sc-if value="{{pr.isSwitch}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="CuUiKit.PulseSwitch" aria-label="{{pr.flag}}" checked="{{pr.checked}}" on-change="{{pr.setChecked}}"></x-import></sc-if>
+                    <span class="run-pname">{{pr.flag}}<sc-if value="{{pr.req}}" hint-placeholder-val="{{false}}"> *</sc-if></span>
+                  </div>
+                  <span class="run-ptype">{{pr.typeLabel}}</span>
+                  <div class="run-pval"><sc-if value="{{pr.isInput}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="CuUiKit.PulseInput" aria-label="{{pr.valueLabel}}" type="{{pr.inputType}}" value="{{pr.value}}" on-value-change="{{pr.setValue}}"></x-import></sc-if></div>
+                  <div class="run-pact"><sc-if value="{{pr.canDelete}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="CuUiKit.PulseIconButton" aria-label="Remove parameter" icon="{{icons.trash}}" on-click="{{pr.remove}}" size="small" variant="standard-ghost"></x-import></sc-if></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{runNoParams}}" hint-placeholder-val="{{false}}">
+            <span class="run-hint">This script has no parameters.</span>
+          </sc-if>
+        </div>
+        <div class="run-sec">
+          <span class="run-label" id="run-as-label">Run as</span>
+          <div class="run-radios">
+            <x-import component-from-global-scope="CuUiKit.RadioGroup" aria-label="Run as" value="{{runAs}}" on-change="{{setRunAs}}">
+              <label class="run-radio" for="run-as-system"><x-import component-from-global-scope="CuUiKit.PulseRadioInput" id="run-as-system" value="system" aria-label="System"></x-import><span>System</span></label>
+              <label class="run-radio" for="run-as-user"><x-import component-from-global-scope="CuUiKit.PulseRadioInput" id="run-as-user" value="user" aria-label="Logged-on user"></x-import><span>Logged-on user</span></label>
+            </x-import>
+          </div>
+        </div>
+        </div>
+      </x-import>
+      <x-import component-from-global-scope="CuUiKit.PulseSidePanel.Footer">
+        <div class="run-foot">
+        <x-import component-from-global-scope="CuUiKit.PulseButton" on-click="{{closeRun}}" variant="standard-secondary">Cancel</x-import>
+        <x-import component-from-global-scope="CuUiKit.PulseButton" disabled="{{runDisabled}}" on-click="{{closeRun}}" variant="standard-primary">Run</x-import>
+        </div>
+      </x-import>
+    </x-import>
+    <x-import component-from-global-scope="CuUiKit.PulseModal" class="scr-imp-modal" is-open="{{importOpen}}" on-close="{{closeImport}}">
+      <x-import component-from-global-scope="CuUiKit.PulseModal.Header" title="Import from ControlUp library"></x-import>
+      <x-import component-from-global-scope="CuUiKit.PulseModal.Body">
+        <div class="imp-layout">
+          <div class="imp-left">
+            <div class="imp-search"><x-import component-from-global-scope="CuUiKit.PulseInput" aria-label="Search library scripts" placeholder="Search scripts by name" prefix-icon="{{icons.search}}" value="{{importQ}}" on-value-change="{{setImportQ}}"></x-import></div>
+            <ul class="imp-list" role="menu" aria-label="Library scripts">
+              <x-import component-from-global-scope="CuUiKit.Menu.Root">
+                <sc-for list="{{importItems}}" as="it" hint-placeholder-count="12">
+                  <x-import component-from-global-scope="CuUiKit.Menu.Item" id="{{it.itemId}}" label="{{it.name}}" on-click="{{it.pick}}" close-on-click="{{false}}"></x-import>
+                </sc-for>
+              </x-import>
+            </ul>
+            <sc-if value="{{importNone}}" hint-placeholder-val="{{false}}">
+              <span class="imp-empty">No scripts match your search.</span>
+            </sc-if>
+          </div>
+          <section class="imp-pv" aria-label="Script preview">
+            <h3 class="imp-pv-title" style="font-weight: 700; font-size: 16px; line-height: 1.5; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Display&quot;, sans-serif">Script details</h3>
+            <div class="imp-grid2">
+              <div class="imp-f"><span class="imp-k" style="font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif; color: var(--color-text-standard-primary, #212121)">Name</span><span class="imp-v" style="font-size: 12px; line-height: 1.5; font-weight: 400; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif">{{pv.name}}</span></div>
+              <div class="imp-f"><span class="imp-k" style="font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif; color: var(--color-text-standard-primary, #212121)">Language</span><span class="imp-v" style="font-size: 12px; line-height: 1.5; font-weight: 400; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif">{{pv.lang}}</span></div>
+              <div class="imp-f"><span class="imp-k" style="font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif; color: var(--color-text-standard-primary, #212121)">Run as</span><span class="imp-v" style="font-size: 12px; line-height: 1.5; font-weight: 400; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif">{{pv.runAs}}</span></div>
+              <div class="imp-f"><span class="imp-k" style="font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif; color: var(--color-text-standard-primary, #212121)">Risk</span><span class="imp-risk"><x-import component-from-global-scope="CuUiKit.PulseBadge" size="medium" variant="{{pv.riskVariant}}">{{pv.riskText}}</x-import><span class="imp-v" style="font-size: 12px; line-height: 1.5; font-weight: 400; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif">{{pv.riskName}}</span></span></div>
+              <sc-if value="{{pv.hasTags}}" hint-placeholder-val="{{true}}">
+              <div class="imp-f imp-span2"><span class="imp-k" style="font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif; color: var(--color-text-standard-primary, #212121)">Tags</span><span class="imp-tags"><sc-for list="{{pv.tags}}" as="tg" hint-placeholder-count="2"><x-import component-from-global-scope="CuUiKit.PulseBadge" size="small" variant="neutral-secondary">{{tg.t}}</x-import></sc-for></span></div>
+            </sc-if>
+              <div class="imp-f imp-span2"><span class="imp-k" style="font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif; color: var(--color-text-standard-primary, #212121)">Description</span><span class="imp-v" style="font-size: 12px; line-height: 1.5; font-weight: 400; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif">{{pv.desc}}</span></div>
+            </div>
+            <sc-if value="{{pv.hasParams}}" hint-placeholder-val="{{true}}">
+              <div class="imp-f">
+                <div class="imp-params">
+                  <sc-for list="{{pv.params}}" as="pr" hint-placeholder-count="2">
+                    <div class="imp-param"><span class="imp-param-name" style="font-size: 12px; line-height: 1.5; font-weight: 400; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif">{{pr.name}}</span><span><x-import component-from-global-scope="CuUiKit.PulseBadge" size="small" variant="neutral-secondary">{{pr.type}}</x-import></span><span class="imp-v">{{pr.def}}</span></div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+            <div class="imp-f"><span class="imp-k" style="color: var(--color-text-standard-primary, #212121); font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: 0px; font-style: normal; font-family: &quot;Wix Madefor Text&quot;, sans-serif">Script</span>
+              <div class="imp-code" tabindex="0" role="region" aria-label="Script source, read only">
+                <sc-for list="{{pv.lines}}" as="ln" hint-placeholder-count="12">
+                  <div class="imp-line"><span class="imp-ln" aria-hidden="true">{{ln.n}}</span><span class="imp-src"><sc-for list="{{ln.tokens}}" as="t" hint-placeholder-count="3"><span class="{{t.cls}}">{{t.text}}</span></sc-for></span></div>
+                </sc-for>
+              </div>
+            </div>
+          </section>
+        </div>
+      </x-import>
+      <x-import component-from-global-scope="CuUiKit.PulseModal.Footer">
+        <x-import component-from-global-scope="CuUiKit.PulseButton" on-click="{{closeImport}}" variant="standard-secondary">Cancel</x-import>
+        <x-import component-from-global-scope="CuUiKit.PulseButton" on-click="{{importScript}}" variant="standard-primary">Import script</x-import>
+      </x-import>
+    </x-import>
+    <sc-if value="{{aiOpen}}" hint-placeholder-val="{{false}}" style="position: absolute; left: 148px; top: 186px; width: 1323px; height: 8px; overflow: visible; fill: none; stroke: #8a8378; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round">
+      <x-import component-from-global-scope="InnerPageProto.AssistantPanel" glow="{{glow}}" glow-cursor-size="{{glowCursorSize}}" glow-cursor-trail="{{glowCursorTrail}}" history-view="{{historyView}}" panel-view="{{panelView}}" send-animation="{{sendAnimation}}" on-close="{{closeAi}}" on-pos="{{onPos}}"></x-import>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;pulse-light&quot;,&quot;dark&quot;,&quot;pulse-dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;section&quot;:&quot;Appearance&quot;},&quot;runCeiling&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:5,&quot;step&quot;:1,&quot;default&quot;:2,&quot;section&quot;:&quot;Scripts&quot;},&quot;$preview&quot;:{&quot;width&quot;:1920,&quot;height&quot;:1080},&quot;dataState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;scripts&quot;,&quot;empty&quot;],&quot;default&quot;:&quot;scripts&quot;,&quot;section&quot;:&quot;Data&quot;}}">
+const TYPE_OPTIONS = [{ id: 'builtin', label: 'Built-in' }, { id: 'org', label: 'Organization' }];
+const STATUS_OPTIONS = [{ id: 'succeeded', label: 'Succeeded' }, { id: 'failed', label: 'Failed' }];
+const LANG_OPTIONS = [{ id: 'PowerShell', label: 'PowerShell' }, { id: 'cmd', label: 'cmd' }];
+const RISK = [
+  ['Inspects only', 'Read-only collection'],
+  ['User context', 'User-context changes (caches, profiles)'],
+  ['Service restart', 'Service restarts and cleanup'],
+  ['Disruptive', 'Network or disruptive changes'],
+  ['Device restart', 'Device restart / user-visible disruption'],
+  ['Security-sensitive', 'Security-sensitive (credentials, policy)']
+];
+const RISK_VARIANT = (n) => (n >= 4 ? 'destructive-secondary' : n >= 3 ? 'urgent-secondary' : n >= 2 ? 'warning-secondary' : 'neutral-secondary');
+// id, name, description, scope, language, risk, tags, author
+const RAW = [
+  ['GSL-100231', 'Clear Teams cache', 'Stops Microsoft Teams (classic and new client) and clears its cache folders to fix sign-in loops, blank windows and high memory use.', 'builtin', 'PowerShell', 1, ['Teams', 'Troubleshooting', 'VDI']],
+  ['GSL-100245', 'Windows 11 readiness', 'Checks TPM 2.0, Secure Boot, CPU, RAM and disk against Windows 11 requirements and returns a JSON verdict per device.', 'builtin', 'PowerShell', 0, ['Compliance', 'Migration']],
+  ['GSL-100112', 'Restart print spooler', 'Restarts the Print Spooler service and optionally removes stuck spool files.', 'builtin', 'PowerShell', 2, ['Printing', 'Troubleshooting']],
+  ['GSL-100078', 'Collect installed apps', 'Inventories 64-bit, 32-bit and per-user installed applications and writes them to the installed_apps data index.', 'builtin', 'PowerShell', 0, ['Inventory']],
+  ['GSL-100190', 'Reset network adapter', 'Disables and re-enables a network adapter and optionally flushes DNS. The device briefly goes offline.', 'builtin', 'PowerShell', 3, ['Network', 'Troubleshooting']],
+  ['GSL-100054', 'Flush DNS cache', 'Clears the resolver cache and re-registers the device in DNS.', 'builtin', 'cmd', 1, ['Network']],
+  ['GSL-100067', 'Clear temp files', 'Removes temp files older than N days, the Windows Update download cache and the recycle bin.', 'builtin', 'PowerShell', 2, ['Storage', 'Cleanup']],
+  ['GSL-100301', 'Check BitLocker status', 'Reports BitLocker protection, encryption method and key protectors for every fixed volume.', 'builtin', 'PowerShell', 0, ['Security', 'Compliance']],
+  ['GSL-100155', 'Gather Citrix Workspace logs', 'Zips recent Citrix Workspace app logs and copies them to a support share.', 'builtin', 'PowerShell', 1, ['VDI', 'Citrix', 'Diagnostics']],
+  ['GSL-ORG-2041', 'Rotate local admin password', 'Generates a new local admin password and escrows it to the corporate vault. Uses a vault token secret.', 'org', 'PowerShell', 5, ['Security'], 'Dana Cohen'],
+  ['GSL-ORG-2033', 'Map department drives', 'Maps H:, S: and P: drives for the signed-in user based on department.', 'org', 'cmd', 1, [], 'Avi Peretz'],
+  ['GSL-ORG-2052', 'Force group policy update', 'Runs gpupdate /force for the chosen target and prints applied GPOs.', 'org', 'cmd', 2, ['Compliance'], 'Benjamin Skoda'],
+  ['GSL-ORG-2060', 'Restart device with user warning', 'Warns the signed-in user and restarts the device after a delay.', 'org', 'PowerShell', 4, ['Maintenance'], 'Maya Chen']
+];
+// Last 7 days snapshot per script: [running, succeeded, failed, queued]
+const SNAP = {
+  'GSL-100231': [2, 9, 1, 0], 'GSL-100245': [0, 5, 0, 0], 'GSL-100112': [0, 8, 0, 0], 'GSL-100078': [0, 5, 5, 0], 'GSL-100190': [0, 1, 1, 0],
+  'GSL-100054': [0, 9, 0, 0], 'GSL-100067': [0, 3, 1, 0], 'GSL-100301': [0, 9, 0, 0], 'GSL-100155': [0, 6, 0, 0],
+  'GSL-ORG-2041': [0, 6, 0, 0], 'GSL-ORG-2033': [0, 8, 4, 0], 'GSL-ORG-2052': [0, 3, 0, 0], 'GSL-ORG-2060': [4, 0, 1, 0]
+};
+const SNAP_HEADER = { devices: 29, failed: 7, scripts: 5 };
+const UPD = {
+  'GSL-100231': '3w ago', 'GSL-100245': '2mo ago', 'GSL-100112': '5d ago', 'GSL-100078': '6w ago', 'GSL-100190': '11d ago',
+  'GSL-100054': '3w ago', 'GSL-100067': '8d ago', 'GSL-100301': '4d ago', 'GSL-100155': '2w ago',
+  'GSL-ORG-2041': '2d ago', 'GSL-ORG-2033': '48d ago', 'GSL-ORG-2052': '6d ago', 'GSL-ORG-2060': '18h ago'
+};
+// Last run (relative time)
+const ACT = {
+  'GSL-100231': '2h ago', 'GSL-100245': '2h ago', 'GSL-100112': '2h ago', 'GSL-100078': '2h ago', 'GSL-100190': '3h ago', 'GSL-100054': '30m ago',
+  'GSL-100067': '3d ago', 'GSL-100301': '5d ago', 'GSL-100155': '6h ago', 'GSL-ORG-2041': '30m ago', 'GSL-ORG-2033': '8d ago',
+  'GSL-ORG-2052': '10h ago', 'GSL-ORG-2060': '2d ago'
+};
+
+const IMPORT_LIB = [{"id": "10zig", "name": "10Zig open control panel", "desc": "Opens the Windows Control Panel on a 10ZiG thin client for the signed-in user.", "lang": "PowerShell", "runAs": "Logged-on user", "timeout": 60, "risk": 1, "tags": ["10ZiG", "Thin client"], "params": [], "code": ["# Open the Windows Control Panel for the signed-in user", "Start-Process -FilePath 'control.exe'"]}, {"id": "ai-readiness", "name": "AI readiness report", "desc": "Collects the hardware and OS details needed to judge whether a device can run local AI workloads.", "lang": "PowerShell", "runAs": "System", "timeout": 300, "risk": 0, "tags": ["Inventory", "AI"], "params": [{"name": "IncludeGpu", "type": "Switch", "default": ""}], "code": ["param(", "    [switch]$IncludeGpu", ")", "", "$os  = Get-CimInstance Win32_OperatingSystem", "$cpu = Get-CimInstance Win32_Processor | Select-Object -First 1", "$ramGb = [math]::Round($os.TotalVisibleMemorySize / 1MB, 1)", "", "$report = [ordered]@{", "    OS     = $os.Caption", "    Cpu    = $cpu.Name", "    RamGb  = $ramGb", "    HasNpu = [bool](Get-PnpDevice -FriendlyName '*NPU*' -ErrorAction SilentlyContinue)", "}", "if ($IncludeGpu) { $report.Gpu = (Get-CimInstance Win32_VideoController).Name }", "$report | ConvertTo-Json"]}, {"id": "avd-shortpath", "name": "AVD shortpath test", "desc": "Tests the connected virtual network and validates that the outbound traffic RDP Shortpath needs for public networks is open.", "lang": "PowerShell", "runAs": "System", "timeout": 600, "risk": 0, "tags": ["AVD", "Network", "Troubleshooting"], "params": [], "code": ["[Console]::OutputEncoding = [System.Text.Encoding]::UTF8", "#requires -version 5.1", "<#", ".NAME        : Validate connectivity to the STUN endpoints", ".DESCRIPTION : Tests the connected virtual network and validates that the", "               outbound traffic RDP Shortpath needs for public networks is open.", "#>", "$endpoints = @('stun.azure.com', 'turn.azure.com')", "foreach ($endpoint in $endpoints) {", "    $result = Test-NetConnection -ComputerName $endpoint -Port 3478 -WarningAction SilentlyContinue", "    Write-Output \"$endpoint : $($result.TcpTestSucceeded)\"", "}"]}, {"id": "edgedx-admins", "name": "Allow local admins to start and stop the EdgeDX agent", "desc": "Grants the local Administrators group permission to start and stop the EdgeDX Agent service.", "lang": "PowerShell", "runAs": "System", "timeout": 120, "risk": 5, "tags": ["EdgeDX", "Security"], "params": [], "code": ["$service = 'EdgeDXAgent'", "$admins = New-Object System.Security.Principal.NTAccount('BUILTIN\\Administrators')", "$sid = $admins.Translate([System.Security.Principal.SecurityIdentifier]).Value", "", "sc.exe sdset $service \"D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;RPWPDT;;;$sid)\"", "Write-Output \"Local admins can now start and stop $service\""]}, {"id": "bsod", "name": "Analyze BSOD minidumps", "desc": "Lists the most recent Windows minidumps so support can spot repeated blue screens.", "lang": "PowerShell", "runAs": "System", "timeout": 120, "risk": 0, "tags": ["Diagnostics", "Windows"], "params": [], "code": ["$dumpPath = \"$env:SystemRoot\\Minidump\"", "if (-not (Test-Path $dumpPath)) { Write-Output 'No minidumps found'; return }", "", "Get-ChildItem -Path $dumpPath -Filter '*.dmp' |", "    Sort-Object LastWriteTime -Descending |", "    Select-Object -First 10 Name, Length, LastWriteTime"]}, {"id": "screensaver", "name": "Check screensaver settings", "desc": "Reports whether a screensaver is enabled, how long it waits and whether it locks the session.", "lang": "PowerShell", "runAs": "Logged-on user", "timeout": 60, "risk": 0, "tags": ["Compliance"], "params": [], "code": ["$key = 'HKCU:\\Control Panel\\Desktop'", "$settings = Get-ItemProperty -Path $key", "", "[pscustomobject]@{", "    Enabled = $settings.ScreenSaveActive", "    Timeout = $settings.ScreenSaveTimeOut", "    Secure  = $settings.ScreenSaverIsSecure", "    Program = $settings.'SCRNSAVE.EXE'", "}"]}, {"id": "teams-cache", "name": "Clear MS Teams cache", "desc": "Closes Teams and clears the new and classic Teams cache files for the signed-on user.", "lang": "PowerShell", "runAs": "Logged-on user", "timeout": 300, "risk": 1, "tags": ["Teams", "Cache"], "params": [{"name": "IncludeClassic", "type": "Switch", "default": ""}], "code": ["param(", "    [switch]$IncludeClassic", ")", "", "Get-Process -Name 'ms-teams', 'Teams' -ErrorAction SilentlyContinue | Stop-Process -Force", "", "$paths = @(\"$env:LOCALAPPDATA\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache\")", "if ($IncludeClassic) { $paths += \"$env:APPDATA\\Microsoft\\Teams\" }", "", "$paths | Where-Object { Test-Path $_ } | ForEach-Object {", "    Remove-Item -LiteralPath $_ -Recurse -Force -ErrorAction SilentlyContinue", "}"]}, {"id": "disk-24h", "name": "ControlUp disk monitor log analyzer 24 hours", "desc": "Summarizes disk errors and warnings logged by the System event log in the last 24 hours.", "lang": "PowerShell", "runAs": "System", "timeout": 300, "risk": 0, "tags": ["Disk", "Logs"], "params": [], "code": ["$since = (Get-Date).AddHours(-24)", "", "Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'disk'; StartTime = $since } -ErrorAction SilentlyContinue |", "    Group-Object Id |", "    Sort-Object Count -Descending |", "    Select-Object Count, Name"]}, {"id": "disk-7d", "name": "ControlUp disk monitor log analyzer 7 days", "desc": "Summarizes disk errors and warnings logged by the System event log in the last 7 days.", "lang": "PowerShell", "runAs": "System", "timeout": 600, "risk": 0, "tags": ["Disk", "Logs"], "params": [], "code": ["$since = (Get-Date).AddDays(-7)", "", "Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'disk'; StartTime = $since } -ErrorAction SilentlyContinue |", "    Group-Object Id |", "    Sort-Object Count -Descending |", "    Select-Object Count, Name"]}, {"id": "revault-scan", "name": "ControlUp for compliance - Dell ReVault vulnerability (2025) - scan script", "desc": "Scans for Dell ControlVault drivers older than the fixed version and reports how many devices are exposed.", "lang": "PowerShell", "runAs": "System", "timeout": 300, "risk": 0, "tags": ["Compliance", "Dell", "Vulnerability"], "params": [], "code": ["$drivers = Get-CimInstance -ClassName Win32_PnPSignedDriver |", "    Where-Object { $_.DeviceName -like '*ControlVault*' }", "", "$vulnerable = $drivers | Where-Object { [version]$_.DriverVersion -lt [version]'6.0.2.7' }", "", "[pscustomobject]@{", "    Devices    = @($drivers).Count", "    Vulnerable = @($vulnerable).Count", "}"]}, {"id": "revault-report", "name": "Dell ReVault vulnerability (2025) reporting", "desc": "Sends the ControlVault driver inventory to the data index used by the Dell ReVault compliance report.", "lang": "PowerShell", "runAs": "System", "timeout": 300, "risk": 0, "tags": ["Compliance", "Dell", "Reporting"], "params": [], "code": ["$indexName = 'dell_revault_2025'", "", "$rows = Get-CimInstance -ClassName Win32_PnPSignedDriver |", "    Where-Object { $_.DeviceName -like '*ControlVault*' } |", "    Select-Object DeviceName, DriverVersion", "", "$rows | ConvertTo-Json -Compress"]}, {"id": "agent-one", "name": "Deploy ControlUp Agent ONE", "desc": "Downloads the ControlUp Agent ONE installer and installs it silently on the device.", "lang": "PowerShell", "runAs": "System", "timeout": 900, "risk": 3, "tags": ["ControlUp", "Deployment"], "params": [{"name": "InstallerUrl", "type": "Text", "default": ""}], "code": ["param(", "    [string]$InstallerUrl", ")", "", "$installer = Join-Path $env:TEMP 'ControlUpAgentONE.msi'", "Invoke-WebRequest -Uri $InstallerUrl -OutFile $installer", "Start-Process msiexec.exe -ArgumentList \"/i `\"$installer`\" /qn\" -Wait", "Remove-Item $installer -Force"]}, {"id": "app-readiness", "name": "Detect Windows app readiness", "desc": "Inventories the installed applications so they can be checked against a Windows migration plan.", "lang": "PowerShell", "runAs": "System", "timeout": 300, "risk": 0, "tags": ["Inventory", "Migration"], "params": [], "code": ["$apps = Get-ItemProperty 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' |", "    Where-Object DisplayName |", "    Select-Object DisplayName, DisplayVersion, Publisher", "", "$apps | Sort-Object DisplayName | ConvertTo-Json -Compress"]}, {"id": "enable-rdp", "name": "Enable RDP connection", "desc": "Turns on Remote Desktop and opens the matching Windows Firewall rules.", "lang": "PowerShell", "runAs": "System", "timeout": 120, "risk": 5, "tags": ["Security", "Remote access"], "params": [], "code": ["Set-ItemProperty -Path 'HKLM:\\System\\CurrentControlSet\\Control\\Terminal Server' -Name fDenyTSConnections -Value 0", "Enable-NetFirewallRule -DisplayGroup 'Remote Desktop'", "Write-Output 'Remote Desktop is enabled'"]}, {"id": "hw-problems", "name": "Find hardware device problems", "desc": "Lists present devices whose status is not OK, such as missing drivers or disabled hardware.", "lang": "PowerShell", "runAs": "System", "timeout": 120, "risk": 0, "tags": ["Diagnostics", "Hardware"], "params": [], "code": ["Get-PnpDevice -PresentOnly |", "    Where-Object { $_.Status -ne 'OK' } |", "    Select-Object Class, FriendlyName, Status, InstanceId"]}, {"id": "edgedx-linux", "name": "Force EdgeDX agent update on Linux", "desc": "Stops the EdgeDX agent, upgrades it from the package repository and starts it again.", "lang": "Bash", "runAs": "System", "timeout": 600, "risk": 3, "tags": ["EdgeDX", "Linux"], "params": [], "code": ["#!/bin/bash", "set -e", "", "sudo systemctl stop edgedx-agent", "sudo apt-get update -y", "sudo apt-get install --only-upgrade -y edgedx-agent", "sudo systemctl start edgedx-agent", "echo \"EdgeDX agent updated\""]}, {"id": "power-plan", "name": "Get active power plan", "desc": "Returns the name and GUID of the power plan that is active on the device.", "lang": "PowerShell", "runAs": "System", "timeout": 60, "risk": 0, "tags": ["Power", "Inventory"], "params": [], "code": ["$plan = powercfg /getactivescheme", "Write-Output $plan"]}, {"id": "cpu-temp", "name": "Get CPU temperature", "desc": "Reads the ACPI thermal zones and reports each temperature in degrees Celsius.", "lang": "PowerShell", "runAs": "System", "timeout": 60, "risk": 0, "tags": ["Hardware", "Diagnostics"], "params": [], "code": ["$zones = Get-CimInstance -Namespace 'root/wmi' -ClassName MSAcpi_ThermalZoneTemperature", "foreach ($zone in $zones) {", "    $celsius = [math]::Round(($zone.CurrentTemperature / 10) - 273.15, 1)", "    Write-Output \"$($zone.InstanceName): $celsius C\"", "}"]}];
+const IMP_RULES = [['com', /^#.*/], ['str', /^"(?:[^"`]|`.)*"|^'[^']*'/], ['type', /^\[[A-Za-z][\w.]*\]/], ['var', /^\$[A-Za-z_][\w:]*/], ['par', /^-[A-Za-z]+/], ['cmd', /^[A-Z][a-z]+-[A-Z][A-Za-z]+/], ['num', /^\d+/]];
+function impTokenize(line) {
+  const out = [];
+  let rest = line;
+  const push = (cls, text) => { const last = out[out.length - 1]; if (cls === 'plain' && last && last.cls === 'plain') last.text += text; else out.push({ cls: cls, text: text }); };
+  while (rest.length) {
+    let hit = null;
+    for (const r of IMP_RULES) { const m = rest.match(r[1]); if (m && m[0].length) { hit = [r[0], m[0]]; break; } }
+    if (!hit) hit = ['plain', rest[0]];
+    push(hit[0] === 'plain' ? 'plain' : 'tk-' + hit[0], hit[1]);
+    rest = rest.slice(hit[1].length);
+  }
+  return out.length ? out : [{ cls: 'plain', text: ' ' }];
+}
+const RUN_PARAMS = {"GSL-100231": [{"name": "ProfilePath", "type": "text", "default": "%LOCALAPPDATA%\\Microsoft\\Teams", "required": true}, {"name": "MaxAgeDays", "type": "number", "default": "7", "required": false}, {"name": "Force", "type": "switch", "default": true, "required": false}], "GSL-100245": [], "GSL-100112": [{"name": "RemoveSpoolFiles", "type": "switch", "default": false, "required": false}], "GSL-100078": [], "GSL-100190": [{"name": "AdapterName", "type": "text", "default": "Ethernet", "required": true}, {"name": "FlushDns", "type": "switch", "default": true, "required": false}], "GSL-100054": [], "GSL-100067": [{"name": "OlderThanDays", "type": "number", "default": "7", "required": false}, {"name": "IncludeRecycleBin", "type": "switch", "default": true, "required": false}], "GSL-100301": [], "GSL-100155": [{"name": "DestinationShare", "type": "text", "default": "\\\\support\\logs", "required": true}, {"name": "Days", "type": "number", "default": "3", "required": false}], "GSL-ORG-2041": [{"name": "VaultTokenSecret", "type": "text", "default": "", "required": true}], "GSL-ORG-2033": [], "GSL-ORG-2052": [{"name": "Target", "type": "text", "default": "Computer", "required": false}], "GSL-ORG-2060": [{"name": "DelayMinutes", "type": "number", "default": "10", "required": false}, {"name": "Message", "type": "text", "default": "Your device will restart soon.", "required": false}]};
+const RUN_DEVICES = [{"id": "FIN-LT-0457", "label": "FIN-LT-0457", "online": true}, {"id": "HR-LT-0201", "label": "HR-LT-0201", "online": true}, {"id": "OPS-WS-0112", "label": "OPS-WS-0112", "online": true}, {"id": "ENG-WS-0220", "label": "ENG-WS-0220", "online": true}, {"id": "ENG-WS-0221", "label": "ENG-WS-0221", "online": true}, {"id": "SALES-LT-0033", "label": "SALES-LT-0033", "online": true}, {"id": "SUP-DT-0098", "label": "SUP-DT-0098", "online": true}, {"id": "LEG-LT-0012", "label": "LEG-LT-0012", "online": true}, {"id": "FIN-WS-0140", "label": "FIN-WS-0140", "online": true}, {"id": "MKT-LT-0075", "label": "MKT-LT-0075", "online": true}, {"id": "MAC-MBP-09", "label": "MAC-MBP-09", "online": false, "disabled": true}, {"id": "HR-DT-0310", "label": "HR-DT-0310", "online": false, "disabled": true}, {"id": "OPS-LT-0099", "label": "OPS-LT-0099", "online": false, "disabled": true}, {"id": "LAB-WS-0003", "label": "LAB-WS-0003", "online": false, "disabled": true}];
+const RUN_DEFAULT_IDS = ['FIN-LT-0457', 'HR-LT-0201', 'OPS-WS-0112', 'ENG-WS-0220'];
+// "+N" tags trigger: the real PulseBadge (so it looks identical to the other tags) opening a PulsePopover.
+const TagMore = ({ tags }) => {
+  const K = window.CuUiKit, h = React.createElement;
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef(null);
+  return h('span', { className: 'scr-more' }, [
+    h(K.PulseBadge, { key: 't', reference: ref, size: 'small', variant: 'neutral-secondary', suffixIcon: open ? K.Icons.ChevronUp : K.Icons.ChevronDown, onClick: () => setOpen(!open), 'aria-expanded': open, 'aria-haspopup': 'dialog' }, '+' + tags.length),
+    h(K.PulsePopover, { key: 'p', opened: open, reference: ref, onClose: () => setOpen(false), placement: 'bottom-start' },
+      h('div', { className: 'scr-more-pop', role: 'dialog', 'aria-label': 'Additional values' }, [
+        h('div', { key: 'h', className: 'scr-more-head' }, [
+          h('span', { key: 't', className: 'scr-more-title' }, 'Additional values (' + tags.length + ')'),
+          h(K.PulseIconButton, { key: 'x', 'aria-label': 'Close', icon: K.Icons.X, onClick: () => setOpen(false), size: 'small', variant: 'standard-ghost' })
+        ]),
+        h('div', { key: 'c', className: 'scr-more-tags' }, tags.map((t) => h(K.PulseBadge, { key: t, size: 'small', variant: 'neutral-secondary' }, t)))
+      ]))
+  ]);
+};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const now = new Date();
+    this.maxDate = now;
+    this.getOptId = (o) => o.id;
+    if (typeof document !== 'undefined') document.addEventListener('mousedown', (e) => this.onDocMouseDown(e), true);
+    this.devDisabled = (o) => !o.online;
+    this.devPrefix = (o) => {
+      const K = window.CuUiKit, h = React.createElement;
+      const label = o.online ? 'Online' : 'Offline';
+      const dot = h(K.HoverTooltip, { key: 'd', content: label, placement: 'top' }, (ref) => h('span', { ref: ref, className: 'run-dotwrap' }, h('span', { className: 'run-dot ' + (o.online ? 'is-on' : 'is-off'), role: 'img', 'aria-label': label })));
+      if (o.online) return dot;
+      return dot;
+    };
+    this.tableInitial = { sort: { columnKey: 'risk', direction: 'asc' } };
+    this.pageSizes = [20, 50, 100];
+    this.pageConfig = { initialPageSize: 20 };
+    this.state = { copied: null, runId: null, runDevices: [], runQ: '', runVals: {}, runRemoved: [], runAs: 'user', deleteId: null, deleted: [], importOpen: false, importSel: 'avd-shortpath', importQ: '', sort: { columnKey: 'risk', direction: 'asc' }, q: '', typeSel: [], langSel: [], tagSel: [], statusSel: [], typeQ: '', langQ: '', tagQ: '', statusQ: '', periodKey: '7d', period: { startDate: new Date(now.getTime() - 7 * 86400000), endDate: now } };
+    this.data = RAW.map((d) => ({ id: d[0], name: d[1], description: d[2], scope: d[3], language: d[4], rl: d[5], tags: d[6], author: d[7] || 'ControlUp' }));
+    this.buildColumns();
+    this.buildNoData();
+  }
+  buildNoData() {
+    const K = window.CuUiKit, h = React.createElement;
+    this.noDataComponent = () => h('div', { className: 'scr-nodata' }, h('div', { className: 'scr-nodata-box' }, [
+      h(K.Icons.SquareTerminal, { key: 'i', className: 'scr-nodata-icon', 'aria-hidden': true }),
+      h('div', { key: 't', className: 'scr-nodata-text' }, [
+        h('span', { key: 'a', className: 'scr-nodata-title' }, 'No scripts yet'),
+        h('span', { key: 'b', className: 'scr-nodata-desc' }, 'Add your first script to run it on your devices.')
+      ])
+    ]));
+  }
+  buildColumns() {
+    const K = window.CuUiKit, I = K.Icons, h = React.createElement;
+    const cell = (id) => K.Table.Hooks.useCell(id);
+    const wrap = (cls, children) => h('div', { className: 'scr-cell' + (cls ? ' ' + cls : '') }, children);
+    const NameCell = (id) => { const r = cell(id); if (!r) return null; return wrap('', h(K.TextButton, { onClick: r.open, underline: true, variant: 'neutral', weight: 'normal' }, r.name)); };
+    const TagsCell = (id) => { const r = cell(id); if (!r) return null; return wrap('', r.tags.length ? [
+      h('span', { key: 't', className: 'scr-tags' }, r.tags.map((t) => h(K.PulseBadge, { key: t, size: 'small', variant: 'neutral-secondary' }, t))),
+      r.moreList.length ? h(TagMore, { key: 'm', tags: r.moreList }) : null
+    ] : h('span', { className: 'scr-muted' }, '\u2014')); };
+    const TypeCell = (id) => { const r = cell(id); if (!r) return null; return wrap('', h('span', null, r.typeText)); };
+    const RiskCell = (id) => { const lv = cell(id); if (lv === undefined || lv === null) return null; return wrap('', h(K.HoverTooltip, { content: 'Risk level ' + lv + ' of 5: ' + RISK[lv][1], placement: 'top' }, (ref) => h('span', { ref: ref, className: 'scr-risk' }, [h(K.PulseBadge, { key: 'b', size: 'medium', variant: RISK_VARIANT(lv) }, 'L' + lv), h('span', { key: 't' }, RISK[lv][0])]))); };
+    const ResultsCell = (id) => { const r = cell(id); if (!r) return null;
+      if (!r.ok && !r.fail) return wrap('', h('span', { className: 'scr-muted' }, '\u2014'));
+      const link = (key, n, word, aria, onClick) => h(K.TextButton, { key: key, 'aria-label': n + ' ' + word + '. ' + aria, onClick: onClick, size: 'medium', underline: true, variant: 'standard', weight: 'normal' }, n + ' ' + word);
+      return wrap('scr-res', [
+        r.ok ? h('span', { key: 'o', className: 'scr-res-part' }, [link('b', r.ok, 'succeeded', 'Open the Events page to see the successful runs', r.openRuns), r.fail ? ',' : null]) : null,
+        r.fail ? link('f', r.fail, 'failed', 'Open the Events page to see the failed runs', r.openRuns) : null
+      ]);
+    };
+    const UpdatedCell = (id) => { const r = cell(id); if (!r) return null; return wrap('', h('span', { className: 'scr-muted' }, r.updText)); };
+    const ActivityCell = (id) => { const r = cell(id); if (!r) return null; return wrap('', r.isNext ? [h(I.Clock, { key: 'i', 'aria-hidden': true, className: 'scr-ic' }), h('span', { key: 't' }, r.activity)] : h('span', { className: r.activity ? '' : 'scr-muted' }, r.activity || '—')); };
+    const ActionsCell = (id) => { const r = cell(id); if (!r) return null; return wrap('is-end', h('div', { className: 'scr-actions' }, [
+      (() => {
+        const runBtn = h(K.TextButton, { key: 'run', 'aria-label': r.canRun ? r.runTitle : 'Run is not available for your risk level', className: 'scr-run', disabled: !r.canRun, onClick: r.run, leftIcon: I.PlayLucide, size: 'medium', underline: false, variant: 'standard', weight: 'bold' }, 'Run');
+        return r.canRun ? runBtn : h(K.HoverTooltip, { key: 'run', content: r.runBlocked, placement: 'top' }, (ref) => h('span', { ref: ref, className: 'scr-run-wrap' }, runBtn));
+      })(),
+      h(K.Menu.Root, { key: 'menu' }, [
+        h(K.Menu.IconButtonTrigger, { key: 'tr', 'aria-label': r.moreLabel, icon: I.Ellipsis, size: 'small', variant: 'standard-ghost' }),
+        h(K.Menu.Popover, { key: 'pop', placement: 'bottom-end' }, h(K.Menu.List, { 'aria-label': r.moreLabel }, [
+          h(K.Menu.Item, { key: 'link', id: 'copy-link-' + r.id, label: r.copiedKind === 'link' ? 'Copied!' : 'Copy link', onClick: r.copyLink, closeOnClick: false, prefixIcon: r.copiedKind === 'link' ? I.Check : I.Link }),
+          h(K.Menu.Item, { key: 'id', id: 'copy-id-' + r.id, label: r.copiedKind === 'id' ? 'Copied!' : 'Copy script ID', onClick: r.copyId, closeOnClick: false, prefixIcon: r.copiedKind === 'id' ? I.Check : I.Copy }),
+          h(K.Menu.Item, { key: 'dl', id: 'download-' + r.id, label: 'Download script', onClick: r.download, prefixIcon: I.Download }),
+          h(K.Menu.Divider, { key: 'div' }),
+          h(K.Menu.Item, { key: 'del', id: 'delete-' + r.id, label: 'Delete script', onClick: r.remove, prefixIcon: I.Trash2, variant: 'destructive' })
+        ]))
+      ])
+    ])); };
+    const self = (row) => row;
+    this.columns = [
+      { key: 'name', name: 'Name', accessorFn: self, cell: NameCell, minWidth: 220 },
+      { key: 'tags', name: 'Tags', accessorFn: self, cell: TagsCell, width: 240, minWidth: 160 },
+      { key: 'type', name: 'Type', accessorFn: self, cell: TypeCell, width: 150, minWidth: 120 },
+      { key: 'risk', name: 'Risk', accessorFn: (row) => row.rl, isSortable: true, cell: RiskCell, width: 230, minWidth: 200 },
+      { key: 'results', name: 'Results', accessorFn: self, cell: ResultsCell, width: 200, minWidth: 180 },
+      { key: 'updated', name: 'Last updated', accessorFn: self, cell: UpdatedCell, width: 180, minWidth: 140 },
+      { key: 'activity', name: 'Last run', accessorFn: self, cell: ActivityCell, width: 160, minWidth: 120 },
+      { key: 'actions', name: '', accessorFn: self, cell: ActionsCell, width: 140, minWidth: 140 }
+    ];
+  }
+  copy(txt) { try { navigator.clipboard.writeText(txt); } catch (e) {} }
+  flashCopied(id, kind) { clearTimeout(this._copiedT); this.setState({ copied: { id: id, kind: kind } }); this._copiedT = setTimeout(() => this.setState({ copied: null }), 1000); }
+  download(sc) {
+    const ext = sc.language === 'cmd' ? '.cmd' : '.ps1';
+    const body = sc.language === 'cmd' ? '@echo off\r\nREM ' + sc.name + '\r\n' : '# ' + sc.name + '\n# ' + sc.description + '\n';
+    try { const url = URL.createObjectURL(new Blob([body], { type: 'text/plain' })); const a = document.createElement('a'); a.href = url; a.download = sc.name + ext; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); } catch (e) {}
+  }
+  onDocMouseDown(e) {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.run-dev') || t.closest('[class*="uiKitPortalContainer"]')) return;
+    const a = document.activeElement;
+    if (a && a.closest && a.closest('.run-dev') && a.blur) a.blur();
+  }
+  openRun(sc) { this.setState({ runId: sc.id, runDevices: RUN_DEVICES.filter((d) => RUN_DEFAULT_IDS.indexOf(d.id) >= 0), runQ: '', runVals: {}, runRemoved: [], runAs: sc.rl <= 1 ? 'user' : 'system' }); }
+  setRunVal(name, v) { this.setState({ runVals: Object.assign({}, this.state.runVals || {}, { [name]: v }) }); }
+  nav(href) {
+    try { const a = document.createElement('a'); a.href = href; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+  }
+  renderVals() {
+    const p = this.props, st = this.state || {};
+    const K = window.CuUiKit, P = window.InnerPageProto, I = K.Icons;
+    const theme = st.theme ?? p.theme ?? 'light';
+    const sel = st.selected ?? 'library';
+    const ceiling = p.runCeiling ?? 3;
+    const deletedIds = st.deleted || [];
+    const liveData = (p.dataState ?? 'scripts') === 'empty' ? [] : this.data.filter((d) => deletedIds.indexOf(d.id) < 0);
+    const delTarget = this.data.find((d) => d.id === st.deleteId) || null;
+    const runScript = this.data.find((d) => d.id === st.runId) || null;
+    const runDefs = runScript ? (RUN_PARAMS[runScript.id] || []) : [];
+    const runVals = st.runVals || {};
+    const runParamRows = runDefs.filter((df) => (st.runRemoved || []).indexOf(df.name) < 0).map((df) => {
+      const cur = runVals[df.name] !== undefined ? runVals[df.name] : df.default;
+      return { flag: df.name, valueLabel: df.name + ' value', req: !!df.required, typeLabel: df.type === 'switch' ? 'Switch' : (df.type === 'number' ? 'Number' : 'Text'), canDelete: !df.required, remove: () => this.setState({ runRemoved: (this.state.runRemoved || []).concat([df.name]) }), isSwitch: df.type === 'switch', isInput: df.type !== 'switch', inputType: df.type === 'number' ? 'number' : 'text', value: cur === undefined ? '' : String(cur), checked: cur === true, setValue: (v) => this.setRunVal(df.name, v), setChecked: (v) => this.setRunVal(df.name, v === true) };
+    });
+    const runQ = (st.runQ || '').trim().toLowerCase();
+    const runDeviceOptions = RUN_DEVICES.filter((d) => !runQ || d.label.toLowerCase().indexOf(runQ) >= 0).slice().sort((a, b) => (Number(b.online) - Number(a.online)) || a.label.localeCompare(b.label));
+    const runSel = st.runDevices || [];
+    const runOffline = RUN_DEVICES.filter((d) => !d.online).length;
+    const deleteDesc = delTarget ? '\u201C' + delTarget.name + '\u201D will be permanently deleted. This can\u2019t be undone.' : '';
+    const impSel = IMPORT_LIB.find((x) => x.id === st.importSel) || IMPORT_LIB[0];
+    const importQ = st.importQ || '';
+    const importItems = IMPORT_LIB.filter((x) => !importQ.trim() || x.name.toLowerCase().indexOf(importQ.trim().toLowerCase()) >= 0).map((x) => ({ id: x.id, name: x.name, itemId: x.id === impSel.id ? 'imp-selected' : 'imp-' + x.id, pick: () => this.setState({ importSel: x.id }) }));
+    const pv = {
+      name: impSel.name, desc: impSel.desc, lang: impSel.lang, runAs: impSel.runAs, timeout: impSel.timeout + ' sec',
+      riskText: 'L' + impSel.risk, riskName: RISK[impSel.risk][0], riskVariant: RISK_VARIANT(impSel.risk),
+      tags: impSel.tags.map((t) => ({ t: t })), hasTags: impSel.tags.length > 0,
+      params: impSel.params.map((q) => ({ name: q.name, type: q.type, def: q.default || 'No default' })), hasParams: impSel.params.length > 0, noParams: impSel.params.length === 0,
+      lines: impSel.code.map((l, i) => ({ n: i + 1, tokens: impTokenize(l) }))
+    };
+    const PERIOD_PHRASE = { '10min': 'in the last 10 minutes', '1h': 'in the last hour', '4h': 'in the last 4 hours', '24h': 'in the last 24 hours', '0d': 'today', '-1d': 'yesterday', '7d': 'in the last 7 days', '30d': 'in the last 30 days', '0m': 'this month', '-1m': 'last month', '72h': 'in the last 72 hours', '90d': 'in the last 90 days', '0y': 'this year', '-3m:3m': 'in the last 3 months', '-6m:6m': 'in the last 6 months', '-12m:12m': 'in the last 12 months', '1y': 'in the last year', 'custom': 'in the selected range' };
+    const periodPhrase = PERIOD_PHRASE[st.periodKey] || 'in this period';
+    const mk = (g) => ({
+      id: g.id, label: g.label, badge: g.badge, icon: g.icon, selected: g.id === sel,
+      hasItems: !!g.items, noItems: !g.items,
+      items: (g.items || []).map((o) => ({ id: o.id, label: o.label, badge: o.badge, selected: o.id === sel })),
+    });
+    const lookup = {};
+    const reg = (g) => {
+      if (g.items) g.items.forEach((o) => { lookup[o.id] = { group: g.label, label: o.label, tabs: o.tabs || [], sibs: g.items }; });
+      else if (g.id !== 'settings') lookup[g.id] = { group: g.label, label: g.label, tabs: g.tabs || [], single: true };
+    };
+    P.navRmm.main.forEach(reg);
+    P.navRmm.footer.forEach(reg);
+    P.navRmm.settingsMain.forEach((g) => (g.items || []).forEach((o) => { lookup[o.id] = { group: 'Settings', label: o.label, tabs: [], sibs: g.items }; }));
+    const cur = lookup[sel] || { group: 'Operations', label: 'Library', tabs: [] };
+    const tabList = (cur.tabs || []).map((v) => ({ value: typeof v === 'string' ? v : v.value }));
+    const wanted = st.tab ?? (sel === 'library' ? 'Scripts' : '');
+    const tab = tabList.some((t) => t.value === wanted) ? wanted : (tabList[0] ? tabList[0].value : '');
+    const isScripts = sel === 'library' && tab === 'Scripts';
+    const page = {
+      label: cur.label, group: cur.group, isGrouped: !cur.single, hasTabs: tabList.length > 0, tabs: tabList,
+      isScripts: isScripts, showPlaceholder: !isScripts,
+      hasSiblings: !!(cur.sibs && cur.sibs.length > 1),
+      siblings: (cur.sibs || []).map((o) => ({ id: o.id, label: o.label, check: o.id === sel ? I.Check : undefined, pick: () => this.setState({ selected: o.id, tab: undefined }) }))
+    };
+
+    // Scripts content
+    const q = (st.q || '').trim().toLowerCase();
+    const matchQ = (o, t) => !t || o.label.toLowerCase().indexOf(t.trim().toLowerCase()) >= 0;
+    const tagNames = []; liveData.forEach((s) => s.tags.forEach((t) => { if (tagNames.indexOf(t) < 0) tagNames.push(t); })); tagNames.sort();
+    const allTagOptions = tagNames.map((t) => ({ id: t, label: t }));
+    const langSel = st.langSel || [], tagSel = st.tagSel || [], statusSel = st.statusSel || [];
+    const typeSel = st.typeSel || [], typeQ = st.typeQ || '';
+    const typeIds = typeSel.map((o) => o.id);
+    const langQ = st.langQ || '', tagQ = st.tagQ || '', statusQ = st.statusQ || '';
+    const langIds = langSel.map((o) => o.id), tagIds = tagSel.map((o) => o.id), statusIds = statusSel.map((o) => o.id);
+    const trig = (name) => (sel, n) => (n === 1 ? name + ': ' + sel[0].label : name + ': ' + n);
+    const filtered = liveData.filter((s) => {
+      if (typeIds.length && typeIds.indexOf(s.scope) < 0) return false;
+      if (langIds.length && langIds.indexOf(s.language) < 0) return false;
+      if (tagIds.length && !s.tags.some((t) => tagIds.indexOf(t) >= 0)) return false;
+      if (statusIds.length) {
+        const sn = SNAP[s.id] || [0, 0, 0, 0];
+        if (!((statusIds.indexOf('succeeded') >= 0 && sn[1] > 0) || (statusIds.indexOf('failed') >= 0 && sn[2] > 0))) return false;
+      }
+      if (q && (s.name + ' ' + s.description + ' ' + s.id + ' ' + s.tags.join(' ')).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    const ordered = filtered;
+    const rows = ordered.map((s) => {
+      const sn = SNAP[s.id] || [0, 0, 0, 0];
+      const act = ACT[s.id] || '';
+      const canRun = s.rl <= ceiling;
+      return {
+        id: s.id, name: s.name, typeText: s.scope === 'builtin' ? 'Built-in' : 'Organization',
+        tags: s.tags.slice(0, 2), moreTags: s.tags.length > 2 ? '+' + (s.tags.length - 2) : '', moreTitle: s.tags.slice(2).join(', '), moreList: s.tags.slice(2),
+        rl: s.rl, rlText: 'L' + s.rl + ' ' + RISK[s.rl][0], rlTitle: 'Risk level ' + s.rl + ' of 5: ' + RISK[s.rl][1], rlVariant: RISK_VARIANT(s.rl),
+        ok: sn[1], fail: sn[2], openRuns: () => this.setState({ selected: 'events', tab: 'Details' }),
+        updText: s.author + ' · ' + (UPD[s.id] || ''),
+        activity: act, isNext: !!act && !/ago$/.test(act),
+        canRun: canRun, runTitle: canRun ? 'Run ' + s.name : 'Above your run limit (L' + ceiling + ')', runBlocked: 'Run isn\u2019t available for your risk level. You can run up to L' + ceiling + '.',
+        moreLabel: 'More actions for ' + s.name,
+        open: () => {},
+        copyLink: () => { let href = ''; try { href = window.location.href.split('#')[0] + '#' + s.id; } catch (e) {} this.copy(href); this.flashCopied(s.id, 'link'); },
+        copyId: () => { this.copy(s.id); this.flashCopied(s.id, 'id'); },
+        copiedKind: st.copied && st.copied.id === s.id ? st.copied.kind : null,
+        download: () => this.download(s),
+        run: () => this.nav('Main-Run-Panel-eq2c-gyz9.dc.html'),
+        remove: () => this.setState({ deleteId: s.id })
+      };
+    });
+    const sortSt = st.sort;
+    if (sortSt && sortSt.columnKey === 'risk') rows.sort((a, b) => (sortSt.direction === 'desc' ? b.rl - a.rl : a.rl - b.rl) || a.name.localeCompare(b.name));
+    const filtersOn = !!q || typeIds.length > 0 || langIds.length > 0 || tagIds.length > 0 || statusIds.length > 0;
+
+    return {
+      theme,
+      page,
+      glow: 'fixed-bottom', glowWidth: 47, glowHeight: 58, glowX: 65, glowY: 62, glowSoftness: 82, glowAngle: 7,
+      glowSecondLobe: 0, glowTopAmount: 100, glowCursorSize: 90, glowCursorTrail: 3,
+      snakeBorder: false, arrowNudge: false, historyView: true, panelView: 'chat', sendArrowLift: false,
+      sendAnimation: 'today', composerState: 'auto',
+      aiOpen: st.aiOpen ?? false,
+      navOpen: st.navOpen ?? true,
+      tab,
+      query: st.query ?? '',
+      // scripts
+      summaryText: SNAP_HEADER.devices + ' devices ran scripts ' + periodPhrase + ' ·',
+      period: st.period, periodKey: st.periodKey, maxDate: this.maxDate, getOptId: this.getOptId, openNew: () => this.nav('New-Script-855z-2ngh.dc.html'), deleteOpen: !!delTarget,
+      runOpen: !!runScript, runTitle: runScript ? 'Run ' + runScript.name : '', runRiskLevel: runScript ? 'L' + runScript.rl : '', runRiskName: runScript ? RISK[runScript.rl][0] : '', runWidth: 640, runRiskVariant: runScript ? RISK_VARIANT(runScript.rl) : 'neutral-secondary',
+      runDeviceCount: runSel.length + '/' + RUN_DEVICES.length, runDeviceOptions: runDeviceOptions, runDevices: runSel, setRunDevices: (v) => this.setState({ runDevices: (v || []).filter((d) => d.online) }),
+      runQ: st.runQ || '', setRunQ: (v) => this.setState({ runQ: v }),
+      devDisabled: this.devDisabled, devPrefix: this.devPrefix,
+      runOfflineHint: runOffline + ' devices are offline and can\u2019t be selected.',
+      runParamRows: runParamRows, runHasParams: runParamRows.length > 0, runNoParams: runParamRows.length === 0,
+      runAs: st.runAs || 'user', setRunAs: (v) => this.setState({ runAs: v }), runDisabled: runSel.length === 0,
+      closeRun: () => this.setState({ runId: null }), deleteDesc: deleteDesc, confirmDelete: () => this.setState({ deleted: (this.state.deleted || []).concat([this.state.deleteId]), deleteId: null }), cancelDelete: () => this.setState({ deleteId: null }), importFromLibrary: () => this.setState({ importOpen: true }), closeImport: () => this.setState({ importOpen: false }), importScript: () => this.setState({ importOpen: false }), importOpen: !!st.importOpen, importItems: importItems, importQ: importQ, setImportQ: (v) => this.setState({ importQ: v }), importNone: importItems.length === 0, pv: pv, tableInitial: this.tableInitial, setSort: (v) => this.setState({ sort: v || null }),
+      setPeriod: (v) => this.setState({ period: v }),
+      setPeriodKey: (v) => this.setState({ periodKey: v }),
+      failedText: SNAP_HEADER.failed + ' failed on ' + SNAP_HEADER.scripts + ' scripts',
+      statusOptions: STATUS_OPTIONS.filter((o) => matchQ(o, statusQ)), statusSel: statusSel, setStatusSel: (v) => this.setState({ statusSel: v }),
+      statusQ: statusQ, setStatusQ: (v) => this.setState({ statusQ: v }), statusLabel: trig('Status'),
+      failedFilterOn: statusIds.length === 1 && statusIds[0] === 'failed',
+      toggleAttention: () => this.setState({ statusSel: (this.state.statusSel || []).length === 1 && this.state.statusSel[0].id === 'failed' ? [] : [STATUS_OPTIONS[1]] }),
+      typeOptions: TYPE_OPTIONS.filter((o) => matchQ(o, typeQ)), typeSel: typeSel, setTypeSel: (v) => this.setState({ typeSel: v }),
+      typeQ: typeQ, setTypeQ: (v) => this.setState({ typeQ: v }), typeLabel: trig('Type'),
+      q: st.q ?? '',
+      setQ: (v) => this.setState({ q: v }),
+      langOptions: LANG_OPTIONS.filter((o) => matchQ(o, langQ)), langSel: langSel, setLangSel: (v) => this.setState({ langSel: v }),
+      langQ: langQ, setLangQ: (v) => this.setState({ langQ: v }), langLabel: trig('Language'),
+      tagOptions: allTagOptions.filter((o) => matchQ(o, tagQ)), tagSel: tagSel, setTagSel: (v) => this.setState({ tagSel: v }),
+      tagQ: tagQ, setTagQ: (v) => this.setState({ tagQ: v }), tagLabel: trig('Tag'),
+      clearFilters: () => this.setState({ q: '', typeSel: [], langSel: [], tagSel: [], statusSel: [], typeQ: '', langQ: '', tagQ: '', statusQ: '' }),
+      pageSizes: this.pageSizes, pageConfig: this.pageConfig,
+      rows: rows, columns: this.columns, rowId: (r) => r.id, stretchSmart: K.TableTypes.StretchingStrategy.SMART,
+      hasRows: rows.length > 0, noRows: rows.length === 0, noScripts: liveData.length === 0, noMatch: liveData.length > 0 && rows.length === 0, noDataComponent: this.noDataComponent,
+      icons: { download: I.Download, clock: I.Clock, calendar: I.Calendar, chevronDown: I.ChevronDown, search: I.Search, plus: I.Plus, filePen: I.FilePen, close: I.X, trash: I.Trash2, library: I.BookOpen, bell: I.AlertBell, help: I.CircleQuestionMark, spark: P.SparkIcon },
+      navMain: P.navRmm.main.map(mk),
+      navFooter: P.navRmm.footer.map(mk),
+      navSettings: P.navRmm.settingsMain.map(mk),
+      drillViews: ['settings'],
+      expandedGroups: ['operations'],
+      setQuery: (v) => this.setState({ query: v }),
+      setTab: (v) => this.setState({ tab: v }),
+      setTheme: (v) => this.setState({ theme: v }),
+      setNavOpen: (v) => this.setState({ navOpen: v }),
+      onNavClick: (id) => this.setState({ selected: id === 'settings' ? 'user-settings' : id, tab: undefined }),
+      toggleAi: () => this.setState({ aiOpen: !(this.state && this.state.aiOpen) }),
+      closeAi: () => this.setState({ aiOpen: false }),
+      onPos: (pos) => {
+        if (pos === 'fullscreen') {
+          if (this._navPrior === undefined) this._navPrior = this.state.navOpen ?? true;
+          this.setState({ navOpen: false });
+        } else if (this._navPrior !== undefined) {
+          const prior = this._navPrior; this._navPrior = undefined;
+          this.setState({ navOpen: prior });
+        }
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
