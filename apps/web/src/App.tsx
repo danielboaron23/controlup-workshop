@@ -5,6 +5,7 @@ import { NewScriptPage } from './screens/new-script/NewScriptPage'
 import { PlaceholderPage } from './screens/PlaceholderPage'
 import { ScriptsOverlays } from './screens/library/ScriptsOverlays'
 import { ScriptsTab } from './screens/library/ScriptsTab'
+import { FlowsFullPage, FlowsTab } from './screens/flows/FlowsPage'
 import { AppShell } from './shell/AppShell'
 
 export default function App() {
@@ -22,13 +23,21 @@ export default function App() {
     )
   }
 
+  if (route.flows && route.flows.screen !== 'list') {
+    return (
+      <AppShell selectedPageId="workflows" onNavigate={openPage}>
+        <FlowsFullPage ceiling={route.runCeiling} flowsRoute={route.flows} />
+      </AppShell>
+    )
+  }
+
   const isScripts = route.pageId === 'library' && route.tab === 'Scripts'
   return (
     <AppShell selectedPageId={route.pageId} onNavigate={openPage}>
       <main className="content">
         <div className="page-layout">
           <PageHeader page={page} tab={route.tab} onTabChange={(tab) => navigate(href.page(page.id, tab))} onPageChange={openPage} />
-          {isScripts ? <ScriptsTab route={route} /> : <PlaceholderPage />}
+          {isScripts ? <ScriptsTab route={route} /> : route.flows ? <FlowsTab flowsRoute={route.flows} ceiling={route.runCeiling} /> : <PlaceholderPage />}
         </div>
       </main>
       {isScripts && <ScriptsOverlays route={route} />}

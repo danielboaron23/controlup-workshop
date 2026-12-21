@@ -261,6 +261,81 @@ const COLUMNS = [
 />
 ```
 
+## Card, banner, alert
+
+```tsx
+<Card prefixIcon={Icons.SquareTerminal} titleText="Clear temp files" subtitleText="Sales laptops · 186 devices today"
+  titleSuffix={<RiskBadge level={2} />} suffixContent={<PulseIconButton aria-label="Edit step 1" icon={Icons.Pencil} />} />
+
+<Banner variant="partial">
+  <Banner.Title>Step 3 is not finished</Banner.Title>
+  <Banner.SubTitle>No devices chosen.</Banner.SubTitle>
+  <Banner.Button onClick={open}>Go to step 3</Banner.Button>
+</Banner>
+
+<Alert size="sm" variant="informal" title="Above your risk level (L2)" subTitle="Someone allowed has to switch the flow on." />
+```
+
+`Card` is a framed block with a header row: an icon, a title, a second line, something
+after the title (`titleSuffix`) and something at the end (`suffixContent`). Children become
+its body, and `footerContent` its footer. `BaseCard.Root` + `.Header` / `.Body` / `.Footer`
+is the empty frame. A `Card` with no children has no bottom padding of its own:
+`apps/web/src/components/step-card.css` adds it.
+
+`Banner` is one message across the width of a page, with a title, a line of text and one
+button. `Alert` is the same idea inside a panel or a form (`size="sm"` for the small one,
+`horizontal` to put the text on one line, `onClose` for a close button).
+
+Variants of both, **by what they look like, which is not what their names say**:
+
+| Variant | Looks like | Used here for |
+|---|---|---|
+| `informal` | light blue | information, and a permission the user does not have |
+| `success` | light green | |
+| `partial` | light orange | something to fix before going on |
+| `notification` | light red | something that failed |
+| `warning` | **solid red** | not used: it reads as an emergency |
+| `interactive` | purple | |
+
+Full examples: `apps/web/src/screens/flows/concept-a/BuilderA.tsx` (banner),
+`apps/web/src/components/StepCard.tsx` (card).
+
+## Segmented bar, skeleton, spinner, stepper
+
+```tsx
+<PulseSegmentedBar showLegend showLegendValues formatValue={count}
+  segments={[
+    { label: 'Succeeded', value: 366, count: 366, color: '--color-fill-success-primary' },
+    { label: 'Failed', value: 8, count: 8, color: '--color-fill-destructive-primary' },
+  ]} />
+
+<PulseSkeleton width="100%" height={20} borderRadius={4} />
+<Spinner />
+
+<Stepper.Wrapper current={1} onChange={go}>
+  <Stepper.BaseStep index={0} label="Devices · 412" />
+  <Stepper.BaseStep index={1} label="What runs" />
+</Stepper.Wrapper>
+```
+
+`PulseSegmentedBar` draws parts of a whole. `color` is the **name of a token**, with its
+two dashes and without `var()`. Full example: `apps/web/src/screens/flows/RunResult.tsx`.
+`Stepper`, as it was checked in the Flows builders:
+
+- `current` is the step the user is at, counted from 0. Every step before it is drawn as
+  done (a green check), with no prop on the step. `current` one past the last step draws
+  all of them as done.
+- With `onChange` every step is a button, and `onChange` gets the index that was clicked.
+  It does not stop a click on a later step: the screen decides whether to follow it
+  (`concept-b/BuilderB.tsx` ignores a step whose earlier steps are not finished).
+- With no `onChange` the steps can't be clicked or reached with the keyboard. That makes it
+  a display of a state (`concept-c/BuilderC.tsx`).
+- `label` is plain text, so it can carry what was chosen: `Devices · 412`.
+- There is no failed or warning look for a step. Say it in the label and beside it.
+- `Wizard` and `WizardSteps` are in the kit and were not tried: concept B needed the page's
+  own top bar and a settings panel beside one of its steps, so it uses `Stepper` in the
+  page instead.
+
 ## Side navigation
 
 The product's menu is `apps/web/src/shell/MainNav.tsx`, built on Pulse's `SideNav`. Its

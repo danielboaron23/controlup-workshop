@@ -1,0 +1,86 @@
+/* StepCard and StepList: the steps of a flow on one vertical line. */
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-400);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--spacing-space-800) minmax(0, 1fr);
+  column-gap: var(--spacing-space-300);
+  align-items: start;
+}
+
+/* The line: from under this step's marker down to the next one. */
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--spacing-space-300) + var(--spacing-space-800));
+  bottom: calc(-1 * var(--spacing-space-400) - var(--spacing-space-300));
+  left: calc(var(--spacing-space-800) / 2);
+  border-left: var(--border-width-200) solid var(--color-border-neutral-secondary);
+  transform: translateX(-50%);
+}
+
+.step-marker {
+  position: relative;
+  margin-top: var(--spacing-space-300);
+  box-sizing: border-box;
+  width: var(--spacing-space-800);
+  height: var(--spacing-space-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width-200) solid var(--color-border-neutral-secondary);
+  border-radius: var(--border-radius-full);
+  background: var(--color-fill-surface-primary);
+  color: var(--color-text-standard-secondary);
+  font: var(--font-text-body-small-bold);
+}
+
+.step-marker svg {
+  width: var(--spacing-space-400);
+  height: var(--spacing-space-400);
+}
+
+.step.is-selected .step-marker {
+  border-color: var(--color-border-standard-primary);
+  color: var(--color-text-standard-primary);
+}
+
+.step-card {
+  min-width: 0;
+  border-radius: var(--border-radius-400);
+}
+
+/* Pulse's Card expects a body under its header. A step has none, so the card gets the
+   bottom padding the body would have given it. */
+.step-card > :first-child {
+  padding-bottom: var(--spacing-space-400);
+}
+
+.step-card.is-clickable {
+  cursor: pointer;
+}
+
+.step.is-selected .step-card {
+  outline: var(--border-width-200) solid var(--color-border-standard-primary);
+  outline-offset: calc(-1 * var(--border-width-200));
+}
+
+.step-badges,
+.step-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-space-200);
+}
+
+.step-actions {
+  cursor: default;
+}

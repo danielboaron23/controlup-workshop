@@ -1,0 +1,652 @@
+/* Workflows → Flows: the list, the builder and the run result. */
+
+/* --- the list --- */
+
+.flw-clip {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flw-lock {
+  display: inline-flex;
+  color: var(--color-text-standard-secondary);
+}
+
+.flw-lock svg {
+  width: var(--spacing-space-400);
+  height: var(--spacing-space-400);
+}
+
+.flw-loading {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--spacing-space-300);
+  border-top: var(--border-width-100) solid var(--color-border-neutral-secondary);
+}
+
+.flw-loading-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-800);
+  padding: var(--spacing-space-400) var(--spacing-space-200);
+  border-bottom: var(--border-width-100) solid var(--color-border-neutral-secondary);
+}
+
+.flw-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-space-300);
+  margin-top: var(--spacing-space-400);
+  max-width: 640px;
+}
+
+.flw-notbuilt {
+  min-height: 360px;
+  margin-top: var(--spacing-space-300);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-space-200);
+  border: var(--border-width-100) dashed var(--color-border-neutral-secondary);
+  border-radius: var(--border-radius-400);
+  color: var(--color-text-standard-secondary);
+}
+
+.flw-notbuilt strong {
+  font: var(--font-text-body-large-bold);
+  color: var(--color-text-standard-primary);
+}
+
+.flw-badge {
+  display: inline-flex;
+}
+
+/* --- the builder --- */
+
+.fb {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fb-top {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-300);
+  padding: var(--spacing-space-400) var(--spacing-space-600) var(--spacing-space-400);
+}
+
+.fb-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-300);
+  flex-wrap: wrap;
+}
+
+.fb-name {
+  flex: 0 1 420px;
+  min-width: 240px;
+}
+
+.fb-spacer {
+  flex: 1;
+}
+
+.fb-divider {
+  align-self: stretch;
+  border-left: var(--border-width-100) solid var(--color-border-neutral-secondary);
+}
+
+.fb-active {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-space-200);
+  font: var(--font-text-body-medium-bold);
+  color: var(--color-text-standard-primary);
+  cursor: pointer;
+}
+
+.fb-why {
+  display: inline-flex;
+}
+
+.fb-why:has([disabled]) {
+  cursor: not-allowed;
+}
+
+.fb-banner {
+  flex: none;
+  padding: var(--spacing-space-300) var(--spacing-space-600) 0;
+}
+
+.fb-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: var(--spacing-space-400);
+  border-top: var(--border-width-100) solid var(--color-border-neutral-secondary);
+}
+
+.fb-body.has-panel {
+  grid-template-columns: minmax(0, 1fr) 400px;
+}
+
+.fb-canvas {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--spacing-space-600);
+  background: var(--color-fill-surface-secondary);
+}
+
+.fb-steps {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.step-add {
+  align-items: center;
+  justify-items: start;
+}
+
+.step-add .step-marker {
+  margin-top: 0;
+}
+
+.fb-history {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-space-400) var(--spacing-space-600) 0;
+}
+
+.fb-history > .scr-table {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* --- the flow's summary --- */
+
+.fsum {
+  flex: none;
+  margin: 0 var(--spacing-space-600);
+  border: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  border-radius: var(--border-radius-400);
+  background: var(--color-fill-surface-primary);
+}
+
+.fsum-facts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+}
+
+.fsum-fact {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-100);
+  padding: var(--spacing-space-400);
+  border-left: var(--border-width-100) solid var(--color-border-neutral-secondary);
+}
+
+.fsum-fact:first-child {
+  border-left: none;
+}
+
+.fsum-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-100);
+  font: var(--font-text-body-small-normal);
+  color: var(--color-text-standard-secondary);
+}
+
+.fsum-warn {
+  width: var(--spacing-space-400);
+  height: var(--spacing-space-400);
+  color: var(--color-text-urgent);
+}
+
+.fsum-value {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-50);
+  min-width: 0;
+}
+
+.fsum-number {
+  font: var(--font-heading-4);
+  color: var(--color-text-standard-primary);
+  overflow-wrap: anywhere;
+}
+
+.fsum-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-space-200);
+}
+
+.fsum-was {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-150);
+  flex-wrap: wrap;
+  font: var(--font-text-body-small-normal);
+  color: var(--color-text-standard-primary);
+}
+
+.fsum-note {
+  font: var(--font-text-body-small-normal);
+  color: var(--color-text-standard-secondary);
+  overflow-wrap: anywhere;
+}
+
+.fsum-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- a step's settings, beside the flow --- */
+
+.fset {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  background: var(--color-fill-surface-primary);
+}
+
+.fset-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-space-300);
+  padding: var(--spacing-space-400) var(--spacing-space-500);
+  border-bottom: var(--border-width-100) solid var(--color-border-neutral-secondary);
+}
+
+.fset-title {
+  margin: 0;
+  font: var(--font-text-body-large-bold);
+  color: var(--color-text-standard-primary);
+}
+
+.fset-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-500);
+  padding: var(--spacing-space-500);
+}
+
+.fset-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-200);
+  padding: var(--spacing-space-300) var(--spacing-space-500);
+  border-top: var(--border-width-100) solid var(--color-border-neutral-secondary);
+}
+
+.fset-spacer {
+  flex: 1;
+}
+
+.fset-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-150);
+  min-width: 0;
+}
+
+.fset-label {
+  font: var(--font-text-body-medium-bold);
+  color: var(--color-text-standard-primary);
+}
+
+.fset-hint {
+  font: var(--font-text-body-small-normal);
+  color: var(--color-text-standard-secondary);
+}
+
+.fset-radios > * {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-300);
+}
+
+.fset-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-space-200);
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-primary);
+  cursor: pointer;
+}
+
+.fset-radio .fset-hint {
+  display: block;
+}
+
+.fset-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-50);
+}
+
+.fset-group-count {
+  font: var(--font-text-body-medium-bold);
+  color: var(--color-text-standard-primary);
+}
+
+/* --- "Ask someone to switch it on" --- */
+
+.fask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-400);
+  min-width: 480px;
+}
+
+.fask-text {
+  margin: 0;
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-primary);
+}
+
+.fask-summary {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-200);
+  padding: var(--spacing-space-400);
+  border-radius: var(--border-radius-300);
+  background: var(--color-fill-surface-secondary);
+}
+
+.fask-summary > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: var(--spacing-space-300);
+}
+
+.fask-summary dt {
+  font: var(--font-text-body-small-normal);
+  color: var(--color-text-standard-secondary);
+}
+
+.fask-summary dd {
+  margin: 0;
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-primary);
+}
+
+.fask-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-space-200);
+}
+
+/* --- the result of one run --- */
+
+.frun {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--spacing-space-400) var(--spacing-space-600) var(--spacing-space-600);
+}
+
+.frun-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-400);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.frun-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-space-400);
+  flex-wrap: wrap;
+}
+
+.frun-title,
+.frun-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-300);
+  flex-wrap: wrap;
+}
+
+.frun-meta {
+  margin: 0;
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-secondary);
+}
+
+.frun-meta strong {
+  font: var(--font-text-body-medium-bold);
+  color: var(--color-text-standard-primary);
+}
+
+.frun-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-400);
+  padding: var(--spacing-space-500);
+  border: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  border-radius: var(--border-radius-400);
+  background: var(--color-fill-surface-primary);
+}
+
+.frun-headline {
+  margin: 0;
+  font: var(--font-heading-4);
+  color: var(--color-text-standard-primary);
+}
+
+.frun-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-100);
+}
+
+.frun-reasons ul {
+  margin: 0;
+  padding-left: var(--spacing-space-500);
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-primary);
+}
+
+.frun-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-300);
+  margin-top: var(--spacing-space-400);
+}
+
+.frun-sub {
+  margin: 0;
+  font: var(--font-heading-5);
+  color: var(--color-text-standard-primary);
+}
+
+.frun-toolbar {
+  margin-top: 0;
+}
+
+.frun-table {
+  height: 560px;
+}
+
+/* --- concept B · Devices first: a fixed order of stages --- */
+
+.fw-stepper {
+  flex: none;
+  padding: var(--spacing-space-200) var(--spacing-space-600) var(--spacing-space-400);
+  border-bottom: var(--border-width-100) solid var(--color-border-neutral-secondary);
+}
+
+.fw .fb-body {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.fw-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--spacing-space-600);
+  background: var(--color-fill-surface-secondary);
+}
+
+.fw-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-400);
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.fw-pane--wide {
+  max-width: 1040px;
+}
+
+.fw-pane .fsum {
+  margin: 0;
+}
+
+.fw-title {
+  margin: 0;
+  font: var(--font-heading-4);
+  color: var(--color-text-standard-primary);
+}
+
+.fw-lead {
+  margin: 0;
+  font: var(--font-text-body-medium-normal);
+  color: var(--color-text-standard-secondary);
+}
+
+.fw-what {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-400);
+}
+
+.fw-sentence {
+  margin: 0;
+  font: var(--font-text-body-large-normal);
+  color: var(--color-text-standard-primary);
+}
+
+.fw-groups > * {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  border-radius: var(--border-radius-400);
+  background: var(--color-fill-surface-primary);
+}
+
+.fw-group {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 160px 130px;
+  align-items: center;
+  column-gap: var(--spacing-space-300);
+  padding: var(--spacing-space-300) var(--spacing-space-400);
+  border-top: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  cursor: pointer;
+}
+
+.fw-group:first-child {
+  border-top: none;
+}
+
+.fw-group-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-50);
+  min-width: 0;
+}
+
+.fw-group-name,
+.fw-group-count {
+  font: var(--font-text-body-medium-bold);
+  color: var(--color-text-standard-primary);
+}
+
+.fw-group-count,
+.fw-group-off {
+  text-align: right;
+}
+
+.fw-card,
+.fw-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-space-400);
+  padding: var(--spacing-space-500);
+  border: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  border-radius: var(--border-radius-400);
+  background: var(--color-fill-surface-primary);
+}
+
+.fw-confirm {
+  gap: var(--spacing-space-150);
+}
+
+.fw-typed {
+  max-width: 240px;
+  margin-top: var(--spacing-space-150);
+}
+
+.fw-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-space-300);
+  padding: var(--spacing-space-300) var(--spacing-space-600);
+  border-top: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  background: var(--color-fill-surface-primary);
+}
+
+/* --- concept C · Prove it small: where the flow is on its way to being on --- */
+
+.fc-progress {
+  flex: none;
+  max-width: 760px;
+  padding: var(--spacing-space-300) var(--spacing-space-600) 0;
+  /* It shows a state. The way forward is the button and the banner. */
+  pointer-events: none;
+}
+
+/* Pulse's Stepper is drawn with the kit's older color variables (--base-0 and so on). The
+   two "Pulse colors" themes do not set them, so a step stays white on a dark page. Here
+   they are pointed at the semantic tokens, for the stepper only. */
+.fw-stepper,
+.fc-progress {
+  --base-0: var(--color-fill-surface-primary);
+  --base-20: var(--color-border-neutral-secondary);
+  --base-50: var(--color-text-standard-secondary);
+}
