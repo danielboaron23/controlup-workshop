@@ -19,15 +19,18 @@ process log and commit messages.
 |---|---|---|
 | The product | `pnpm web` | http://localhost:5190 |
 | Storybook (Pulse + the product's screens) | `pnpm storybook` | http://localhost:6026 |
+| The setup guide and the workshop presentation | `python3 -m http.server 9124 --directory docs` | http://localhost:9124 and http://localhost:9124/presentation/ |
 
-In the Claude desktop app both are set up in `.claude/launch.json` as `web` and `storybook`.
+In the Claude desktop app they are set up in `.claude/launch.json` as `web`, `storybook` and
+`setup-guide`.
 
 ## Where things live
 
 ```
 apps/web/src/
-  screens/        The pages. library/ is the Scripts tab, new-script/ is the New script page
-  components/     Small pieces built for this product from Pulse (RiskBadge, TagOverflow, CodeView, PageHeader)
+  screens/        The pages. library/ is the Scripts tab, new-script/ is the New script page,
+                  flows/ is Workflows → Flows (list, builder, run result)
+  components/     Small pieces built for this product from Pulse (RiskBadge, TagOverflow, CodeView, PageHeader, StepCard)
   shell/          The frame around every page: top bar, side menu, account menu, AI Assistant panel, themes
   stories/        Storybook pages: foundations/, pulse/, product/, screens/
   router.ts       Which address shows which screen
@@ -35,8 +38,12 @@ packages/
   ui-kit/         Pulse. Imported as @cu/ui-kit. Tokens are in tokens.json
   data/           All the content: scripts, devices, the menu, risk levels (mock data)
 reference/canvas-export/   The original design export. Read it, never change it
+.claude/skills/   Project skills. controlup-pm: topic research and specs for a new page.
+                  controlup-design-research: competitor and inspiration references, as a deck
+.claude/agents/   competitive-analyst: reads the references for the research skill
 process/          The log of how this repo was made, step by step
-docs/             The setup guide for participants (GitHub Pages)
+docs/             The setup guide for participants (GitHub Pages), plus specs/ and research/ written by the skills,
+                  presentation/ (the workshop deck) and app/ (the product, built for the deck's live previews)
 ```
 
 ## Rules for any UI work
@@ -100,6 +107,24 @@ which is useful for checking and for screenshots:
 | `#/library/scripts?run=GSL-100231` | The Run side panel |
 | `#/library/scripts?ceiling=5` | A user who may run scripts up to risk level 5 |
 | `#/library/scripts/new` | New script |
+| `#/workflows/flows/a` | Workflows → Flows: the list (concept A) |
+| `#/workflows/flows/a?data=empty` | Flows: no flows yet. Also `loading` and `error` |
+| `#/workflows/flows/a/FLW-1042` | The builder of one flow. `new` in place of the id is a new flow |
+| `#/workflows/flows/a/FLW-1080?step=s3` | The builder with a step's settings open |
+| `#/workflows/flows/a/FLW-1071?ask=1` | A flow above the user's level, with "Ask someone to switch it on" open |
+| `#/workflows/flows/a/FLW-1042?view=history` | The runs of one flow |
+| `#/workflows/flows/a/FLW-1042/runs/RUN-88231` | The result of one run. `now` in place of the run id is a run that just started |
+| `#/workflows/flows/b/FLW-1077?step=review` | Concept B's builder at one of its four steps: `devices`, `steps`, `start`, `review` |
+| `#/workflows/flows/b/FLW-1071?step=review&ceiling=5` | Concept B's review where the number of devices has to be typed |
+| `#/workflows/flows/c/FLW-1055` | Concept C's builder: a flow whose try worked. `FLW-1077` is one whose try failed |
+| `#/workflows/flows/c/FLW-1071?try=1&ceiling=5` | Concept C with "Try on one device" open |
+| `#/workflows/flows/c/FLW-1055/runs/try` | The result of a flow's try on one device |
+
+The Flows tab is designed as three concepts, each at its own address. They share the list
+and the run result, and differ in the builder and in what it asks before a flow is on:
+`a` (Always in view) asks nothing, the summary is always there; `b` (Devices first) is four
+steps in a fixed order that end in a review; `c` (Prove it small) wants the flow to work on
+one device first. The menu opens `a`. `?ceiling=` works on every Flows address too.
 
 Any other page in the menu shows a placeholder: it is not designed yet. The defaults for
 `data` and `ceiling` are in `packages/data/src/current-state.ts`.
@@ -116,6 +141,8 @@ Any other page in the menu shows a placeholder: it is not designed yet. The defa
 - `reference/canvas-export/`: the original design export, kept as the reference.
 - `apps/web/src/shell/vendor/`: the AI Assistant panel, compiled code from the export.
 - Generated files in `packages/ui-kit` (see above).
+- `docs/app/`: the product built for the presentation's live previews. It is generated: after
+  changing the product, run `pnpm --filter web build:docs` to make it again.
 
 ## Known gaps
 

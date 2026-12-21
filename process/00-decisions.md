@@ -91,7 +91,7 @@ The Guardio repo was the model, without the mobile app.
 
 ## 5. Open
 
-- The feature (step 5).
+- The feature was chosen on 2026-12-21: Workflows → the Flows tab. See [05-feature.md](05-feature.md).
 - Whether participants only clone the repo, or also push branches and open pull requests.
   The setup guide covers cloning only. See [04-workshop-kit.md](04-workshop-kit.md).
 - Which Claude account participants sign in with.

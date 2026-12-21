@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ControlUp · Workflows → Flows · how it was made</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body data-deck="Workflows → Flows · how it was made">
+<!-- The workshop presentation. One deck, seven chapters. Everything in it comes from the
+     process log (process/00–12). The prompts are word for word, with their typos.
+     Keys: → next, ← back, 1–7 chapters, N speaker notes. Engine: deck.js. -->
+<main class="deck">
+
+<!-- ═════════ Cover ═════════ -->
+<section class="slide dark">
+  <p class="eyebrow">ControlUp · Claude Code for Designers</p>
+  <h1 class="h1">From an empty tab<br>to three working concepts</h1>
+  <p class="lead">How one feature, Workflows → Flows, went from a placeholder page to three concepts built on Pulse. Every prompt, every question, every decision.</p>
+  <div class="row" style="flex-wrap:wrap; gap:calc(1.2 * var(--u))">
+    <span class="pill">13 steps</span><span class="pill">2 skills + 1 agent</span><span class="pill">5 prompts, taken apart</span><span class="pill">3 concepts, live</span>
+  </div>
+  <p class="keys"><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>1</kbd>–<kbd>7</kbd> chapters · <kbd>N</kbd> notes</p>
+  <aside class="notes">Everything here is from the process log in the repo, the process/ folder. Nothing was tidied up after the fact: where a step went wrong first, the deck says so.</aside>
+</section>
+
+<!-- The map -->
+<section class="slide">
+  <p class="eyebrow">The whole process</p>
+  <h2 class="h2">Seven chapters. <span class="soft">One loop, repeated.</span></h2>
+  <div class="cols-4 big">
+    <div class="card"><span class="k">01 · STEPS 1–4</span><p class="h3">The foundation</p><p class="small muted">The product and Pulse, running, with rules for Claude.</p></div>
+    <div class="card"><span class="k">02 · STEP 5</span><p class="h3">The feature</p><p class="small muted">Why Workflows → Flows, and what was dropped.</p></div>
+    <div class="card blue"><span class="k">03 · STEPS 6–8</span><p class="h3">Building the skills</p><p class="small muted">A PM, a design researcher, an analyst agent.</p></div>
+    <div class="card"><span class="k">04 · STEP 9</span><p class="h3">The PM run</p><p class="small muted">Topic research, questions, a spec.</p></div>
+    <div class="card"><span class="k">05 · STEP 10</span><p class="h3">Design research</p><p class="small muted">Competitors, inspiration, a verdict.</p></div>
+    <div class="card blue"><span class="k">06 · STEPS 11–12</span><p class="h3">Three concepts</p><p class="small muted">Designed and built in the product, on Pulse.</p></div>
+    <div class="card"><span class="k">07</span><p class="h3">Takeaways</p><p class="small muted">What to take to your own feature.</p></div>
+    <div class="card orange"><span class="k">THE LOOP</span><p class="h3">Prompt → questions → work → review</p><p class="small muted">No step started before the one before it was approved.</p></div>
+  </div>
+</section>
+
+<!-- ═════════ 01 · The foundation ═════════ -->
+<section class="slide dark" data-chapter="1" data-chapter-title="Foundation">
+  <span class="bignum">01</span>
+  <p class="eyebrow">Chapter 01</p>
+  <h1 class="h1">The foundation</h1>
+  <p class="lead">Before any feature: a real product and a real design system for Claude to work in.</p>
+  <p class="steps">Steps 1–4 · process/01 to 04</p>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">01 · The product</p>
+  <h2 class="h2">A working copy of one area, built from the design export</h2>
+  <div class="split grow">
+    <ul>
+      <li><b>One area:</b> Operations → Library → Scripts.</li>
+      <li><b>Six screens and states</b>, each at its own address.</li>
+      <li><b>The screens do things.</b> Delete removes the row. Filters filter. A feature built later has to sit next to working behavior, or it looks fake.</li>
+      <li><b>Four themes.</b> Light, dark and the two Pulse colors themes.</li>
+      <li class="muted">All the data is made up. Nothing is saved.</li>
+    </ul>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i><span>#/library/scripts</span></div><img src="img/01-library-scripts.jpg" alt="The Scripts table in the product: a list of scripts with their risk levels"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">01 · The design system</p>
+  <h2 class="h2">Pulse, running for real, in Storybook</h2>
+  <div class="split grow">
+    <div class="stack">
+      <div class="card orange"><p class="h3">The risk of the whole project</p><p class="small">Pulse arrived as one compiled script, made for another tool. Nobody had shown it runs in an ordinary React project. It does.</p></div>
+      <div class="cols-3">
+        <div><p class="num">310</p><p class="small muted">exports in the kit</p></div>
+        <div><p class="num">463</p><p class="small muted">icons</p></div>
+        <div><p class="num">41</p><p class="small muted">Storybook pages</p></div>
+      </div>
+      <p class="small muted">No source, no documentation. So <code>COMPONENTS.md</code> lists only the props that were tried and seen to work.</p>
+    </div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i><span>Storybook · Foundations · Colors</span></div><img src="img/03-storybook-colors.jpg" alt="Storybook showing Pulse's color tokens"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">01 · The rules</p>
+  <h2 class="h2"><code>CLAUDE.md</code>: the brief Claude reads before every task</h2>
+  <div class="cols-3 big">
+    <div class="card"><span class="k">1</span><p class="h3">Pulse first</p><p class="small muted">If Pulse has the component, use it. Never rebuild a button, a table or a modal.</p></div>
+    <div class="card"><span class="k">2</span><p class="h3">Reuse before building</p><p class="small muted">Look in the product's own components before making a new one.</p></div>
+    <div class="card"><span class="k">3</span><p class="h3">Tokens only</p><p class="small muted">No hex colors, no pixel sizes. Semantic tokens, because only they follow the theme.</p></div>
+    <div class="card"><span class="k">4</span><p class="h3">Every theme</p><p class="small muted">A change is done when it looks right in all four.</p></div>
+    <div class="card"><span class="k">5</span><p class="h3">A story for everything new</p><p class="small muted">Every component and every screen state, in Storybook.</p></div>
+    <div class="card"><span class="k">6</span><p class="h3">Content is data</p><p class="small muted">Text and lists live in the data package, not inside a component.</p></div>
+  </div>
+  <p class="muted"><b>Before saying "done":</b> the check passes, it was looked at in the browser in light and dark, and the console has no errors.</p>
+</section>
+
+<!-- ═════════ 02 · The feature ═════════ -->
+<section class="slide dark" data-chapter="2" data-chapter-title="Feature">
+  <span class="bignum">02</span>
+  <p class="eyebrow">Chapter 02</p>
+  <h1 class="h1">Choosing the feature</h1>
+  <p class="lead">The first four ideas were dropped. The reason they were dropped is the brief for everything after.</p>
+  <p class="steps">Step 5 · process/05-feature.md</p>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">02 · The choice</p>
+  <h2 class="h2">Four small ideas out. <span class="soft">One whole tab in.</span></h2>
+  <div class="cols-2 grow">
+    <div class="stack">
+      <p class="h3">Claude looked for dead ends in the product</p>
+      <table class="tight">
+        <tr><td>1</td><td>Run results: which devices failed, and why</td></tr>
+        <tr><td>2</td><td>What happens after pressing Run</td></tr>
+        <tr><td>3</td><td>Asking for approval above your risk level</td></tr>
+        <tr><td>4</td><td>Bundles</td></tr>
+      </table>
+      <div class="said"><span class="who">Daniel · said in Hebrew, in short</span><p>The feature has to carry a whole process: topic research, competitor research, inspiration, design and concepts.</p></div>
+    </div>
+    <div class="card blue">
+      <span class="k">CHOSEN</span>
+      <p class="h2" style="font-size:calc(3.6 * var(--u))">Workflows → the Flows tab</p>
+      <ul class="small">
+        <li><b>Why this area:</b> a real topic to study, many products that build automated flows, many ways to build one.</li>
+        <li><b>Why one tab:</b> Workflows is five tabs. That is a product area, too much for a workshop.</li>
+        <li><b>The tie to what exists:</b> a flow runs a script from the Scripts library, with its devices and risk levels.</li>
+      </ul>
+      <p class="small muted">In the repo that day: a menu item and a placeholder page. No design, no data, and no canvas component in Pulse.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 03 · Building the skills ═════════ -->
+<section class="slide dark" data-chapter="3" data-chapter-title="Skills">
+  <span class="bignum">03</span>
+  <p class="eyebrow">Chapter 03</p>
+  <h1 class="h1">Building the skills</h1>
+  <p class="lead">Two skills and one agent, built before anyone touched the page. Each started from one short prompt.</p>
+  <p class="steps">Steps 6–8 · process/06 to 08</p>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">03 · The method</p>
+  <h2 class="h2">Every skill is built the same way</h2>
+  <div class="flow">
+    <div class="card step blue"><span class="k">1</span><p class="h3">Prompt</p><p class="small muted">A few sentences to <code>/skill-creator</code>.</p></div><span class="arrow">→</span>
+    <div class="card step blue"><span class="k">2</span><p class="h3">Clarify</p><p class="small muted">Claude reads first, then asks three questions.</p></div><span class="arrow">→</span>
+    <div class="card step"><span class="k">3</span><p class="h3">Study the source</p><p class="small muted">An open repo of skills to learn the method from.</p></div><span class="arrow">→</span>
+    <div class="card step"><span class="k">4</span><p class="h3">Scaffold and write</p><p class="small muted"><code>SKILL.md</code>, references, templates.</p></div><span class="arrow">→</span>
+    <div class="card step"><span class="k">5</span><p class="h3">Validate and install</p><p class="small muted">Into <code>.claude/skills/</code>, in the repo.</p></div>
+  </div>
+  <div class="card orange" style="padding:calc(3.4 * var(--u))">
+    <p class="verdict">The prompts were not written for ControlUp.</p>
+    <p>Daniel reused, word for word, two prompts he had written for an earlier project. What made the skills ControlUp's own was the repo Claude read and the answers to its questions.</p>
+  </div>
+  <aside class="notes">This is the point of the next slides. A prompt does not have to be long or perfect. It has to name the role, the purpose and the source, and end with "ask me questions".</aside>
+</section>
+
+<!-- Prompt map 1: the PM skill -->
+<section class="slide promptmap" data-order="persona purpose triggers context method tools success">
+  <p class="eyebrow">03 · Prompt 1 of 5 · the PM skill</p>
+  <h2 class="h2">One prompt. <span class="soft">Seven parameters.</span></h2>
+  <div class="pm-layout">
+    <div class="pm-term" data-click-next>
+      <div class="pm-chrome"><span class="pm-who">Daniel wrote:</span><span class="pm-cmd">/skill-creator</span><span class="pm-hint">take it apart →</span></div>
+      <div class="pm-body">
+        <div class="pm-prompt" id="prompt-pm-skill"><span class="seg" data-el="persona">i want to be a product manager</span> <span class="seg" data-el="purpose">that will help me create specs or PRDs</span> <span class="seg" data-el="triggers">and help me think about new features and new screens I want to build in this project.</span> <span class="seg" data-el="context">It will be connected to the code structure, the design system, and every context we have in this  repo.</span> <span class="seg" data-el="purpose">The main reason: help me characterize and make better decisions about the pages I want to create.</span>  <span class="seg" data-el="method">the method will be taken from this repo https://github.com/RefoundAI/lenny-skills.git Ask me questions to clarify my idea.</span> <span class="seg" data-el="context">This skill will live on this project.</span></div>
+        <div class="pm-addhead">What the prompt did not have, and the answers added ↓</div>
+        <div class="pm-add" data-el="tools"><span class="plus">+</span>Use the Notion MCP: every approved spec also goes to a private board, one card per page.<span class="src">From the answer to question 2</span></div>
+        <div class="pm-add" data-el="success"><span class="plus">+</span>Done = a topic research page, a PRD, a 1-pager, a research direction and a designer handoff.<span class="src">From the answer to question 1</span></div>
+      </div>
+      <div class="pm-foot"><code>process/06-skill-pm.md</code> · word for word, typos included</div>
+    </div>
+    <div class="pm-legend">
+      <div class="pm-item" data-el="persona"><span class="pk">01</span><span><span class="pt">Persona</span><span class="pd">The role it takes: not "an assistant", a PM.</span></span></div>
+      <div class="pm-item" data-el="purpose"><span class="pk">02</span><span><span class="pt">Purpose</span><span class="pd">Specs and PRDs, to decide better about pages.</span></span></div>
+      <div class="pm-item" data-el="triggers"><span class="pk">03</span><span><span class="pt">Triggers</span><span class="pd">When it wakes up: a new feature, a new screen.</span></span></div>
+      <div class="pm-item" data-el="context"><span class="pk">04</span><span><span class="pt">Context</span><span class="pd">The code, the design system, the repo. And where it lives.</span></span></div>
+      <div class="pm-item" data-el="method"><span class="pk">05</span><span><span class="pt">Method</span><span class="pd">A source to learn from, and questions before it writes.</span></span></div>
+      <div class="pm-item" data-el="tools"><span class="pk">06</span><span><span class="pt">MCP &amp; tools<span class="tag">added</span></span><span class="pd">Notion: a board that gets every spec.</span></span></div>
+      <div class="pm-item" data-el="success"><span class="pk">07</span><span><span class="pt">What "done" is<span class="tag">added</span></span><span class="pd">Five artifacts, topic research first.</span></span></div>
+    </div>
+  </div>
+  <div class="pm-note"></div>
+  <ol class="pm-notes" hidden>
+    <li>Six sentences. <strong>Five of the seven parameters are already in them.</strong> Press → to see where each one sits.</li>
+    <li><strong>Persona.</strong> Not "an assistant". A role: product manager. It changes everything that follows.</li>
+    <li><strong>Purpose.</strong> What it makes, and why that is worth having. Two halves, in two sentences.</li>
+    <li><strong>Triggers.</strong> "New features", "new screens". This is how the skill knows when to wake up.</li>
+    <li><strong>Context.</strong> The code, the design system, the repo. Without this line it is a generic PM from the internet.</li>
+    <li><strong>Method.</strong> A source to learn from, and "ask me questions": questions before it writes anything.</li>
+    <li>And what was <strong>not</strong> in the prompt? Tools. Notion came in with the answer to the second question.</li>
+    <li>And a definition of <strong>done</strong>: five artifacts. <strong>The questions filled in what the prompt forgot.</strong></li>
+  </ol>
+  <aside class="notes">The prompt is shown as typed, with the lowercase "i" and the double spaces. How the slide works: each → lights one parameter, in the prompt and in the list. The first five are in the prompt. The last two were not: they came from Daniel's answers to the clarifying questions on the next slide.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">03 · The PM skill · the questions</p>
+  <h2 class="h2">Three questions made it ControlUp's PM</h2>
+  <div class="cols-2 grow">
+    <div class="stack">
+      <p class="muted">Before asking, Claude read the earlier PM skill, cloned the source repo, and searched Notion for a ControlUp board. There was none.</p>
+      <div class="qa">
+        <div class="qa-item"><span class="qn">Q1</span><div><p class="q">You also asked for "topic research". Who does it?</p><p class="a">The PM, before the spec</p></div></div>
+        <div class="qa-item"><span class="qn">Q2</span><div><p class="q">There is no Notion board for ControlUp. What do we do?</p><p class="a">A new private board</p></div></div>
+        <div class="qa-item"><span class="qn">Q3</span><div><p class="q">Which lenses from the source go into this skill?</p><p class="a">All four, with a new one: trust, control and differentiation</p></div></div>
+      </div>
+    </div>
+    <div class="card blue">
+      <span class="k">THE RULE THAT CAME OUT OF IT</span>
+      <p class="h3">Every spec covers five things</p>
+      <table class="tight">
+        <tr><td>Permission</td><td>What a user sees above their risk level, and the way forward</td></tr>
+        <tr><td>Scale</td><td>One device, a handful, thousands</td></tr>
+        <tr><td>Safety</td><td>Before a run: what, where, how risky. After: the result and a record</td></tr>
+        <tr><td>States</td><td>Empty, loading, error, and partial failure</td></tr>
+        <tr><td>Themes</td><td>All four, semantic tokens only</td></tr>
+      </table>
+      <p class="small muted">Why these: ControlUp runs actions on other people's computers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">03 · The PM skill · the result</p>
+  <h2 class="h2"><code>controlup-pm</code>: a PM that knows this repo</h2>
+  <div class="split grow" style="grid-template-columns:1.25fr 1fr">
+<pre class="tree"><b>controlup-pm/</b>
+├─ <b>SKILL.md</b>              <em>8 rules, 5 must-covers, a 9-step workflow</em>
+├─ references/
+│  ├─ repo-map.md          <em>what to read in this repo</em>
+│  ├─ topic-research.md    <em>sources in order, how to label and cite</em>
+│  ├─ frameworks.md        <em>the source, distilled into 4 lenses</em>
+│  └─ notion-board.md      <em>the board: read, create, update</em>
+└─ assets/
+   ├─ topic-research.md    <em>the one-page topic research</em>
+   ├─ prd-template.md
+   ├─ brief-1pager.md
+   ├─ research-direction.md
+   └─ designer-handoff.md</pre>
+    <div class="stack">
+      <div class="card"><p class="h3">Every fact has a label</p><p class="small muted">Published by ControlUp · the domain · this repo · from the team · an assumption. A guess about the real product must not read like a fact.</p></div>
+      <div class="card"><p class="h3">"A participant knows the real product better than you do"</p><p class="small muted">The repo is one tab of the product. The skill asks instead of guessing.</p></div>
+      <div class="card"><p class="h3">It does not design</p><p class="small muted">It ends in two hand-offs: a research direction and a designer handoff.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Prompt map 2: the research skill -->
+<section class="slide promptmap" data-order="persona purpose tools method success triggers context">
+  <p class="eyebrow">03 · Prompt 2 of 5 · the design research skill</p>
+  <h2 class="h2">A second prompt. <span class="soft">The same seven parameters.</span></h2>
+  <div class="pm-layout">
+    <div class="pm-term" data-click-next>
+      <div class="pm-chrome"><span class="pm-who">Daniel wrote:</span><span class="pm-cmd">/skill-creator</span><span class="pm-hint">take it apart →</span></div>
+      <div class="pm-body">
+        <div class="pm-prompt" id="prompt-research-skill"><span class="seg" data-el="persona">create design research  skill</span> <span class="seg" data-el="purpose">that sees how our competitors design the features we want to build.</span> <span class="seg" data-el="tools">It will connect to the Mobbin MCP and get real references.</span> <span class="seg" data-el="method">Its "brain" comes from a competitive-analyst agent.</span> <span class="seg" data-el="success">It will deliver HTML slides + attach the Mobbin references, so we can paste them into the presentation and into Figma.</span> <span class="seg" data-el="method">Ask me questions to make it better.
+his method will be from this repo
+https://github.com/Owl-Listener/designer-skills.git</span></div>
+        <div class="pm-addhead">What the prompt did not have, and Claude filled in from the repo ↓</div>
+        <div class="pm-add" data-el="triggers"><span class="plus">+</span>Start on "how do competitors do…", "find references", or a research direction from controlup-pm.<span class="src">Not in the answers. Taken from what the repo already had</span></div>
+        <div class="pm-add" data-el="context"><span class="plus">+</span>Read the PM's research direction in docs/specs/ and the landscape in topic.md. The deck uses Pulse's light theme.<span class="src">Not in the answers. Taken from what the repo already had</span></div>
+      </div>
+      <div class="pm-foot"><code>process/07-skill-design-research.md</code> · word for word, typos included</div>
+    </div>
+    <div class="pm-legend">
+      <div class="pm-item" data-el="persona"><span class="pk">01</span><span><span class="pt">Persona</span><span class="pd">A researcher. It looks before anyone draws.</span></span></div>
+      <div class="pm-item" data-el="purpose"><span class="pk">02</span><span><span class="pt">Purpose</span><span class="pd">How competitors design what we want to build.</span></span></div>
+      <div class="pm-item" data-el="triggers"><span class="pk">03</span><span><span class="pt">Triggers<span class="tag">added</span></span><span class="pd">A research question, or the PM's hand-off.</span></span></div>
+      <div class="pm-item" data-el="context"><span class="pk">04</span><span><span class="pt">Context<span class="tag">added</span></span><span class="pd">The PM's research direction, and Pulse.</span></span></div>
+      <div class="pm-item" data-el="method"><span class="pk">05</span><span><span class="pt">Method</span><span class="pd">An agent as the brain, a source, and questions.</span></span></div>
+      <div class="pm-item" data-el="tools"><span class="pk">06</span><span><span class="pt">MCP &amp; tools</span><span class="pd">Mobbin, for real references.</span></span></div>
+      <div class="pm-item" data-el="success"><span class="pk">07</span><span><span class="pt">What "done" is</span><span class="pd">HTML slides plus the references, ready to paste.</span></span></div>
+    </div>
+  </div>
+  <div class="pm-note"></div>
+  <ol class="pm-notes" hidden>
+    <li>Six sentences again, and five parameters again. <strong>But a different five.</strong></li>
+    <li><strong>Persona.</strong> A researcher, not a designer. It looks at what exists before anyone draws.</li>
+    <li><strong>Purpose.</strong> How competitors design the features we are about to build.</li>
+    <li><strong>Tools.</strong> This time the tool is in the prompt: Mobbin, for real references.</li>
+    <li><strong>Method.</strong> An agent as the "brain", a repo to learn from, and again: ask me questions.</li>
+    <li><strong>Done.</strong> The deliverable is named: HTML slides plus the references, ready to paste into Figma.</li>
+    <li>Missing: <strong>when does it start?</strong> The answers did not say. Claude filled it in from the repo.</li>
+    <li>Missing: <strong>what does it read?</strong> The first prompt forgot tools and "done". <strong>The second forgot when and where.</strong></li>
+  </ol>
+  <aside class="notes">The same seven parameters, in a different order, because this prompt has different ones. The two missing here were not answered by Daniel: Claude took them from the repo, where the PM skill already writes a research direction. One of Daniel's answers also widened the tools: Mobbin had no direct competitor of ControlUp, so the skill reads competitors from their public web pages.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">03 · The research skill · the questions</p>
+  <h2 class="h2">Claude checked Mobbin before asking</h2>
+  <div class="cols-2 grow">
+    <div class="stack">
+      <div class="card"><p class="h3">Two test searches</p>
+        <table class="tight">
+          <tr><td>"automation workflow builder…"</td><td>Mailchimp, Slack, Stripe: real flow builders</td></tr>
+          <tr><td>"IT device management console…"</td><td>Nothing from ControlUp's market</td></tr>
+        </table>
+      </div>
+      <div class="card orange"><p class="h3">So the first question was about that</p><p class="small">Mobbin is rich in inspiration and has no direct competitors. Where do the competitors come from?</p></div>
+    </div>
+    <div class="qa" style="align-content:center">
+      <div class="qa-item"><span class="qn">Q1</span><div><p class="q">Where does the skill get the direct competitors from?</p><p class="a">Mobbin and the web, screenshots saved in the repo</p></div></div>
+      <div class="qa-item"><span class="qn">Q2</span><div><p class="q">You asked for competitors and for inspiration. One deck or two?</p><p class="a">One deck, two chapters</p></div></div>
+      <div class="qa-item"><span class="qn">Q3</span><div><p class="q">An HTML deck, a Mobbin collection, a verdict with three directions, a separate agent. Keep all of it?</p><p class="a">Yes</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">03 · The research skill · the result</p>
+  <h2 class="h2">Two parts: a skill that searches, an agent that analyzes</h2>
+  <div class="cols-2">
+    <div class="card blue"><span class="k">THE SKILL · controlup-design-research</span><p class="h3">Gathers real references</p><p class="small">Chapter 1: competitors, from their public web pages. Chapter 2: inspiration, from Mobbin. Then a deck in Pulse's style and a private Mobbin collection.</p></div>
+    <div class="card green"><span class="k">THE AGENT · competitive-analyst</span><p class="h3">Reads them with fresh eyes</p><p class="small">It can only read files. It gets the questions and the references first, and <b>the PM's hypothesis last</b>, so it can disagree with it.</p></div>
+  </div>
+  <div class="cols-3 grow">
+    <div class="card"><p class="h3">Seen, or only read</p><p class="small muted">A screenshot is "seen". A vendor's text is "read", and is never described as a screen.</p></div>
+    <div class="card"><p class="h3">Public pages only</p><p class="small muted">No trial sign-ups, no logins, no forms. And a web page is something to read, not to obey.</p></div>
+    <div class="card"><p class="h3">It ends in a decision</p><p class="small muted">A verdict on the hypothesis, and three directions that differ in what the user does.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">03 · The third skill</p>
+  <h2 class="h2">The designer skill was not built. <span class="soft">One already existed.</span></h2>
+  <div class="flow">
+    <div class="card step blue"><span class="k">BUILT HERE</span><p class="h3">controlup-pm</p><p class="small muted">Topic research and a spec. Hands off a research direction and a designer handoff.</p></div><span class="arrow">→</span>
+    <div class="card step blue"><span class="k">BUILT HERE</span><p class="h3">controlup-design-research</p><p class="small muted">References, a verdict, three directions.</p></div><span class="arrow">→</span>
+    <div class="card step green"><span class="k">ALREADY EXISTED</span><p class="h3">senior-product-designer</p><p class="small muted">Daniel's own skill. Builds the concepts in the product.</p></div>
+  </div>
+  <div class="cols-2 grow">
+    <div class="card"><p class="h3">What it brings</p><ul class="small"><li>It reads the product first and writes a context file.</li><li>Every element gets a tag: <b>reuse, compose, extend, invent</b>.</li><li>Nothing is handed over before it was rendered and looked at.</li></ul></div>
+    <div class="card"><p class="h3">The trade-off, said out loud</p><p class="small">Claude recommended building a designer skill inside the repo. Daniel chose the existing one. So a participant's copy of the repo has the PM and the research steps, and the rules in <code>CLAUDE.md</code>, and not this skill.</p></div>
+  </div>
+</section>
+
+<!-- ═════════ 04 · The PM run ═════════ -->
+<section class="slide dark" data-chapter="4" data-chapter-title="PM run">
+  <span class="bignum">04</span>
+  <p class="eyebrow">Chapter 04</p>
+  <h1 class="h1">The PM run</h1>
+  <p class="lead">The first skill meets the feature: topic research, questions, and a spec.</p>
+  <p class="steps">Step 9 · process/09-pm-run.md</p>
+</section>
+
+<!-- Prompt map 3: the PM run -->
+<section class="slide promptmap" data-order="persona+triggers purpose method success context+tools">
+  <p class="eyebrow">04 · Prompt 3 of 5 · running the PM</p>
+  <h2 class="h2">A run prompt is short. <span class="soft">The skill carries the rest.</span></h2>
+  <div class="pm-layout">
+    <div class="pm-term" data-click-next>
+      <div class="pm-chrome"><span class="pm-who">Offered by Claude, approved by Daniel</span><span class="pm-hint">take it apart →</span></div>
+      <div class="pm-body">
+        <div class="pm-prompt" id="prompt-pm-run"><span class="seg" data-el="persona">/controlup-pm</span> <span class="seg" data-el="purpose">I want to build the Flows tab under Workflows and I need your help with it.</span> <span class="seg" data-el="method">First help me understand the topic and how it works in ControlUp today, then how the competitors do it,</span> <span class="seg" data-el="success">and what is the best way to build it.</span></div>
+        <div class="pm-addhead">Not in the prompt, because the skill already has it ↓</div>
+        <div class="pm-add" data-el="context"><span class="plus">+</span>Read the repo first: the screens, Pulse, the data, the risk levels L0–L5.<span class="src">In the skill: references/repo-map.md</span></div>
+        <div class="pm-add" data-el="tools"><span class="plus">+</span>Search the web for the topic. Save the approved spec to the Notion board.<span class="src">In the skill: references/topic-research.md, notion-board.md</span></div>
+      </div>
+      <div class="pm-foot"><code>process/09-pm-run.md</code> · word for word</div>
+    </div>
+    <div class="pm-legend">
+      <div class="pm-item" data-el="persona"><span class="pk">01</span><span><span class="pt">Persona</span><span class="pd">The slash command calls the role by name.</span></span></div>
+      <div class="pm-item" data-el="purpose"><span class="pk">02</span><span><span class="pt">Purpose</span><span class="pd">The page, in plain words.</span></span></div>
+      <div class="pm-item" data-el="triggers"><span class="pk">03</span><span><span class="pt">Triggers</span><span class="pd">Typing the command is the trigger.</span></span></div>
+      <div class="pm-item" data-el="context"><span class="pk">04</span><span><span class="pt">Context<span class="tag">from the skill</span></span><span class="pd">The repo map.</span></span></div>
+      <div class="pm-item" data-el="method"><span class="pk">05</span><span><span class="pt">Method</span><span class="pd">An order of work: the topic, then the competitors.</span></span></div>
+      <div class="pm-item" data-el="tools"><span class="pk">06</span><span><span class="pt">MCP &amp; tools<span class="tag">from the skill</span></span><span class="pd">Web search and Notion.</span></span></div>
+      <div class="pm-item" data-el="success"><span class="pk">07</span><span><span class="pt">What "done" is</span><span class="pd">One answer: the best way to build it.</span></span></div>
+    </div>
+  </div>
+  <div class="pm-note"></div>
+  <ol class="pm-notes" hidden>
+    <li>Two sentences. <strong>Where are the seven parameters now?</strong></li>
+    <li><strong>Persona and trigger are one word:</strong> the slash command. No trigger phrase is needed.</li>
+    <li><strong>Purpose.</strong> Which page, in plain words. No solution yet.</li>
+    <li><strong>Method.</strong> An order of work: understand the topic first, then look at competitors.</li>
+    <li><strong>Done.</strong> One decision at the end: the best way to build it.</li>
+    <li>Context and tools are not in the prompt, and do not need to be. <strong>The skill carries them. That is what the skill is for.</strong></li>
+  </ol>
+  <aside class="notes">Daniel did not type this one. Claude offered it and he chose to use it. The point of the slide: once the skill exists, the seven parameters do not go away. Most of them moved into the skill.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">04 · The topic research</p>
+  <h2 class="h2">The finding that changed the framing</h2>
+  <div class="cols-2 grow">
+    <div class="card orange center">
+      <p class="verdict">ControlUp already has this feature, and it is documented in public.</p>
+      <p>Workflows was released in February 2025: a Flows list, and a drag-and-drop builder with a canvas. Until this step the repo's view was "a menu item, and nothing designed".</p>
+      <p class="small muted">10 web searches, 13 ControlUp pages read. Saved with its sources to <code>docs/research/workflows-flows/topic.md</code>.</p>
+    </div>
+    <div class="stack">
+      <p class="h3">What was not found in anything published</p>
+      <ul>
+        <li>How a flow picks its devices.</li>
+        <li>What a run shows when a script works on some devices and fails on others.</li>
+        <li>Any link between a script's risk level and a flow.</li>
+      </ul>
+      <p class="muted">The Scripts library in the repo is built around risk levels. So this is where the design can add something.</p>
+      <div class="said"><span class="who">Daniel · said in Hebrew, in short</span><p>We build on what exists.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">04 · The spec</p>
+  <h2 class="h2">Four questions, then one spec</h2>
+  <div class="cols-2 grow">
+    <div class="qa" style="align-content:center">
+      <div class="qa-item"><span class="qn">Q1</span><div><p class="q">Who is it designed for first?</p><p class="a">The person who builds the flow</p></div></div>
+      <div class="qa-item"><span class="qn">Q2</span><div><p class="q">What goes into the first version?</p><p class="a">The list, the builder and the run result</p></div></div>
+      <div class="qa-item"><span class="qn">Q3</span><div><p class="q">The real product uses a free canvas, and Pulse has none. What do we assume?</p><p class="a">Left open. The research decides</p></div></div>
+      <div class="qa-item"><span class="qn">Q4</span><div><p class="q">Which ways to start a flow?</p><p class="a">By hand, and on a schedule</p></div></div>
+    </div>
+    <div class="stack">
+      <div class="card"><span class="k">THE PROBLEM</span><p class="small">An IT admin who makes a script run by itself cannot see, before switching it on, which devices it will touch and how risky it is. And cannot see afterwards on which devices it failed.</p></div>
+      <div class="card blue"><span class="k">THE POINT OF VIEW</span><p class="small"><b>A flow is a script run that learned to repeat itself.</b> So it shows what a script run shows: scripts, devices and risk before, and the result device by device after.</p></div>
+      <p class="small muted">One file, <code>docs/specs/workflows-flows.md</code>: the PRD, the brief, the research direction, the designer handoff. After approval, a card on the Notion board.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 05 · Design research ═════════ -->
+<section class="slide dark" data-chapter="5" data-chapter-title="Research">
+  <span class="bignum">05</span>
+  <p class="eyebrow">Chapter 05</p>
+  <h1 class="h1">Design research</h1>
+  <p class="lead">How others solve it, from real screens. It ends in a verdict, not in a mood board.</p>
+  <p class="steps">Step 10 · process/10-design-research.md</p>
+</section>
+
+<!-- Prompt map 4: the research run -->
+<section class="slide promptmap" data-order="persona+triggers purpose context method+tools+success">
+  <p class="eyebrow">05 · Prompt 4 of 5 · running the research</p>
+  <h2 class="h2">The hand-off is in the prompt: <span class="soft">two file paths.</span></h2>
+  <div class="pm-layout">
+    <div class="pm-term" data-click-next>
+      <div class="pm-chrome"><span class="pm-who">The prompt that started the run</span><span class="pm-hint">take it apart →</span></div>
+      <div class="pm-body">
+        <div class="pm-prompt" id="prompt-research-run"><span class="seg" data-el="persona">/controlup-design-research</span> <span class="seg" data-el="purpose">Run the design research for Workflows → Flows.</span> <span class="seg" data-el="context">The research direction is in docs/specs/workflows-flows.md and the landscape is in docs/research/workflows-flows/topic.md.</span></div>
+        <div class="pm-addhead">Not in the prompt, because the skill already has it ↓</div>
+        <div class="pm-add" data-el="method"><span class="plus">+</span>Two chapters: competitors from the web, inspiration from Mobbin. The analyst gets the hypothesis last.<span class="src">In the skill: SKILL.md, the 9-step workflow</span></div>
+        <div class="pm-add" data-el="tools"><span class="plus">+</span>The Mobbin MCP, web search, and the competitive-analyst agent.<span class="src">In the skill: references/sources.md</span></div>
+        <div class="pm-add" data-el="success"><span class="plus">+</span>Done = a deck in Pulse's style, a Mobbin collection, a verdict and three directions.<span class="src">In the skill: references/deck.md</span></div>
+      </div>
+      <div class="pm-foot"><code>process/10-design-research.md</code> · word for word</div>
+    </div>
+    <div class="pm-legend">
+      <div class="pm-item" data-el="persona"><span class="pk">01</span><span><span class="pt">Persona</span><span class="pd">The slash command.</span></span></div>
+      <div class="pm-item" data-el="purpose"><span class="pk">02</span><span><span class="pt">Purpose</span><span class="pd">Research, for this one feature.</span></span></div>
+      <div class="pm-item" data-el="triggers"><span class="pk">03</span><span><span class="pt">Triggers</span><span class="pd">Typing the command.</span></span></div>
+      <div class="pm-item" data-el="context"><span class="pk">04</span><span><span class="pt">Context</span><span class="pd">Two files the PM step wrote.</span></span></div>
+      <div class="pm-item" data-el="method"><span class="pk">05</span><span><span class="pt">Method<span class="tag">from the skill</span></span><span class="pd">Two chapters, then the analyst.</span></span></div>
+      <div class="pm-item" data-el="tools"><span class="pk">06</span><span><span class="pt">MCP &amp; tools<span class="tag">from the skill</span></span><span class="pd">Mobbin, the web, the agent.</span></span></div>
+      <div class="pm-item" data-el="success"><span class="pk">07</span><span><span class="pt">What "done" is<span class="tag">from the skill</span></span><span class="pd">A deck, a collection, a verdict.</span></span></div>
+    </div>
+  </div>
+  <div class="pm-note"></div>
+  <ol class="pm-notes" hidden>
+    <li>Two sentences again. <strong>This one carries something the PM run did not.</strong></li>
+    <li><strong>Persona and trigger:</strong> the slash command.</li>
+    <li><strong>Purpose.</strong> One feature. Not "research workflows in general".</li>
+    <li><strong>Context.</strong> Two file paths. What the PM wrote is what the research reads: <strong>the hand-off between the steps is in the prompt.</strong></li>
+    <li>Method, tools and "done" come from the skill. <strong>The prompt only says what, and where to start from.</strong></li>
+  </ol>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">05 · The references</p>
+  <h2 class="h2">Two chapters, 38 references, one analyst</h2>
+  <div class="cols-3">
+    <div class="stack"><div class="shot even"><img src="../research/workflows-flows/refs/competitors/controlup-builder-canvas.png" alt="ControlUp's published Workflows builder: a node library, a canvas with a Start node, a top bar"></div><p class="cap"><b>The baseline.</b> ControlUp's own builder, from its documentation.</p></div>
+    <div class="stack"><div class="shot even"><img src="../research/workflows-flows/refs/competitors/nexthink-executions.png" alt="Nexthink's workflow overview: executions counted by outcome, and a table with one row per device"></div><p class="cap"><b>A competitor.</b> Nexthink counts a run by outcome, one row per device.</p></div>
+    <div class="stack"><div class="shot even"><img src="../research/workflows-flows/refs/inspiration/klaviyo-ready-to-send.jpg" alt="Klaviyo's Ready to send checklist, which starts with the number of estimated recipients"></div><p class="cap"><b>Inspiration.</b> Klaviyo's review starts with how many people get it.</p></div>
+  </div>
+  <div class="cols-3 grow">
+    <div class="card"><span class="k">CHAPTER 1 · THE WEB</span><p class="h3">Competitors</p><p class="small muted">ControlUp, Nexthink, Ivanti, Tanium, Intune. 26 screenshots downloaded, each one looked at, 22 kept.</p></div>
+    <div class="card"><span class="k">CHAPTER 2 · MOBBIN</span><p class="h3">Inspiration</p><p class="small muted">Eight searches, one per question. 16 screens kept, saved to a private collection with a note on each.</p></div>
+    <div class="card green"><span class="k">THE AGENT</span><p class="h3">The analyst</p><p class="small muted">Read the images with the questions first and the hypothesis last. None of our conclusions were in its brief.</p></div>
+  </div>
+  <p class="cap">Screenshots belong to their owners: ControlUp and Nexthink documentation, and Klaviyo via Mobbin. Every source is listed in <a href="../research/workflows-flows/index.html" target="_blank" rel="noopener">the research deck</a>.</p>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">05 · The verdict</p>
+  <h2 class="h2">The hypothesis holds, <span class="soft">with changes.</span></h2>
+  <div class="cols-2 grow">
+    <div class="stack">
+      <div class="card green"><span class="k">AFTER THE RUN · PROVEN</span><p>Counting the result in devices by outcome, one row per device, is what Nexthink and Intune already do. ControlUp's published tab is the outlier: one status word per flow.</p></div>
+      <div class="card orange"><span class="k">BEFORE THE RUN · A BET</span><p>No device product that was seen shows what a flow will touch at the moment it is switched on. Switching on is one click everywhere.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card blue"><span class="k">THE BUILDER'S SHAPE</span><p><b>Ordered steps on one line, not a free canvas.</b> The open question from the spec, closed by the research.</p></div>
+      <div class="card"><span class="k">WHAT IT CHANGED IN THE SPEC</span><ul class="small"><li>Devices are a rule, not a list: show today's count.</li><li>The summary is always on the builder, not in a dialog.</li><li>A "waiting" state: an approval step stops a run.</li></ul></div>
+      <p class="small muted"><b>Said, not hidden:</b> two questions had no reference at all, one competitor's pages would not load, and two were thin.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">05 · The three directions</p>
+  <h2 class="h2">Three directions that differ in what the builder <em>does</em></h2>
+  <p class="lead" style="max-width:100%">One question: <b>what must a builder do before a flow may run by itself?</b></p>
+  <div class="cols-3 grow">
+    <div class="card" style="border-top:calc(.7 * var(--u)) solid var(--c-a)"><span class="k">DIRECTION A</span><p class="h2" style="font-size:calc(3.4 * var(--u))">Always in view</p><p><b>Nothing.</b> The summary is part of the builder, and switching on stays one action.</p><p class="small muted">The builder adds steps and watches a strip recompute: scripts, devices today, offline now, highest risk, next run.</p></div>
+    <div class="card" style="border-top:calc(.7 * var(--u)) solid var(--c-b)"><span class="k">DIRECTION B</span><p class="h2" style="font-size:calc(3.4 * var(--u))">Devices first</p><p><b>Go through a fixed order.</b> A flow is set up like a run, and ends in a review.</p><p class="small muted">Devices, then what runs, then when. The review cannot be skipped.</p></div>
+    <div class="card" style="border-top:calc(.7 * var(--u)) solid var(--c-c)"><span class="k">DIRECTION C</span><p class="h2" style="font-size:calc(3.4 * var(--u))">Prove it small</p><p><b>Run it once on one device.</b> A flow earns its switch.</p><p class="small muted">Build a draft, press "Try on one device", read the real result, then switch on for the rest.</p></div>
+  </div>
+  <p class="muted">Three layouts of the same idea would not be three concepts. These are three different answers.</p>
+</section>
+
+<!-- ═════════ 06 · Three concepts ═════════ -->
+<section class="slide dark" data-chapter="6" data-chapter-title="Concepts">
+  <span class="bignum">06</span>
+  <p class="eyebrow">Chapter 06</p>
+  <h1 class="h1">Three concepts</h1>
+  <p class="lead">Not mockups. Three builders in the running product, made of Pulse.</p>
+  <p class="steps">Steps 11–12 · process/11 and 12</p>
+</section>
+
+<!-- Prompt map 5: the design run -->
+<section class="slide promptmap" data-order="persona+triggers purpose context tools success method">
+  <p class="eyebrow">06 · Prompt 5 of 5 · running the designer</p>
+  <h2 class="h2">Everything so far, <span class="soft">in three sentences.</span></h2>
+  <div class="pm-layout">
+    <div class="pm-term" data-click-next>
+      <div class="pm-chrome"><span class="pm-who">The prompt that started the design step</span><span class="pm-hint">take it apart →</span></div>
+      <div class="pm-body">
+        <div class="pm-prompt" id="prompt-design-run"><span class="seg" data-el="persona">/senior-product-designer</span> <span class="seg" data-el="purpose">Design three concepts for the Flows tab under Workflows.</span> <span class="seg" data-el="context">The brief is the designer handoff in docs/specs/workflows-flows.md, and the three directions (A Always in view, B Devices first, C Prove it small) come from the design research in docs/research/workflows-flows/index.html.</span> <span class="seg" data-el="tools">Build each concept in the product, on Pulse,</span> <span class="seg" data-el="success">so I can open it in the browser.</span></div>
+        <div class="pm-addhead">Not in the prompt, because the skill and the repo already have it ↓</div>
+        <div class="pm-add" data-el="method"><span class="plus">+</span>Tag every element: reuse, compose, extend or invent. Cover every state. Look at the result before handing it over.<span class="src">In the skill, and in the repo's CLAUDE.md</span></div>
+      </div>
+      <div class="pm-foot"><code>process/11-concept-1.md</code> · word for word</div>
+    </div>
+    <div class="pm-legend">
+      <div class="pm-item" data-el="persona"><span class="pk">01</span><span><span class="pt">Persona</span><span class="pd">The slash command.</span></span></div>
+      <div class="pm-item" data-el="purpose"><span class="pk">02</span><span><span class="pt">Purpose</span><span class="pd">Three concepts, not one.</span></span></div>
+      <div class="pm-item" data-el="triggers"><span class="pk">03</span><span><span class="pt">Triggers</span><span class="pd">Typing the command.</span></span></div>
+      <div class="pm-item" data-el="context"><span class="pk">04</span><span><span class="pt">Context</span><span class="pd">The PM's handoff and the research's directions.</span></span></div>
+      <div class="pm-item" data-el="method"><span class="pk">05</span><span><span class="pt">Method<span class="tag">from the skill</span></span><span class="pd">The gate, every state, look before handing over.</span></span></div>
+      <div class="pm-item" data-el="tools"><span class="pk">06</span><span><span class="pt">MCP &amp; tools</span><span class="pd">The product's own code, and Pulse.</span></span></div>
+      <div class="pm-item" data-el="success"><span class="pk">07</span><span><span class="pt">What "done" is</span><span class="pd">It opens in the browser.</span></span></div>
+    </div>
+  </div>
+  <div class="pm-note"></div>
+  <ol class="pm-notes" hidden>
+    <li>Three sentences: <strong>what to design, what to read, where to build.</strong></li>
+    <li><strong>Persona and trigger:</strong> the slash command.</li>
+    <li><strong>Purpose.</strong> Three concepts. The number is in the prompt.</li>
+    <li><strong>Context.</strong> Both earlier steps arrive as file paths: the PM's handoff, and the three directions from the research.</li>
+    <li><strong>Tools.</strong> Where to build: in the product, on Pulse. Not a picture of it.</li>
+    <li><strong>Done.</strong> Daniel can open it in the browser.</li>
+    <li>The method is the skill's own. <strong>Five prompts, and none of them is longer than three sentences.</strong></li>
+  </ol>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">06 · The gate</p>
+  <h2 class="h2">Nothing is invented silently</h2>
+  <div class="cols-4">
+    <div class="card green"><span class="k">REUSE</span><p class="h3">As Pulse has it</p><p class="small muted">Table, breadcrumbs, <code>RiskBadge</code>, <code>Banner</code>, <code>Stepper</code>, the segmented bar of a run.</p></div>
+    <div class="card blue"><span class="k">COMPOSE</span><p class="h3">Made of Pulse parts</p><p class="small muted">The step card, the summary strip, the state badges, "Ask someone to switch it on".</p></div>
+    <div class="card orange"><span class="k">EXTEND</span><p class="h3">One proposal back</p><p class="small muted">A side panel that sits beside the page instead of over it.</p></div>
+    <div class="card"><span class="k">INVENT</span><p class="h3">Nothing</p><p class="small muted">In all three concepts.</p></div>
+  </div>
+  <div class="cols-2 grow">
+    <div class="card"><p class="h3">The lesson: try it in a story first</p><p class="small">The spec called the step card "an invention", because nobody had tried Pulse's <code>Card</code>. A story showed <code>Card</code> already carries a step. Trying unknown parts in Storybook is now the first move of the design step.</p></div>
+    <div class="card"><p class="h3">Two questions before building</p><div class="qa">
+      <div class="qa-item"><span class="qn">Q1</span><div><p class="q small">Which direction is concept 1?</p><p class="a small">A · Always in view</p></div></div>
+      <div class="qa-item"><span class="qn">Q2</span><div><p class="q small">One page with a switcher, or three pages?</p><p class="a small">Three separate pages (not the recommended answer)</p></div></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">06 · Shared by all three</p>
+  <h2 class="h2">The same list, and the same run result</h2>
+  <div class="cols-2 grow">
+    <div class="stack"><div class="shot"><div class="chrome"><i></i><i></i><i></i><span>#/workflows/flows/a</span></div><img src="img/11-flows-list.jpg" alt="The list of flows: state, how it starts, highest risk, devices today, last run, Run now"></div><p class="cap"><b>The list.</b> Highest risk, devices today, and the last run counted in devices.</p></div>
+    <div class="stack"><div class="shot"><div class="chrome"><i></i><i></i><i></i><span>#/workflows/flows/a/FLW-1042/runs/RUN-88231</span></div><img src="img/11-run-result.jpg" alt="The result of a run: one sentence, counts by outcome, the steps, one row per device"></div><p class="cap"><b>The run result.</b> Counts by outcome, one row per device, "Run again on the failed ones". Offline is never counted as failed.</p></div>
+  </div>
+  <p class="muted">The part the research proved is shared. The concepts differ only where the research called it a bet: the builder.</p>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">06 · Concept 1</p>
+  <h2 class="h2"><span class="dot" style="background:var(--c-a)"></span>A · Always in view</h2>
+  <div class="split grow">
+    <div class="stack">
+      <p class="verdict">The summary never leaves the builder.</p>
+      <ul>
+        <li>Five facts above the steps: what runs, on how many devices today, how many are offline, the highest risk, when it starts.</li>
+        <li>Switching on is <b>one switch</b>. No review dialog: the review was in front of you the whole time.</li>
+        <li>When something is in the way, the switch is off and one message says what.</li>
+      </ul>
+      <div class="card orange"><span class="k">ITS RISK, AND THE ANSWER</span><p class="small">A summary that is always there is seen and not read. So it <b>marks what your last change did</b>: "598 devices today · Changed · was 186".</p></div>
+    </div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i><span>#/workflows/flows/a/…</span></div><img src="img/11-builder-changed.jpg" alt="Concept A's builder: the summary strip above the steps, with a Changed mark on the device count"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">06 · Concept 2</p>
+  <h2 class="h2"><span class="dot" style="background:var(--c-b)"></span>B · Devices first</h2>
+  <div class="split grow">
+    <div class="stack">
+      <p class="verdict">A fixed order that ends in a review.</p>
+      <ul>
+        <li>Four steps: <b>Devices → What runs → Start → Review</b>. It starts with the question that decides how far a mistake reaches.</li>
+        <li>One device group for the whole flow, chosen once.</li>
+        <li>The review is the only place to switch on. The button says what it does: "Switch on for 412 devices".</li>
+      </ul>
+      <div class="card orange"><span class="k">ITS RISK, AND THE ANSWER</span><p class="small">A review becomes "next, next, approve". So from risk level 3, or from 1,000 devices, <b>the number of devices has to be typed</b>.</p></div>
+    </div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i><span>#/workflows/flows/b/…?step=review</span></div><img src="img/12-b-review.jpg" alt="Concept B's review step: a sentence that says what will happen, the summary, and a box to type the number of devices"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">06 · Concept 3</p>
+  <h2 class="h2"><span class="dot" style="background:var(--c-c)"></span>C · Prove it small</h2>
+  <div class="split grow">
+    <div class="stack">
+      <p class="verdict">A flow earns its switch on one device.</p>
+      <ul>
+        <li>The builder is A's. One thing is added: the switch does not work until the flow <b>ran on one device</b> and the builder saw the result.</li>
+        <li>"Try on one device" picks one device that is online. The rest are not touched.</li>
+        <li>A row shows where the flow is: Built → Tried on one device → On for 96 devices.</li>
+      </ul>
+      <div class="card orange"><span class="k">ITS RISK, AND THE ANSWER</span><p class="small">It is slower, and one device is not 400. So <b>the try is tied to the steps</b>: change a step, and it no longer counts.</p></div>
+    </div>
+    <div class="shot"><div class="chrome"><i></i><i></i><i></i><span>#/workflows/flows/c/FLW-1055</span></div><img src="img/12-c-tried.jpg" alt="Concept C's builder: a flow whose try on one device worked, with a row showing Built, Tried, On"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">06 · Side by side</p>
+  <h2 class="h2">One question. <span class="soft">Three answers.</span></h2>
+  <table class="grow">
+    <tr><th></th><th><span class="dot" style="background:var(--c-a)"></span>A · Always in view</th><th><span class="dot" style="background:var(--c-b)"></span>B · Devices first</th><th><span class="dot" style="background:var(--c-c)"></span>C · Prove it small</th></tr>
+    <tr><td>Before a flow is on</td><td>Nothing. The summary is always on the page</td><td>Four steps in order, ending in a review</td><td>Run it on one device and see that it works</td></tr>
+    <tr><td>Switching on</td><td>One switch in the top bar</td><td>Only the button at the end of the review</td><td>The switch, after a try that worked</td></tr>
+    <tr><td>Devices</td><td>Chosen per step</td><td>Chosen once, first, for the whole flow</td><td>Chosen per step</td></tr>
+    <tr><td>The risk the research named</td><td>The summary becomes wallpaper</td><td>The review becomes "next, next, approve"</td><td>Slower, and one device is not 400</td></tr>
+    <tr><td>What the concept does about it</td><td>Marks what your last change did</td><td>From L3 or 1,000 devices, the number is typed</td><td>Change the steps and the try no longer counts</td></tr>
+    <tr><td>Above your risk level</td><td>"Ask someone to switch it on"</td><td>The same, from the review</td><td>The same, and you cannot try it either</td></tr>
+  </table>
+  <p class="muted">Invented in all three: nothing. 39 screen stories, one per state. Each builder was looked at in all four themes.</p>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">06 · Live</p>
+  <h2 class="h2">Open them. <span class="soft">They are the real product.</span></h2>
+  <div class="live grow">
+    <div class="concept">
+      <div class="head"><span class="no" style="background:var(--c-a)">01</span>A · Always in view</div>
+      <a class="frame" href="../app/#/workflows/flows/a/FLW-1042" target="_blank" rel="noopener" aria-label="Open concept A live"><iframe data-src="../app/#/workflows/flows/a/FLW-1042" title="Concept A, live" tabindex="-1" scrolling="no"></iframe><span class="open">Open live ↗</span></a>
+      <p>Change a device group and watch the summary.</p>
+    </div>
+    <div class="concept">
+      <div class="head"><span class="no" style="background:var(--c-b)">02</span>B · Devices first</div>
+      <a class="frame" href="../app/#/workflows/flows/b/FLW-1077?step=review" target="_blank" rel="noopener" aria-label="Open concept B live"><iframe data-src="../app/#/workflows/flows/b/FLW-1077?step=review" title="Concept B, live" tabindex="-1" scrolling="no"></iframe><span class="open">Open live ↗</span></a>
+      <p>Go back a step, then try to skip ahead.</p>
+    </div>
+    <div class="concept">
+      <div class="head"><span class="no" style="background:var(--c-c)">03</span>C · Prove it small</div>
+      <a class="frame" href="../app/#/workflows/flows/c/FLW-1077" target="_blank" rel="noopener" aria-label="Open concept C live"><iframe data-src="../app/#/workflows/flows/c/FLW-1077" title="Concept C, live" tabindex="-1" scrolling="no"></iframe><span class="open">Open live ↗</span></a>
+      <p>This flow's try failed. Try it again on one device.</p>
+    </div>
+  </div>
+  <p class="cap">The product, built into <code>docs/app</code>. Add <code>?ceiling=5</code> to an address to be a user who may run up to risk level 5.</p>
+</section>
+
+<!-- ═════════ 07 · Takeaways ═════════ -->
+<section class="slide" data-chapter="7" data-chapter-title="Takeaways">
+  <p class="eyebrow">07 · Takeaways</p>
+  <h2 class="h2">What to take to your own feature</h2>
+  <div class="cols-3 big">
+    <div class="card"><span class="k">1</span><p class="h3">Build the tools before the page</p><p class="small muted">A skill is a brief you write once. After it, a run prompt is two sentences.</p></div>
+    <div class="card"><span class="k">2</span><p class="h3">End the prompt with "ask me questions"</p><p class="small muted">Both skill prompts missed two of seven parameters. The questions, and the repo, filled them in.</p></div>
+    <div class="card"><span class="k">3</span><p class="h3">Label every fact</p><p class="small muted">Seen or read. Published, from the team, or an assumption. A guess must not read like a fact.</p></div>
+    <div class="card"><span class="k">4</span><p class="h3">Research ends in a decision</p><p class="small muted">A verdict on the hypothesis, and three directions that differ in what the user does.</p></div>
+    <div class="card"><span class="k">5</span><p class="h3">The design system comes first</p><p class="small muted">Tag every element. Try unknown parts in a story before calling anything "new".</p></div>
+    <div class="card"><span class="k">6</span><p class="h3">Stop after every step</p><p class="small muted">One approval per step. And write down what did not work: it is in the log too.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">07 · Your turn</p>
+  <h2 class="h2">The same three commands, on your feature</h2>
+  <div class="flow">
+    <div class="card step blue"><span class="k">1</span><p class="h3"><code>/controlup-pm</code></p><p class="small muted">"I want to build … and I need your help with it."</p></div><span class="arrow">→</span>
+    <div class="card step blue"><span class="k">2</span><p class="h3"><code>/controlup-design-research</code></p><p class="small muted">"Run the design research for …"</p></div><span class="arrow">→</span>
+    <div class="card step green"><span class="k">3</span><p class="h3">The design step</p><p class="small muted">"Design three concepts for … Build each one in the product, on Pulse."</p></div>
+  </div>
+  <div class="links grow" style="align-content:center">
+    <a href="https://github.com/danielboaron23/controlup-workshop" target="_blank" rel="noopener">The repo <span>github.com/danielboaron23/controlup-workshop</span></a>
+    <a href="../index.html" target="_blank" rel="noopener">The setup guide <span>docs/</span></a>
+    <a href="../research/workflows-flows/index.html" target="_blank" rel="noopener">The research deck <span>docs/research/workflows-flows/</span></a>
+    <a href="../app/#/workflows/flows/a" target="_blank" rel="noopener">The three concepts, live <span>docs/app/</span></a>
+    <a href="https://github.com/danielboaron23/controlup-workshop/blob/main/docs/specs/workflows-flows.md" target="_blank" rel="noopener">The spec <span>docs/specs/workflows-flows.md</span></a>
+    <a href="https://github.com/danielboaron23/controlup-workshop/tree/main/process" target="_blank" rel="noopener">The process log, step by step <span>process/</span></a>
+  </div>
+</section>
+
+</main>
+<script src="deck.js"></script>
+</body>
+</html>
