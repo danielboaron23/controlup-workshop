@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Feature}} — Design research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Pulse tokens, light theme. Copied from packages/ui-kit/dist/tokens.css, because
+     this deck is served from docs/ and cannot load the product's stylesheet.
+     The names are Pulse's own. If the tokens change, update this block. */
+  :root {
+    --color-fill-surface-primary: #ffffff;
+    --color-fill-surface-secondary: #f9f9f9;
+    --color-fill-surface-inverse-primary: #212121;
+    --color-fill-neutral-secondary: #ecedf3;
+    --color-fill-standard-secondary: #ebf7ff;
+    --color-fill-success-secondary: #eef8f2;
+    --color-fill-warning-secondary: #fefaee;
+    --color-text-standard-primary: #212121;
+    --color-text-standard-secondary: #525252;
+    --color-text-standard-inverse: #ffffff;
+    --color-text-neutral: #626b8d;
+    --color-text-link: #245c8e;
+    --color-text-success: #126b3c;
+    --color-text-warning: #664a01;
+    --color-border-surface-primary: #dadada;
+    --color-border-surface-secondary: #ececec;
+    --color-border-standard-primary: #4a9eee;
+    --border-radius-200: 6px;
+    --border-radius-300: 8px;
+    --border-radius-400: 10px;
+    --border-radius-full: 9999px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--color-fill-surface-secondary); color: var(--color-text-standard-primary);
+    font-family: 'Wix Madefor Text', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .deck { height: 100%; display: grid; place-items: center; }
+  .slide { display: none; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9;
+    background: var(--color-fill-surface-primary); padding: 4.5% 5.5%; flex-direction: column; gap: 2.2vh;
+    border: 1px solid var(--color-border-surface-secondary); overflow: hidden; position: relative; }
+  .slide.active { display: flex; }
+  .slide.chapter { background: var(--color-fill-surface-inverse-primary); color: var(--color-text-standard-inverse); justify-content: center; }
+  .slide.chapter h1, .slide.chapter .eyebrow { color: var(--color-text-standard-inverse); }
+  .slide.chapter p { font-size: 2.6vh; max-width: 70%; opacity: .8; }
+  .eyebrow { font-size: 1.6vh; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--color-text-neutral); }
+  h1 { font-size: 6vh; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; }
+  h2 { font-size: 4.2vh; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+  h3 { font-size: 2.4vh; font-weight: 600; }
+  p, li, td, th { font-size: 2.1vh; line-height: 1.5; }
+  .muted { color: var(--color-text-standard-secondary); }
+  ul { padding-left: 1.2em; display: grid; gap: .8vh; }
+  a { color: var(--color-text-link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .grow { flex: 1; min-height: 0; }
+  .row { display: flex; gap: 2vw; min-height: 0; }
+  .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6vw; min-height: 0; }
+  .cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2vw; min-height: 0; }
+  .card { background: var(--color-fill-surface-secondary); border: 1px solid var(--color-border-surface-secondary);
+    border-radius: var(--border-radius-400); padding: 2.2vh 1.4vw; display: flex; flex-direction: column; gap: 1vh; min-height: 0; }
+  .pill { display: inline-block; align-self: flex-start; padding: .4vh .8vw; border-radius: var(--border-radius-full);
+    font-size: 1.5vh; font-weight: 500; background: var(--color-fill-neutral-secondary); color: var(--color-text-standard-primary); }
+  .pill.direct { background: var(--color-fill-standard-secondary); color: var(--color-text-link); }
+  .pill.good { background: var(--color-fill-success-secondary); color: var(--color-text-success); }
+  .pill.warn { background: var(--color-fill-warning-secondary); color: var(--color-text-warning); }
+
+  /* A reference: image + product name + link to the source */
+  .ref { display: flex; flex-direction: column; gap: .8vh; min-height: 0; }
+  .ref img { width: 100%; flex: 1; min-height: 0; object-fit: contain; object-position: top;
+    background: var(--color-fill-neutral-secondary); border: 1px solid var(--color-border-surface-primary);
+    border-radius: var(--border-radius-300); }
+  .ref .cap { display: flex; justify-content: space-between; align-items: center; gap: 1vw; font-size: 1.6vh; }
+  .ref .cap b { font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 600; color: var(--color-text-standard-secondary); font-size: 1.7vh;
+    border-bottom: 1px solid var(--color-border-surface-primary); padding: 1vh .6vw; }
+  td { border-bottom: 1px solid var(--color-border-surface-secondary); padding: 1vh .6vw; font-size: 1.8vh; vertical-align: top; }
+
+  .verdict { font-size: 3.4vh; font-weight: 600; }
+  .verdict .tag { font-size: 1.8vh; vertical-align: middle; margin-left: .6vw; }
+  .credit { font-size: 1.5vh; }
+
+  .footer { position: absolute; left: 5.5%; right: 5.5%; bottom: 2.6%; display: flex;
+    justify-content: space-between; font-size: 1.4vh; color: var(--color-text-standard-secondary); }
+  aside.notes { display: none; }
+  body.show-notes aside.notes { display: block; position: fixed; left: 0; right: 0; bottom: 0;
+    max-height: 30vh; overflow: auto; background: var(--color-fill-surface-inverse-primary);
+    color: var(--color-text-standard-inverse); padding: 2vh 3vw; font-size: 1.8vh; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- 1. Title -->
+  <section class="slide">
+    <span class="eyebrow">ControlUp · Design research</span>
+    <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:2vh">
+      <h1>{{Feature}}</h1>
+      <p class="muted" style="font-size:2.6vh;max-width:70%">{{The research question in one sentence}}</p>
+    </div>
+    <p class="muted">{{YYYY-MM-DD}} · References: public product pages and Mobbin</p>
+    <aside class="notes">{{Speaker notes}}</aside>
+  </section>
+
+  <!-- 2. What we set out to learn -->
+  <section class="slide">
+    <span class="eyebrow">The questions</span>
+    <h2>{{Headline: what we needed to find out}}</h2>
+    <ul>
+      <li>{{Research question 1}}</li>
+      <li>{{Research question 2}}</li>
+      <li>{{Research question 3}}</li>
+    </ul>
+  </section>
+
+  <!-- 3. Who we looked at -->
+  <section class="slide">
+    <span class="eyebrow">Who we looked at</span>
+    <h2>{{Headline}}</h2>
+    <div class="cols-3 grow">
+      <div class="card"><span class="pill direct">Direct</span><p>{{Products}}</p><p class="muted">Same job, same market. From their public pages</p><p class="muted">Nothing public: {{products, or "none"}}</p></div>
+      <div class="card"><span class="pill">Nearby</span><p>{{Apps}}</p><p class="muted">Same job, another market. From Mobbin</p></div>
+      <div class="card"><span class="pill good">Best-in-class</span><p>{{Apps}}</p><p class="muted">One moment done very well. From Mobbin</p></div>
+    </div>
+  </section>
+
+  <!-- Chapter 1 divider -->
+  <section class="slide chapter">
+    <span class="eyebrow">Chapter 1 · Competitors</span>
+    <h1>How the market does it</h1>
+    <p>{{One line: what the direct competitors have in common}}</p>
+  </section>
+
+  <!-- Comparison matrix -->
+  <section class="slide">
+    <span class="eyebrow">Competitors · Comparison</span>
+    <h2>{{Headline: the main difference between them}}</h2>
+    <table>
+      <tr><th>Product</th><th>{{Task 1}}</th><th>{{Task 2}}</th><th>{{Task 3}}</th><th>Unique</th></tr>
+      <tr><td><b>{{Product}}</b></td><td>{{…}}</td><td>{{…}}</td><td>{{… or "not seen"}}</td><td>{{…}}</td></tr>
+    </table>
+  </section>
+
+  <!-- A competitor finding (duplicate per finding) -->
+  <section class="slide">
+    <span class="eyebrow">Competitors · {{Product}}</span>
+    <h2>{{Headline: the finding}}</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:1.4">
+        <img src="refs/competitors/{{file}}.jpg" alt="{{Product}} — {{what it shows}}">
+        <div class="cap"><b>{{Product}}</b><a href="{{page address}}" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>{{…}}</li><li>{{…}}</li></ul>
+        <h3>Permission, scale, safety, failure</h3>
+        <p>{{What it does about each, or "not shown"}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conventions and table stakes -->
+  <section class="slide">
+    <span class="eyebrow">Competitors · What an IT team already expects</span>
+    <h2>{{Headline}}</h2>
+    <div class="cols-2 grow">
+      <div class="card"><h3>Table stakes</h3><ul><li>{{…}}</li></ul></div>
+      <div class="card"><h3>Differentiators</h3><ul><li>{{…}}</li></ul></div>
+    </div>
+  </section>
+
+  <!-- Chapter 2 divider -->
+  <section class="slide chapter">
+    <span class="eyebrow">Chapter 2 · Inspiration</span>
+    <h1>Who does it best</h1>
+    <p>{{One line: what products outside this market do that the competitors do not}}</p>
+  </section>
+
+  <!-- A pattern (duplicate per pattern) -->
+  <section class="slide">
+    <span class="eyebrow">Inspiration · Pattern · {{Pattern name}}</span>
+    <h2>{{Headline: the finding}}</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:1">
+        <img src="refs/inspiration/{{file}}.jpg" alt="{{App}} — {{what it shows}}">
+        <div class="cap"><b>{{App}}</b><a href="{{mobbin_url}}" target="_blank" rel="noopener">Mobbin ↗</a></div>
+      </div>
+      <div class="ref" style="flex:1">
+        <img src="refs/inspiration/{{file}}.jpg" alt="{{App}} — {{what it shows}}">
+        <div class="cap"><b>{{App}}</b><a href="{{mobbin_url}}" target="_blank" rel="noopener">Mobbin ↗</a></div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>{{…}}</li><li>{{…}}</li></ul>
+        <h3>Fit with Pulse</h3>
+        <p>{{Reuse as-is / extend / not in Pulse — and which component}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fit with Pulse -->
+  <section class="slide">
+    <span class="eyebrow">Fit with Pulse</span>
+    <h2>{{Headline: what we can build from Pulse today, and what we cannot}}</h2>
+    <table>
+      <tr><th>Pattern</th><th>Fit</th><th>Pulse components</th><th>What would have to be built</th></tr>
+      <tr><td><b>{{Pattern}}</b></td><td><span class="pill good">Reuse</span></td><td>{{…}}</td><td>{{—}}</td></tr>
+      <tr><td><b>{{Pattern}}</b></td><td><span class="pill">Extend</span></td><td>{{…}}</td><td>{{…}}</td></tr>
+      <tr><td><b>{{Pattern}}</b></td><td><span class="pill warn">Not in Pulse</span></td><td>{{—}}</td><td>{{…}}</td></tr>
+    </table>
+  </section>
+
+  <!-- Opportunity map -->
+  <section class="slide">
+    <span class="eyebrow">Opportunities</span>
+    <h2>{{Headline: where we can win}}</h2>
+    <div class="cols-2 grow">
+      <div class="card"><h3>Quick wins</h3><ul><li>{{…}}</li></ul></div>
+      <div class="card"><h3>Strategic bets</h3><ul><li>{{…}}</li></ul></div>
+    </div>
+  </section>
+
+  <!-- Verdict -->
+  <section class="slide">
+    <span class="eyebrow">Verdict on the PM's hypothesis</span>
+    <p class="muted" style="font-size:2.4vh">“{{The hypothesis}}”</p>
+    <p class="verdict">{{Holds / Holds with changes / Should change}}<span class="pill tag">{{one-word tag}}</span></p>
+    <ul><li>{{Deciding evidence 1, with reference}}</li><li>{{Deciding evidence 2}}</li></ul>
+  </section>
+
+  <!-- Three directions -->
+  <section class="slide">
+    <span class="eyebrow">Three directions · they differ in {{the dimension}}</span>
+    <h2>{{Headline}}</h2>
+    <div class="cols-3 grow">
+      <div class="card"><h3>A · {{Name}}</h3><p>{{The idea in one line}}</p><p class="muted">The user {{does what}}</p><p class="muted">Inspired by {{products}}</p><p><b>Beyond Pulse:</b> {{nothing / what}}</p><p><b>Risk:</b> {{…}}</p></div>
+      <div class="card"><h3>B · {{Name}}</h3><p>{{…}}</p><p class="muted">{{…}}</p><p class="muted">{{…}}</p><p><b>Beyond Pulse:</b> {{…}}</p><p><b>Risk:</b> {{…}}</p></div>
+      <div class="card"><h3>C · {{Name}}</h3><p>{{…}}</p><p class="muted">{{…}}</p><p class="muted">{{…}}</p><p><b>Beyond Pulse:</b> {{…}}</p><p><b>Risk:</b> {{…}}</p></div>
+    </div>
+  </section>
+
+  <!-- Gaps -->
+  <section class="slide">
+    <span class="eyebrow">Gaps</span>
+    <h2>{{Headline: what we still do not know}}</h2>
+    <div class="cols-2 grow">
+      <div class="card"><h3>The references could not answer</h3><ul><li>{{…}}</li></ul></div>
+      <div class="card"><h3>Questions for the ControlUp team</h3><ul><li>{{…}}</li></ul></div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section class="slide">
+    <span class="eyebrow">Sources</span>
+    <h2>All references</h2>
+    <div class="cols-2 grow">
+      <div><h3>Competitors</h3><ul><li><a href="{{page address}}" target="_blank" rel="noopener">{{Product — what}}</a> <span class="muted">read {{date}}</span></li></ul></div>
+      <div><h3>Inspiration</h3><ul><li><a href="{{mobbin_url}}" target="_blank" rel="noopener">{{App — what}}</a></li></ul></div>
+    </div>
+    <p>Mobbin collection: <a href="{{collection_url}}" target="_blank" rel="noopener">{{Collection name}}</a>
+      <span class="muted">(private to the Mobbin team)</span></p>
+    <p class="muted credit">Screenshots belong to their owners. They are shown here for research and commentary.</p>
+  </section>
+
+</main>
+<div class="footer"><span>{{Feature}} · Design research</span><span id="count"></span></div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = Math.max(0, Math.min(slides.length - 1, parseInt(location.hash.slice(1) || '1', 10) - 1));
+  const count = document.getElementById('count');
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'n') document.body.classList.toggle('show-notes');
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('a')) show(i + (e.clientX > innerWidth / 2 ? 1 : -1)); });
+  show(i);
+</script>
+</body>
+</html>
