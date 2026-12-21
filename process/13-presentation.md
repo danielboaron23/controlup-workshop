@@ -1,6 +1,6 @@
 # Step 13: The presentation
 
-Date: 2026-12-21 · Status: ✅ done, approved by Daniel. Not committed, not published
+Date: 2026-12-21 · Status: ✅ done, approved by Daniel, and published
 
 ## 1. The prompts
 
@@ -129,6 +129,15 @@ changed the plan from a hub with several parts to one deck.
 
 (Approve.) No changes were asked for.
 
+**Publishing:** Claude asked whether to commit steps 5 to 13 and push them, and said what
+that makes public. Daniel:
+
+```
+כן, לפרסם
+```
+
+(Yes, publish.)
+
 ## 7. Evidence
 
 - **The prompts:** a script took each of the five prompts out of the deck and compared it
@@ -151,7 +160,28 @@ changed the plan from a hub with several parts to one deck.
 - `pnpm check` passes.
 - A search of the deck for the earlier client's name finds nothing.
 
-## 8. What did not work
+## 8. Published
+
+Steps 5 to 13 went to `main` as four commits, one per stage of the process, and GitHub
+Pages built them:
+
+| What | Where |
+|---|---|
+| The presentation | https://danielboaron23.github.io/controlup-workshop/presentation/ |
+| The three concepts, live | https://danielboaron23.github.io/controlup-workshop/app/#/workflows/flows/a |
+| The research deck | https://danielboaron23.github.io/controlup-workshop/research/workflows-flows/ |
+| The setup guide (as before) | https://danielboaron23.github.io/controlup-workshop/ |
+
+Before the push, the files were searched for keys, passwords, private email addresses and
+paths on Daniel's computer: none. `docs/BRIEF.md` stayed out, and its address answers "not
+found".
+
+After the push: every page and file of the deck answers at the public address, the deck has
+its 37 slides there, the three live previews render the product, the font loads, no image
+is broken, there are no console errors, and the links on the last slide to the spec and the
+process log on GitHub open.
+
+## 9. What did not work
 
 - **The first layout was half empty.** Cards were stretched to fill the slide, with two
   lines of small text at the top of each. The content is now centered as one block under
@@ -167,9 +197,6 @@ changed the plan from a hub with several parts to one deck.
 
 **Not done, and not checked:**
 
-- **Not published.** Nothing was committed or pushed. Until then the deck is not on GitHub
-  Pages, and two links on the last slide (the spec and the process log, on GitHub) lead to
-  files that are not there yet.
 - **`docs/app` is a copy.** It is the product as it was built today. After a change to the
   product, `pnpm --filter web build:docs` has to run again, or the deck shows the old one.
   It adds 7 MB of generated files to the repo.
