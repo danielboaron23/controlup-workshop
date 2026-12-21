@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflows → Flows — Design research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Pulse tokens, light theme. Copied from packages/ui-kit/dist/tokens.css, because
+     this deck is served from docs/ and cannot load the product's stylesheet.
+     The names are Pulse's own. If the tokens change, update this block. */
+  :root {
+    --color-fill-surface-primary: #ffffff;
+    --color-fill-surface-secondary: #f9f9f9;
+    --color-fill-surface-inverse-primary: #212121;
+    --color-fill-neutral-secondary: #ecedf3;
+    --color-fill-standard-secondary: #ebf7ff;
+    --color-fill-success-secondary: #eef8f2;
+    --color-fill-warning-secondary: #fefaee;
+    --color-text-standard-primary: #212121;
+    --color-text-standard-secondary: #525252;
+    --color-text-standard-inverse: #ffffff;
+    --color-text-neutral: #626b8d;
+    --color-text-link: #245c8e;
+    --color-text-success: #126b3c;
+    --color-text-warning: #664a01;
+    --color-border-surface-primary: #dadada;
+    --color-border-surface-secondary: #ececec;
+    --color-border-standard-primary: #4a9eee;
+    --border-radius-200: 6px;
+    --border-radius-300: 8px;
+    --border-radius-400: 10px;
+    --border-radius-full: 9999px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--color-fill-surface-secondary); color: var(--color-text-standard-primary);
+    font-family: 'Wix Madefor Text', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .deck { height: 100%; display: grid; place-items: center; }
+  .slide { display: none; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9;
+    background: var(--color-fill-surface-primary); padding: 4.5% 5.5%; flex-direction: column; gap: 2.2vh;
+    border: 1px solid var(--color-border-surface-secondary); overflow: hidden; position: relative; }
+  .slide.active { display: flex; }
+  .slide.chapter { background: var(--color-fill-surface-inverse-primary); color: var(--color-text-standard-inverse); justify-content: center; }
+  .slide.chapter h1, .slide.chapter .eyebrow { color: var(--color-text-standard-inverse); }
+  .slide.chapter p { font-size: 2.6vh; max-width: 70%; opacity: .8; }
+  .eyebrow { font-size: 1.6vh; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--color-text-neutral); }
+  h1 { font-size: 6vh; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; }
+  h2 { font-size: 4.2vh; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+  h3 { font-size: 2.4vh; font-weight: 600; }
+  p, li, td, th { font-size: 2.1vh; line-height: 1.5; }
+  .muted { color: var(--color-text-standard-secondary); }
+  ul { padding-left: 1.2em; display: grid; gap: .8vh; }
+  a { color: var(--color-text-link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .grow { flex: 1; min-height: 0; }
+  .row { display: flex; gap: 2vw; min-height: 0; }
+  .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6vw; min-height: 0; }
+  .cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2vw; min-height: 0; }
+  .card { background: var(--color-fill-surface-secondary); border: 1px solid var(--color-border-surface-secondary);
+    border-radius: var(--border-radius-400); padding: 2.2vh 1.4vw; display: flex; flex-direction: column; gap: 1vh; min-height: 0; }
+  .pill { display: inline-block; align-self: flex-start; padding: .4vh .8vw; border-radius: var(--border-radius-full);
+    font-size: 1.5vh; font-weight: 500; background: var(--color-fill-neutral-secondary); color: var(--color-text-standard-primary); }
+  .pill.direct { background: var(--color-fill-standard-secondary); color: var(--color-text-link); }
+  .pill.good { background: var(--color-fill-success-secondary); color: var(--color-text-success); }
+  .pill.warn { background: var(--color-fill-warning-secondary); color: var(--color-text-warning); }
+
+  /* A reference: image + product name + link to the source */
+  .ref { display: flex; flex-direction: column; gap: .8vh; min-height: 0; }
+  .ref img { width: 100%; flex: 1; min-height: 0; object-fit: contain; object-position: top;
+    background: var(--color-fill-neutral-secondary); border: 1px solid var(--color-border-surface-primary);
+    border-radius: var(--border-radius-300); }
+  .ref .cap { display: flex; justify-content: space-between; align-items: center; gap: 1vw; font-size: 1.6vh; }
+  .ref .cap b { font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 600; color: var(--color-text-standard-secondary); font-size: 1.7vh;
+    border-bottom: 1px solid var(--color-border-surface-primary); padding: 1vh .6vw; }
+  td { border-bottom: 1px solid var(--color-border-surface-secondary); padding: 1vh .6vw; font-size: 1.8vh; vertical-align: top; }
+
+  .verdict { font-size: 3.4vh; font-weight: 600; }
+  .verdict .tag { font-size: 1.8vh; vertical-align: middle; margin-left: .6vw; }
+  .credit { font-size: 1.5vh; }
+
+  .footer { position: absolute; left: 5.5%; right: 5.5%; bottom: 2.6%; display: flex;
+    justify-content: space-between; font-size: 1.4vh; color: var(--color-text-standard-secondary); }
+  aside.notes { display: none; }
+  body.show-notes aside.notes { display: block; position: fixed; left: 0; right: 0; bottom: 0;
+    max-height: 30vh; overflow: auto; background: var(--color-fill-surface-inverse-primary);
+    color: var(--color-text-standard-inverse); padding: 2vh 3vw; font-size: 1.8vh; line-height: 1.5; }
+
+  /* Added for this deck */
+  .stack { display: flex; flex-direction: column; gap: 1.6vh; min-height: 0; }
+  .stack .ref { flex: 1; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: minmax(0, 1fr); gap: 1.4vw; min-height: 0; }
+  .ref .note { font-size: 1.7vh; line-height: 1.4; color: var(--color-text-standard-secondary); }
+  .ref .cap .pill { font-size: 1.3vh; padding: .2vh .6vw; }
+  .card p, .card li { font-size: 1.85vh; line-height: 1.42; }
+  .card h3 { font-size: 2.1vh; }
+  .card.tight { gap: .7vh; padding: 1.8vh 1.2vw; }
+  .card.tight p, .card.tight li { font-size: 1.7vh; }
+  .compact th { font-size: 1.5vh; padding: .7vh .5vw; }
+  .compact td { font-size: 1.6vh; line-height: 1.35; padding: .75vh .5vw; }
+  .read { font-size: 1.7vh; color: var(--color-text-standard-secondary); }
+  .src li { font-size: 1.65vh; line-height: 1.35; }
+  .src ul { gap: .45vh; }
+  .fit { font-size: 1.8vh; }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <section class="slide">
+    <span class="eyebrow">ControlUp · Design research</span>
+    <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:2vh">
+      <h1>Workflows → Flows</h1>
+      <p class="muted" style="font-size:2.6vh;max-width:74%">How should a flow show what it will touch before it is switched on, and what happened on each device after it ran?</p>
+    </div>
+    <p class="muted">2026-12-21 · References: public product pages and Mobbin</p>
+    <aside class="notes">38 references: 22 screenshots from the public pages of five products that automate devices, and 16 screens from Mobbin. The analysis was done by the competitive-analyst agent, which read every image without seeing our own conclusions first. The research direction is in docs/specs/workflows-flows.md.</aside>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">The questions</span>
+    <h2>Five things we needed to find out</h2>
+    <ul>
+      <li><b>Before it runs.</b> How do products show what an automation will touch (how many devices, which ones, how risky) before it is switched on?</li>
+      <li><b>The builder's shape.</b> A free canvas or ordered steps? Where does each break?</li>
+      <li><b>The list's health.</b> How does a list show which automations need attention?</li>
+      <li><b>The run result.</b> How is a run shown that worked on some targets and failed on others? Is there "run again on the failed ones"?</li>
+      <li><b>Not allowed.</b> What does a user see who may view an automation but not run it? Is there a way to ask?</li>
+    </ul>
+    <p class="muted">Every reference was also read for permission, scale, safety before and after a run, and partial failure.</p>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Who we looked at</span>
+    <h2>Five products that automate devices, sixteen screens that do one moment well</h2>
+    <div class="cols-3 grow">
+      <div class="card"><span class="pill direct">Direct</span><p>ControlUp Workflows (the baseline) · Nexthink Workflows · Ivanti Neurons Bots · Tanium Automate · Microsoft Intune Remediations</p><p class="muted">Same job, same market. From their public pages</p><p class="muted">Nothing public: Omnissa Freestyle Orchestrator (its pages refused to load). Thin: Ivanti, one image. Tanium, marketing images only</p></div>
+      <div class="card"><span class="pill">Nearby</span><p>Pipedrive · Airtable · Zapier · Remote · n8n · Gumloop · Mailchimp</p><p class="muted">Same job, another market: short automations and lists of runs. From Mobbin</p></div>
+      <div class="card"><span class="pill good">Best-in-class</span><p>Klaviyo · Customer.io · Deel · Buffer · Railway · Databricks · Asana · Kajabi</p><p class="muted">One moment done very well: a review before sending to many, a result that partly failed, asking for access. From Mobbin</p></div>
+    </div>
+  </section>
+
+  <section class="slide chapter">
+    <span class="eyebrow">Chapter 1 · Competitors</span>
+    <h1>How the market does it</h1>
+    <p>Everyone switches a flow on with one click. The products that count devices do it after the run, not before.</p>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · Comparison</span>
+    <h2>After the run, the market counts devices. Before the run, nobody does</h2>
+    <table class="compact">
+      <tr><th>Product</th><th>Builder</th><th>Before it runs</th><th>Switching on</th><th>The list shows</th><th>The result</th></tr>
+      <tr><td><b>ControlUp</b><br><span class="muted">the baseline</span></td><td>Free canvas, nodes dragged from a library</td><td>Nothing seen</td><td>Active switch in the builder. One click</td><td>One status word per flow: failed, completed, pending</td><td>Status drawn on each node. Per flow, not per device</td></tr>
+      <tr><td><b>Nexthink</b></td><td>Free canvas. "Valid / Invalid workflow" always on screen</td><td>A count, only when devices are picked by hand: "2.4k devices"</td><td>Switch in the list row. One click</td><td>Active and Valid. No run outcome</td><td>Five outcomes, a table with one row per device</td></tr>
+      <tr><td><b>Ivanti</b><br><span class="muted">one image</span></td><td>Stages in a straight chain</td><td>A number on every stage. <i>Read:</i> % scope, device limit, test on one device</td><td>Not seen</td><td><i>Read:</i> five statuses, two alert icons</td><td><i>Read:</i> six device states, offline apart from error</td></tr>
+      <tr><td><b>Tanium</b><br><span class="muted">marketing images</span></td><td>Numbered steps picked from a catalogue</td><td>Not seen</td><td>Not seen</td><td>Runs with status icons and no words</td><td>Numbered steps, a bar per step, Pause · Resume · End</td></tr>
+      <tr><td><b>Intune</b></td><td>No builder. A five-step form</td><td>A "Review + create" step. Its content is not seen</td><td>Creating it switches it on</td><td>Not seen</td><td>Device counts by outcome, then a device table</td></tr>
+    </table>
+    <p class="read">"Not seen" means the public images do not show it. <i>Read</i> means the vendor's text says so and no screen was found.</p>
+    <aside class="notes">The fuller comparison is in the process log, process/10-design-research.md. The analyst scored each task from 1 to 5: ControlUp scores 1 of 5 on "see what it will touch, before" and 3 on "see what happened". Nexthink and Intune score 4 on "see what happened".</aside>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · ControlUp Workflows, the baseline</span>
+    <h2>The list says one word per flow</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:1.5">
+        <img src="refs/competitors/controlup-flows-list.png" alt="ControlUp Workflows — the Flows tab with the table of flows">
+        <div class="cap"><span><b>ControlUp Workflows</b></span><a href="https://support.controlup.com/docs/create-workflows" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>Ten columns. Three are about people (Creator, Last Editor, Last Modified). None is about devices or risk</li><li>Last Run Status is failed, completed or pending. There is no "worked on some"</li><li>Two filters: Name and Last Run Status</li></ul>
+        <h3>Permission, scale, safety, failure</h3>
+        <p>Permission and scale: not shown. Failure: one word for the whole flow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · ControlUp Workflows, the baseline</span>
+    <h2>Nothing stands between building and running</h2>
+    <div class="row grow">
+      <div class="stack" style="flex:1.5">
+        <div class="ref">
+        <img src="refs/competitors/controlup-builder-canvas.png" alt="ControlUp Workflows · the builder — the builder with the node library, the canvas and the top bar">
+        <div class="cap"><span><b>ControlUp Workflows · the builder</b></span><a href="https://support.controlup.com/docs/create-workflows" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+        <div class="ref">
+        <img src="refs/competitors/controlup-start-node-panel.png" alt="ControlUp Workflows · the Start node — the settings panel of the Start node">
+        <div class="cap"><span><b>ControlUp Workflows · the Start node</b></span><a href="https://support.controlup.com/docs/create-workflows" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>An "Untitled Flow" with one node already has the Active switch, Save and Run now</li><li>The Start panel asks for trigger type, variables and a description. Nothing about devices</li><li>The canvas is free, but every flow in the documentation is a chain of about four nodes with one fork at most</li></ul>
+        <h3>Permission, scale, safety, failure</h3>
+        <p>Before a run: nothing seen. How a flow chooses its devices: not seen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · ControlUp Workflows, the baseline</span>
+    <h2>A run is read on the canvas: per flow, never per device</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:1.25">
+        <img src="refs/competitors/controlup-ai-summary-failure.png" alt="ControlUp Workflows · a failed run — a failed run on the canvas with an AI summary">
+        <div class="cap"><span><b>ControlUp Workflows · a failed run</b></span><a href="https://support.controlup.com/docs/create-workflows" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      <div class="ref" style="flex:0.45">
+        <img src="refs/competitors/controlup-skip-failed-node.png" alt="A skipped node — a run where one node was skipped after Ignore error">
+        <div class="cap"><span><b>A skipped node</b></span><a href="https://support.controlup.com/docs/create-workflows" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>Green check: done. Orange flag: skipped after "Ignore error". Red outline: failed. Grey: not reached</li><li>"Status: Failed" and an AI summary give the cause in a sentence</li><li>The Overview tab counts Success, Failure and Pending. No third state</li></ul>
+        <p class="read">Read: failure notifications are off by default. <a href="https://support.controlup.com/docs/create-workflows" target="_blank" rel="noopener">Source ↗</a></p>
+      </div>
+    </div>
+    <aside class="notes">The Overview image (controlup-overview.png) shows 2,587 flows, 2,066 success and 521 failure. The Decision node (controlup-decision-node.png) shows clocks on nodes that wait behind an approval, and a Reject path that sends a Slack message: a real fork.</aside>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · Nexthink Workflows</span>
+    <h2>Nexthink keeps "Valid" on screen at all times, and explains it with an element id</h2>
+    <div class="row grow">
+      <div class="stack" style="flex:1.2">
+        <div class="ref">
+        <img src="refs/competitors/nexthink-designer.png" alt="Nexthink · the designer — the designer with the canvas, the Toolbox and Valid workflow in the footer">
+        <div class="cap"><span><b>Nexthink · the designer</b></span><a href="https://docs.nexthink.com/platform/user-guide/workflows/creating-workflows" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+        <div class="ref">
+        <img src="refs/competitors/nexthink-errors-panel.png" alt="Nexthink · the errors panel — the errors panel with the step outlined in red and Invalid workflow">
+        <div class="cap"><span><b>Nexthink · the errors panel</b></span><a href="https://docs.nexthink.com/platform/user-guide/workflows/creating-workflows" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>"Valid workflow" or "Invalid workflow" sits next to Save. The list has a Valid column and filter</li><li>The error reads: "The property name of the element with id … should not be empty or null"</li><li>These flows loop and fork several ways. They are not short</li></ul>
+        <h3>Permission, scale, safety, failure</h3>
+        <p>Safety before: validity only. A step that acts on a device has a second exit, "Expired", for a time-out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · Nexthink Workflows</span>
+    <h2>The number shows up only when devices are picked by hand</h2>
+    <div class="row grow">
+      <div class="stack" style="flex:1.2">
+        <div class="ref">
+        <img src="refs/competitors/nexthink-run-on-devices.png" alt="Nexthink · running on demand — a device table with all rows selected and a bar reading 2.4k devices, Execute action">
+        <div class="cap"><span><b>Nexthink · running on demand</b></span><a href="https://docs.nexthink.com/platform/user-guide/workflows/managing-workflows" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+        <div class="ref">
+        <img src="refs/competitors/nexthink-targets.png" alt="Nexthink · workflow details — the triggers and targets of a workflow">
+        <div class="cap"><span><b>Nexthink · workflow details</b></span><a href="https://docs.nexthink.com/platform/user-guide/workflows/creating-workflows" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>"2.4k devices · Execute action": the count sits next to the action</li><li>The workflow declares a target type, and must opt in to "multiple targets at the same time"</li><li>Risk, offline devices and a review: not shown</li></ul>
+        <h3>Permission, scale, safety, failure</h3>
+        <p>Scale: an opt-in, and a count at a manual run. What a schedule will touch: not seen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · Nexthink Workflows</span>
+    <h2>It builds on a canvas and reports in a list: one row per device</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:1.5">
+        <img src="refs/competitors/nexthink-executions.png" alt="Nexthink · a workflow's executions — executions by outcome, a table per device and the steps of one execution">
+        <div class="cap"><span><b>Nexthink · a workflow's executions</b></span><a href="https://docs.nexthink.com/platform/user-guide/workflows/monitoring-workflows-dashboard" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>22,406 executions: Success 16,228, Canceled 6,178. Failed, Expired and In progress are counted apart</li><li>A table with one row per device, and a side panel with that device's steps in order</li><li>No action on the ones that did not succeed</li></ul>
+        <h3>Permission, scale, safety, failure</h3>
+        <p>The strongest run view in the set. Canceled and Expired are never folded into Failed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · Ivanti Neurons Bots</span>
+    <h2>Ivanti puts a number on every stage</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:0.55">
+        <img src="refs/competitors/ivanti-bot-example.png" alt="Ivanti Neurons Bots — a bot of three stages under a Schedule trigger with a count on each stage">
+        <div class="cap"><span><b>Ivanti Neurons Bots</b></span><a href="https://docs.ivanti.com/neurons/help/en_us/getting-started-with-bots" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      <div class="card" style="flex:.7">
+        <h3>What to notice</h3>
+        <ul><li>Three stages in a straight chain: 8878, 6596, 4885. The flow itself is the funnel</li><li>"Trigger Status: Inactive" is written on the trigger card</li><li>The image does not say if the numbers are a preview or a result</li></ul>
+      </div>
+      <div class="card" style="flex:.9">
+        <h3>Read, not seen</h3>
+        <ul><li>A schedule targets groups, with a scope of 10% to 100% of the devices picked at random <a href="https://docs.ivanti.com/neurons/help/en_us/bots-editor" target="_blank" rel="noopener">↗</a></li><li>Run on online devices only, or queue offline ones for up to 28 days <a href="https://docs.ivanti.com/neurons/help/en_us/bots-editor" target="_blank" rel="noopener">↗</a></li><li>A device limit: if it is exceeded, the whole run fails <a href="https://docs.ivanti.com/neurons/help/en_us/bots-editor" target="_blank" rel="noopener">↗</a></li><li>Two or more stages can be tested against one device <a href="https://docs.ivanti.com/neurons/help/en_us/bots-editor" target="_blank" rel="noopener">↗</a></li><li>Results count Unavailable (offline) apart from With error <a href="https://docs.ivanti.com/neurons/help/en_us/bots-results" target="_blank" rel="noopener">↗</a></li></ul>
+        <p class="read">The closest answers to our questions in the whole set, and none was seen as a screen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · Tanium Automate</span>
+    <h2>Tanium's condition and approval are gates, not forks</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:1">
+        <img src="refs/competitors/tanium-add-step.png" alt="Tanium · Add a Step — the catalogue of steps">
+        <div class="cap"><span><b>Tanium · Add a Step</b> <span class="pill warn">Marketing image</span></span><a href="https://www.tanium.com/products/tanium-automate" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      <div class="ref" style="flex:1">
+        <img src="refs/competitors/tanium-run-steps.png" alt="Tanium · one run — a run as numbered steps with a bar per step">
+        <div class="cap"><span><b>Tanium · one run</b> <span class="pill warn">Marketing image</span></span><a href="https://www.tanium.com/products/tanium-automate" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>"Verify Condition: … to allow the playbook to proceed to the next step"</li><li>"Require User Confirmation": a person lets it continue</li><li>A run is numbered steps with Pause · Resume · End. No canvas in any image</li></ul>
+        <h3>Permission, scale, safety, failure</h3>
+        <p class="read">Read: a user sees only the playbooks they may run. <a href="https://www.tanium.com/blog/tanium-automate-orchestration-and-automation-at-scale" target="_blank" rel="noopener">Source ↗</a></p>
+      </div>
+    </div>
+    <aside class="notes">A third marketing image, tanium-playbook-runs.png, shows the table of runs with status as an icon alone (spinner, triangle, clock, check). That would break this repo's rule that colour and shape are never the only signal. Marketing images are weighted below documentation.</aside>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · Microsoft Intune Remediations</span>
+    <h2>Intune counts the result in devices, then stops at the report</h2>
+    <div class="row grow">
+      <div class="stack" style="flex:1.4">
+        <div class="ref">
+        <img src="refs/competitors/intune-report-overview.png" alt="Intune · a remediation's overview — device counts by outcome for detection and remediation">
+        <div class="cap"><span><b>Intune · a remediation's overview</b></span><a href="https://learn.microsoft.com/en-us/intune/device-management/tools/deploy-remediations" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+        <div class="ref">
+        <img src="refs/competitors/intune-device-status.png" alt="Intune · device status — a table with one row per device and its detection and remediation status">
+        <div class="cap"><span><b>Intune · device status</b></span><a href="https://learn.microsoft.com/en-us/intune/device-management/tools/deploy-remediations" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>No issue 6064 · Issue found 131 · Issue fixed 2 · Failed 127. "Pending" and "Non-targeted" have their own counts</li><li>Then a device table with a status per device, a filter per status and a search</li><li>127 failed, and the only actions are Refresh, Columns and Delete</li></ul>
+        <p class="read">Read: a missed run happens when the device is next online. The product retries; the person does nothing. <a href="https://learn.microsoft.com/en-us/intune/device-management/tools/deploy-remediations" target="_blank" rel="noopener">Source ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · Microsoft Intune Remediations</span>
+    <h2>Intune says the consequence in a sentence, in place</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:1">
+        <img src="refs/competitors/intune-script-settings.png" alt="Intune · Create custom script — a five-step form with a banner that states what will happen">
+        <div class="cap"><span><b>Intune · Create custom script</b></span><a href="https://learn.microsoft.com/en-us/intune/device-management/tools/deploy-remediations" target="_blank" rel="noopener">Source ↗</a></div>
+      </div>
+      <div class="card" style="flex:1">
+        <h3>What to notice</h3>
+        <ul><li>"This script will run in detect-only mode because there is no remediation script." The product worked it out; the person did not ask</li><li>No builder: Basics, Settings, Scope tags, Assignments, Review + create</li><li>The review is the last step of the form, not a dialog on top of it</li></ul>
+        <h3>Permission, scale, safety, failure</h3>
+        <p>Safety before: a sentence and a review step. The content of the review and of Assignments is not seen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Competitors · What an IT team already expects</span>
+    <h2>A per-device result is expected. The baseline does not have one yet</h2>
+    <div class="cols-2 grow">
+      <div class="card"><h3>Table stakes</h3><ul><li>A list with name, on or off, trigger, and last run as an icon with a word</li><li>A builder that starts with the trigger and reads top to bottom, with step settings beside the flow</li><li>A visible "not finished" state</li><li>Run history per flow, with a status on each step</li><li>The result counted in devices by outcome, with a device table and a status filter</li><li>A way to stop a run</li></ul></div>
+      <div class="card"><h3>Differentiators seen</h3><ul><li><b>Ivanti:</b> numbers on the flow itself; a % scope, a device limit, a test on one device (read)</li><li><b>Nexthink:</b> Expired and Canceled apart from Failed; an opt-in for many targets</li><li><b>Tanium:</b> Pause · Resume · End; an operator on a single step (read)</li><li><b>Intune:</b> the consequence stated in words, in place</li><li><b>ControlUp:</b> an AI summary of a failure; "skipped" as a state of its own</li></ul></div>
+    </div>
+    <aside class="notes">Conventions to keep: the trigger first and top to bottom (all nine builders and run views seen are vertical); settings beside the flow; the step library separates actions from flow control; the words Active, Trigger, Manual, Schedule, Run now, Run history; the top bar with the name on the left and Active, Save and the run action on the right. Three departures the spec makes on purpose: a check before switching on (one click everywhere else), "step" instead of ControlUp's "node", and ordered steps instead of the canvas.</aside>
+  </section>
+
+  <section class="slide chapter">
+    <span class="eyebrow">Chapter 2 · Inspiration</span>
+    <h1>Who does it best</h1>
+    <p>Outside this market the number comes first: before sending, in the row, and in the result.</p>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Inspiration · Pattern · Steps on a spine</span>
+    <h2>The best short-flow builders are a column of steps, not a canvas</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:1">
+        <img src="refs/inspiration/pipedrive-builder-steps.jpg" alt="Pipedrive — an automation as numbered steps with a next-step picker">
+        <div class="cap"><span><b>Pipedrive</b></span><a href="https://mobbin.com/screens/c878ffe9-29df-4eed-a916-eea99ad2b3cc" target="_blank" rel="noopener">Mobbin ↗</a></div>
+      </div>
+      <div class="ref" style="flex:1">
+        <img src="refs/inspiration/airtable-automation.jpg" alt="Airtable — trigger and actions in one column with an ON switch">
+        <div class="cap"><span><b>Airtable</b></span><a href="https://mobbin.com/screens/38948f83-ff8e-4e34-acfc-544633207ad4" target="_blank" rel="noopener">Mobbin ↗</a></div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>Numbered steps, a "+" between them, and the choice of the next step beside the flow</li><li>There is never an unconnected step. The empty state is a slot that says what to do</li><li>Where it breaks: a fork makes the column split</li></ul>
+        <h3>Fit with Pulse</h3>
+        <p>Extend. One new step card built from RiskBadge, PulseBadge and Menu; settings in PulseSidePanel.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Inspiration · Patterns · A gate, and a draft</span>
+    <h2>A gate is not a branch, and a draft is not live</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:1">
+        <img src="refs/inspiration/remote-builder.jpg" alt="Remote — a builder with one Select step slot, Save as draft and Publish">
+        <div class="cap"><span><b>Remote</b></span><a href="https://mobbin.com/screens/f54adf66-225d-467a-a7f6-65327700c496" target="_blank" rel="noopener">Mobbin ↗</a></div>
+      </div>
+      <div class="ref" style="flex:1">
+        <img src="refs/inspiration/zapier-failed-step.jpg" alt="Zapier — a step that failed its test with the reason and Retest step">
+        <div class="cap"><span><b>Zapier</b></span><a href="https://mobbin.com/screens/3b094611-95a8-4d5a-a6c4-9833bd11f363" target="_blank" rel="noopener">Mobbin ↗</a></div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>"Filter: continue only if condition is met" is listed apart from "Branching path". Pipedrive and Tanium do the same</li><li>Draft, "Save as draft", "Publish": saving and going live are two acts</li><li>Zapier: Setup › Configure › Test. Publish is greyed while the test fails</li></ul>
+        <h3>Fit with Pulse</h3>
+        <p>Reuse. The step card with PulseDefaultSelect; PulseBadge for Draft; the Run panel as "try on one device".</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Inspiration · Pattern · A review that opens with the number</span>
+    <h2>A review worth reading opens with a number the person did not type</h2>
+    <div class="three grow">
+      <div class="ref">
+        <img src="refs/inspiration/klaviyo-ready-to-send.jpg" alt="Klaviyo — a checklist before sending that starts with 5 estimated recipients">
+        <div class="cap"><span><b>Klaviyo</b></span><a href="https://mobbin.com/screens/01d713d4-4398-4515-adf1-d6ca752089a4" target="_blank" rel="noopener">Mobbin ↗</a></div>
+        <p class="note"><b>Strong.</b> "5 estimated recipients" is line one. It says who will be skipped and why. Edit on every line.</p>
+      </div>
+      <div class="ref">
+        <img src="refs/inspiration/customerio-review.jpg" alt="Customer.io — a review step with a count, a warning and an error that blocks">
+        <div class="cap"><span><b>Customer.io</b></span><a href="https://mobbin.com/screens/1bf2ba3d-44c9-4580-b59e-ced6656114ba" target="_blank" rel="noopener">Mobbin ↗</a></div>
+        <p class="note"><b>Strong.</b> "~41 people, including unsubscribed". A warning lets you go on; an error does not. The heading changes when something is wrong.</p>
+      </div>
+      <div class="ref">
+        <img src="refs/inspiration/deel-review-recipients.jpg" alt="Deel — a review before a bulk message listing 19 workers">
+        <div class="cap"><span><b>Deel</b></span><a href="https://mobbin.com/screens/e0f2d48b-8178-47ca-ac28-35338c9ebb0d" target="_blank" rel="noopener">Mobbin ↗</a></div>
+        <p class="note"><b>Weak.</b> It repeats what was selected one screen earlier. This is the dialog people click through.</p>
+      </div>
+    </div>
+    <p class="fit"><b>Fit with Pulse:</b> extend. PulseModal with a custom body, or a page: rows with RiskBadge, a count and a TextButton "Edit". ConfirmationModal alone is too small.</p>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Inspiration · Pattern · Health in the row</span>
+    <h2>Health belongs in the row, and "needs a person" is a filter</h2>
+    <div class="three grow">
+      <div class="ref">
+        <img src="refs/inspiration/mailchimp-automations-list.jpg" alt="Mailchimp — a list of automations with state and counts on each row">
+        <div class="cap"><span><b>Mailchimp</b></span><a href="https://mobbin.com/screens/6d43ea32-2fe0-4b8c-bfbe-bddc398f79c8" target="_blank" rel="noopener">Mobbin ↗</a></div>
+        <p class="note">Active or Paused "since" a date, and three counts on every row: Started, In progress, Completed.</p>
+      </div>
+      <div class="ref">
+        <img src="refs/inspiration/gumloop-tasks.jpg" alt="Gumloop — runs filtered by tabs including Approval Required and Failed">
+        <div class="cap"><span><b>Gumloop</b></span><a href="https://mobbin.com/screens/e65b28c5-8cb8-4932-9218-c9ecc10f0a83" target="_blank" rel="noopener">Mobbin ↗</a></div>
+        <p class="note">Tabs: All, Completed, <b>Approval Required</b>, Failed. Waiting for a person is visible.</p>
+      </div>
+      <div class="ref">
+        <img src="refs/inspiration/n8n-executions.jpg" alt="n8n — five numbers above a table of executions">
+        <div class="cap"><span><b>n8n</b></span><a href="https://mobbin.com/screens/b759b3dc-8a0f-4575-8f63-f25b15485fbf" target="_blank" rel="noopener">Mobbin ↗</a></div>
+        <p class="note">Five numbers above the table: executions, failed, failure rate, time saved, run time.</p>
+      </div>
+    </div>
+    <p class="fit"><b>Fit with Pulse:</b> reuse. Table.Component with RiskBadge, PulseBadge, PulseSwitch and TagOverflow in the cells; SegmentedControl for "Needs attention". None of the three shows a partial outcome.</p>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Inspiration · Pattern · A named third state</span>
+    <h2>"Completed with errors" is a state of its own</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:1">
+        <img src="refs/inspiration/klaviyo-completed-with-errors.jpg" alt="Klaviyo — an import that completed with errors, with what was skipped and why">
+        <div class="cap"><span><b>Klaviyo</b></span><a href="https://mobbin.com/screens/0bcc5375-69fe-4eda-91f6-8b28ca3a5e8b" target="_blank" rel="noopener">Mobbin ↗</a></div>
+      </div>
+      <div class="ref" style="flex:1">
+        <img src="refs/inspiration/buffer-partial-result.jpg" alt="Buffer — a bulk result with one scheduled and two with errors, one row per item">
+        <div class="cap"><span><b>Buffer</b></span><a href="https://mobbin.com/screens/db8f16a0-2197-45e1-a28a-6ce1d95cc33c" target="_blank" rel="noopener">Mobbin ↗</a></div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>Klaviyo: the badge, "1/3 rows imported", "2 rows were skipped", the reason, and the next step</li><li>Buffer: "1 post scheduled · 2 posts with errors", then one row per item</li><li>Buffer's heading is "Scheduling Complete!" when two of three failed. In both, the fix is by hand</li></ul>
+        <h3>Fit with Pulse</h3>
+        <p>Extend. Table.Component and filters exist; the row of counts and the bar are plain CSS.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Inspiration · Pattern · A run as stages in order</span>
+    <h2>A failed run reads as stages in order, with the failed one open</h2>
+    <div class="row grow">
+      <div class="ref" style="flex:1">
+        <img src="refs/inspiration/railway-failed-deploy.jpg" alt="Railway — a failed deploy as a list of stages with the failed stage open">
+        <div class="cap"><span><b>Railway</b></span><a href="https://mobbin.com/screens/a772bb45-e352-4362-bcb6-48ba146bd3e9" target="_blank" rel="noopener">Mobbin ↗</a></div>
+      </div>
+      <div class="ref" style="flex:1">
+        <img src="refs/inspiration/databricks-failed-pipeline.jpg" alt="Databricks — a failed pipeline run as stages in order with Select tables for refresh">
+        <div class="cap"><span><b>Databricks</b> <span class="pill warn">Added after the analysis</span></span><a href="https://mobbin.com/screens/6446ee2e-ff15-40e9-8cf2-3fc475a94117" target="_blank" rel="noopener">Mobbin ↗</a></div>
+      </div>
+      <div class="card" style="flex:.8">
+        <h3>What to notice</h3>
+        <ul><li>Where it stopped, why, and what was never reached, in one glance</li><li>Railway puts the reason in plain words and a fix button on the failed stage</li><li>Databricks: "Select tables for refresh" runs again on a chosen part. The nearest we found to "run again on the failed ones"</li></ul>
+        <h3>Fit with Pulse</h3>
+        <p>Extend. The same step card, read-only, with a status badge.</p>
+      </div>
+    </div>
+    <aside class="notes">Each of these is one target. None shows a stage that succeeded on some targets and failed on others. The Databricks screen came from a second search, after the analyst's pass, and was read by the research skill itself.</aside>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Inspiration · Pattern · Not allowed</span>
+    <h2>Nobody shows "you may see it but not run it"</h2>
+    <div class="three grow">
+      <div class="ref">
+        <img src="refs/inspiration/asana-request-access.jpg" alt="Asana — a full page asking to request access with a message for the approver">
+        <div class="cap"><span><b>Asana</b></span><a href="https://mobbin.com/screens/92f8660a-4efb-48aa-a61f-35d3d45e3997" target="_blank" rel="noopener">Mobbin ↗</a></div>
+        <p class="note">A request with a message for the approver, and it says who will be asked. But it is a wall: the whole page is blocked.</p>
+      </div>
+      <div class="ref">
+        <img src="refs/inspiration/kajabi-disabled-in-place.jpg" alt="Kajabi — an automation form with a block saying email sending is disabled">
+        <div class="cap"><span><b>Kajabi</b> <span class="pill warn">Added after the analysis</span></span><a href="https://mobbin.com/screens/1563fa35-7972-4996-80e6-716e989267c2" target="_blank" rel="noopener">Mobbin ↗</a></div>
+        <p class="note">The form still works. The block sits inside it and says what is disabled, why, and where to go. The cause is a plan limit, not a permission.</p>
+      </div>
+      <div class="ref">
+        <img src="refs/competitors/nexthink-sharing.png" alt="Nexthink · Share workflow — a dialog granting View dashboards, Edit and Execute per profile">
+        <div class="cap"><span><b>Nexthink · Share workflow</b></span><a href="https://docs.nexthink.com/platform/user-guide/workflows/managing-workflows" target="_blank" rel="noopener">Source ↗</a></div>
+        <p class="note">The granting side: View dashboards, Edit, Execute, per profile. What a profile without Execute sees is not shown.</p>
+      </div>
+    </div>
+    <p class="fit"><b>Fit with Pulse:</b> extend. The repo's disabled button with a HoverTooltip is already ahead of these. Add an action that opens PulseModal with PulseTextarea.</p>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Fit with Pulse</span>
+    <h2>Everything but the free canvas can be composed from Pulse, with one new step card</h2>
+    <table class="compact">
+      <tr><th>Pattern</th><th>Fit</th><th>Pulse and product components</th><th>What would have to be built</th></tr>
+      <tr><td><b>Free canvas</b></td><td><span class="pill warn">Not in Pulse</span></td><td>None</td><td>Pan and zoom, draggable nodes, connectors, a minimap</td></tr>
+      <tr><td><b>Steps on a spine</b></td><td><span class="pill">Extend</span></td><td>RiskBadge, PulseBadge, PulseIconButton, Menu, PulseSidePanel</td><td>A step card and the line between cards. Propose it back to Pulse</td></tr>
+      <tr><td><b>Gate steps</b></td><td><span class="pill good">Reuse</span></td><td>The step card, PulseDefaultSelect</td><td>Nothing</td></tr>
+      <tr><td><b>"Not finished", always visible</b></td><td><span class="pill good">Reuse</span></td><td>PulseBadge, HoverTooltip on the disabled switch</td><td>Nothing</td></tr>
+      <tr><td><b>Health in the row</b></td><td><span class="pill good">Reuse</span></td><td>Table.Component, RiskBadge, PulseBadge, PulseSwitch, TagOverflow, filters</td><td>Nothing</td></tr>
+      <tr><td><b>Review that opens with the number</b></td><td><span class="pill">Extend</span></td><td>PulseModal or a page, RiskBadge, TextButton</td><td>The body, and a warning block. ConfirmationModal is too small</td></tr>
+      <tr><td><b>Counts by outcome and a device table</b></td><td><span class="pill">Extend</span></td><td>Table.Component, ButtonCheckboxMultiSelect, SearchInput</td><td>The row of numbers and the bar</td></tr>
+      <tr><td><b>Run again on the failed devices</b></td><td><span class="pill">Extend</span></td><td>A button above the table filtered to Failed, ConfirmationModal</td><td>Row selection in the table is not a checked prop</td></tr>
+      <tr><td><b>Devices for a step, with a count</b></td><td><span class="pill">Extend</span></td><td>The Run panel picks single devices today</td><td>Device groups: they are not in the data yet</td></tr>
+      <tr><td><b>Ask for access</b></td><td><span class="pill">Extend</span></td><td>HoverTooltip, PulseModal, PulseTextarea</td><td>The request itself</td></tr>
+    </table>
+    <aside class="notes">Pulse's index also lists Stepper, Wizard, Timeline, Accordion, Card, Alert, Banner and Progress. None was checked, so each needs a story before a concept depends on it.</aside>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Opportunities</span>
+    <h2>Where we can win: put risk and devices on the flow itself</h2>
+    <div class="cols-2 grow">
+      <div class="card"><h3>Quick wins</h3><ul><li>A risk level on a flow, worked out from its steps. Nobody has it</li><li>Device count and "offline now" on the flow before it is switched on</li><li>Partial failure readable in the list row: "8 of 10 devices"</li><li>Offline counted apart from failed, with what happens next</li><li>What is missing, in plain words. Nexthink's message is an element id</li></ul></div>
+      <div class="card"><h3>Strategic bets</h3><ul><li>Run again on the failed devices only. In no reference</li><li>Stopped at the risk ceiling, in place, with a way to ask. In no reference</li><li>Try on one device before switching on</li><li>A device limit or a small group first. Outside the v1 scope: raise it</li></ul><p class="muted"><b>Fill-in:</b> a "Needs attention" filter. <b>Skip for v1:</b> a free canvas that matches the real product.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Verdict on the PM's hypothesis</span>
+    <p class="muted" style="font-size:2.3vh">“A flow is a script run that learned to repeat itself, so it should show what a script run shows: which scripts, on which devices, at which risk, before it is switched on, and the result device by device after it runs.”</p>
+    <p class="verdict">Holds with changes<span class="pill tag good">half proven, half a bet</span></p>
+    <ul>
+      <li><b>After the run: proven.</b> Device by device is what Nexthink and Intune already do. It closes a gap between the baseline and its market.</li>
+      <li><b>Before the run: a bet.</b> No device product shows it at switching on. Outside the market, the number is line one of every review (Klaviyo, Customer.io).</li>
+      <li><b>Change 1.</b> A flow's devices are a rule, not a list. Show the rule and today's count, and call it a snapshot: "412 devices today · 38 offline now".</li>
+      <li><b>Change 2.</b> Add "waiting" to what a flow shows. An approval step stops a run, and the references treat that as its own state.</li>
+    </ul>
+    <aside class="notes">Evidence against, looked for first: three device products ship a one-click switch (ControlUp, Nexthink, and Ivanti's trigger card). Either that is a gap, or the market protects in other ways. The read findings point to the second: limits, staging and tests (Ivanti's device limit and % scope, Nexthink's opt-in for many targets, Tanium's operator on a step), not a summary to read.</aside>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Verdict · The two assumptions and the builder's shape</span>
+    <h2>Keep the summary on the builder, and build with ordered steps</h2>
+    <div class="cols-3 grow">
+      <div class="card tight"><span class="pill">Holds with changes</span><h3>1 · Builders want the summary and a check</h3><ul><li>A screenshot cannot say what builders want. It can say which form gets clicked through</li><li>The summary lives on the builder at all times. The switch-on moment shows only what is new, and blocks when something is wrong</li><li>Extending the confirmation modal is the form most likely to be clicked through (Deel)</li><li>Add one protection that does not depend on reading: a try on one device</li></ul></div>
+      <div class="card tight"><span class="pill">Holds with changes</span><h3>2 · Flows are short and mostly linear</h3><ul><li>For: every documentation flow is a chain of three to five. Three products name a gate apart from a branch</li><li>Against: Nexthink's flows loop and fork</li><li>Thin: documentation examples are short because they teach. Only ControlUp knows</li><li>v1: "if rejected: stop, and notify" is a setting on the step, not a branch</li></ul></div>
+      <div class="card tight"><span class="pill good">Recommendation</span><h3>Ordered steps on one spine</h3><ul><li>It is what the best short-flow builders use</li><li>It is what the device products fall back to when they report a run</li><li>It removes the unconnected step, and gives the summary a fixed place</li><li>Keep the baseline's frame: Start first; Active, Save and Run now in the top bar; Workflow / Run history</li></ul></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Three directions · they differ in what a builder must do before a flow may run by itself</span>
+    <h2>Nothing extra, a required last step, or a real trial</h2>
+    <div class="cols-3 grow">
+      <div class="card"><h3>A · Always in view</h3><p>The summary is part of the builder. Switching on stays one action.</p><p class="muted">The builder adds steps on a spine and watches a strip recompute: scripts, devices today, offline now, highest risk, next run. If something is wrong the switch is disabled and says why.</p><p class="muted">Inspired by Pipedrive, Airtable, Nexthink's "Valid", Intune's sentence, Ivanti's numbers</p><p><b>Beyond Pulse:</b> the step card, a summary strip</p><p><b>Risk:</b> a summary that is always there is seen and not read</p></div>
+      <div class="card"><h3>B · Devices first</h3><p>A flow is set up like a run: devices, scripts, when, then a review that cannot be skipped.</p><p class="muted">The builder starts from a device group, or from "Repeat this run" on a script, and ends on a review that opens with the number and blocks on errors.</p><p class="muted">Inspired by Intune's five steps, Nexthink's selection bar, Klaviyo, Customer.io</p><p><b>Beyond Pulse:</b> a stepper (unchecked), a group picker with a count, a review page</p><p><b>Risk:</b> breaks when two steps need different devices. Furthest from the published builder</p></div>
+      <div class="card"><h3>C · Prove it small</h3><p>A flow earns its switch by running once on one device.</p><p class="muted">The builder makes a draft, presses "Try on one device", reads the real result, then "Switch on for the other 411 devices". Required from a set risk level up.</p><p class="muted">Inspired by Zapier's test, Airtable, Remote's Draft and Publish, Railway, Ivanti (read)</p><p><b>Beyond Pulse:</b> the step card, "Draft" and "tried" states</p><p><b>Risk:</b> one more step. One healthy device says little about four hundred</p></div>
+    </div>
+    <p class="read">Shared by all three: the list, and a run result with counts by outcome, steps in order, a device table, and "Run again on N failed".</p>
+    <aside class="notes">Above the risk ceiling: in A the switch is disabled with the reason and "Ask someone to switch it on". In B the last step becomes "Send for switching on". In C it is "Ask someone to run the trial", and the person who runs the trial becomes accountable for switching on. If one must be tried first: A is the safest build, and C would teach the most about assumption 1.</aside>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Gaps</span>
+    <h2>Two of the five questions have no reference at all</h2>
+    <div class="cols-2 grow">
+      <div class="card tight"><h3>The references could not answer</h3><ul><li><b>Run again on the failed ones:</b> in no reference. The nearest is Databricks' refresh of chosen tables</li><li><b>May view but not run:</b> not seen. The nearest are a wall (Asana) and a plan limit (Kajabi)</li><li><b>What a schedule will touch,</b> before it is switched on: no image</li><li><b>How long real flows are:</b> documentation examples only</li><li><b>A risk level on an automation:</b> in no product, in either chapter</li><li><b>Not looked at:</b> Omnissa; Ivanti's list, targeting and results; Okta Workflows, ServiceNow, Power Automate, Tines</li></ul></div>
+      <div class="card tight"><h3>Questions for the ControlUp team</h3><ul><li>How does a flow choose the devices for a script step today: a list, a group, a rule? On the step or on the flow?</li><li>Do risk levels and the ceiling apply inside a flow? Whose permission counts on a scheduled run?</li><li>What does a run show today when a script works on some devices and fails on others?</li><li>How long are customers' flows, and how many use a fork with two different paths?</li><li>Is the free canvas a fixed decision? Is "node" a fixed word?</li><li>Would a device limit or a trial on one device be accepted as part of switching on?</li></ul></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Sources · Chapter 1</span>
+    <h2>Competitors: public pages, read on 2026-12-21</h2>
+    <div class="cols-2 grow src">
+      <div><h3>Seen (22 images)</h3><ul><li><a href="https://support.controlup.com/docs/create-workflows" target="_blank" rel="noopener">ControlUp · Create workflows</a> <span class="muted">5 images</span></li><li><a href="https://support.controlup.com/docs/workflows-overview-and-features" target="_blank" rel="noopener">ControlUp · Workflows overview and features</a> <span class="muted">1 image</span></li><li><a href="https://support.controlup.com/docs/october-2025" target="_blank" rel="noopener">ControlUp · October 2025 release notes</a> <span class="muted">1 image</span></li><li><a href="https://docs.nexthink.com/platform/user-guide/workflows/managing-workflows" target="_blank" rel="noopener">Nexthink · Managing workflows</a> <span class="muted">3 images</span></li><li><a href="https://docs.nexthink.com/platform/user-guide/workflows/creating-workflows" target="_blank" rel="noopener">Nexthink · Creating workflows</a> <span class="muted">4 images</span></li><li><a href="https://docs.nexthink.com/platform/user-guide/workflows/monitoring-workflows-dashboard" target="_blank" rel="noopener">Nexthink · Monitoring workflows dashboard</a> <span class="muted">1 image</span></li><li><a href="https://docs.ivanti.com/neurons/help/en_us/getting-started-with-bots" target="_blank" rel="noopener">Ivanti · Getting started with bots</a> <span class="muted">1 image</span></li><li><a href="https://www.tanium.com/products/tanium-automate" target="_blank" rel="noopener">Tanium · Tanium Automate product page</a> <span class="muted">3 marketing images</span></li><li><a href="https://learn.microsoft.com/en-us/intune/device-management/tools/deploy-remediations" target="_blank" rel="noopener">Microsoft Intune · Remediations</a> <span class="muted">3 images</span></li></ul></div>
+      <div><h3>Read only (no image)</h3><ul><li><a href="https://docs.ivanti.com/neurons/help/en_us/bots-homepage" target="_blank" rel="noopener">Ivanti · Bots homepage</a> <span class="muted">statuses and alerts</span></li><li><a href="https://docs.ivanti.com/neurons/help/en_us/bots-editor" target="_blank" rel="noopener">Ivanti · Bots editor</a> <span class="muted">scope, device limit, offline, test</span></li><li><a href="https://docs.ivanti.com/neurons/help/en_us/bots-results" target="_blank" rel="noopener">Ivanti · Bots results</a> <span class="muted">device states</span></li><li><a href="https://www.tanium.com/blog/tanium-automate-orchestration-and-automation-at-scale" target="_blank" rel="noopener">Tanium · Orchestration and automation at scale</a> <span class="muted">blog</span></li><li><a href="https://www.tanium.com/blog/new-features-tanium-automate-tech-talks-143" target="_blank" rel="noopener">Tanium · New features, Tech Talks 143</a> <span class="muted">blog</span></li><li><a href="https://support.controlup.com/docs/permissions-reference" target="_blank" rel="noopener">ControlUp · Permissions reference</a> <span class="muted">roles</span></li></ul>
+      <p class="read" style="margin-top:1.4vh"><b>Not looked at:</b> Omnissa Workspace ONE Freestyle Orchestrator. Both public pages refused to load.</p></div>
+    </div>
+    <p class="muted credit">Every file with its link is in refs/SOURCES.md. Screenshots belong to their owners. They are shown here for research and commentary.</p>
+  </section>
+
+  <section class="slide">
+    <span class="eyebrow">Sources · Chapter 2</span>
+    <h2>Inspiration: 16 screens from Mobbin</h2>
+    <div class="cols-2 grow src">
+      <div><ul><li><a href="https://mobbin.com/screens/c878ffe9-29df-4eed-a916-eea99ad2b3cc" target="_blank" rel="noopener">Pipedrive — steps in one column</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/38948f83-ff8e-4e34-acfc-544633207ad4" target="_blank" rel="noopener">Airtable — trigger, actions, history</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/3b094611-95a8-4d5a-a6c4-9833bd11f363" target="_blank" rel="noopener">Zapier — a step that failed its test</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/f54adf66-225d-467a-a7f6-65327700c496" target="_blank" rel="noopener">Remote — draft and publish</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/01d713d4-4398-4515-adf1-d6ca752089a4" target="_blank" rel="noopener">Klaviyo — ready to send?</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/1bf2ba3d-44c9-4580-b59e-ced6656114ba" target="_blank" rel="noopener">Customer.io — review</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/e0f2d48b-8178-47ca-ac28-35338c9ebb0d" target="_blank" rel="noopener">Deel — review recipients</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/6d43ea32-2fe0-4b8c-bfbe-bddc398f79c8" target="_blank" rel="noopener">Mailchimp — automations list</a> <span class="muted"></span></li></ul></div>
+      <div><ul><li><a href="https://mobbin.com/screens/b759b3dc-8a0f-4575-8f63-f25b15485fbf" target="_blank" rel="noopener">n8n — executions</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/e65b28c5-8cb8-4932-9218-c9ecc10f0a83" target="_blank" rel="noopener">Gumloop — tasks by state</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/db8f16a0-2197-45e1-a28a-6ce1d95cc33c" target="_blank" rel="noopener">Buffer — a partial result</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/0bcc5375-69fe-4eda-91f6-8b28ca3a5e8b" target="_blank" rel="noopener">Klaviyo — completed with errors</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/a772bb45-e352-4362-bcb6-48ba146bd3e9" target="_blank" rel="noopener">Railway — a failed deploy</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/6446ee2e-ff15-40e9-8cf2-3fc475a94117" target="_blank" rel="noopener">Databricks — a failed pipeline</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/92f8660a-4efb-48aa-a61f-35d3d45e3997" target="_blank" rel="noopener">Asana — request access</a> <span class="muted"></span></li><li><a href="https://mobbin.com/screens/1563fa35-7972-4996-80e6-716e989267c2" target="_blank" rel="noopener">Kajabi — disabled in place</a> <span class="muted"></span></li></ul></div>
+    </div>
+    <p>Mobbin collection: <a href="https://mobbin.com/collections/98f7bcb4-3c03-4a03-b053-caaa7c428292/mobile/screens" target="_blank" rel="noopener">ControlUp · Workflows Flows research</a>
+      <span class="muted">(private: it opens for the Mobbin team only)</span></p>
+    <p class="muted credit">Screenshots belong to their owners. They are shown here for research and commentary.</p>
+  </section>
+
+</main>
+<div class="footer"><span>Workflows → Flows · Design research</span><span id="count"></span></div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = Math.max(0, Math.min(slides.length - 1, parseInt(location.hash.slice(1) || '1', 10) - 1));
+  const count = document.getElementById('count');
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'n') document.body.classList.toggle('show-notes');
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('a')) show(i + (e.clientX > innerWidth / 2 ? 1 : -1)); });
+  show(i);
+</script>
+</body>
+</html>
