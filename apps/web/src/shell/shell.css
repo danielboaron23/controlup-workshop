@@ -157,6 +157,11 @@
   height: 100%;
 }
 
+/* Purple side menu. */
+.nav-host > nav {
+  background: var(--color-fill-brand-purple);
+}
+
 /* Every page renders one <main class="content">. The page fills it and scrolls inside. */
 .content {
   flex: 1;
