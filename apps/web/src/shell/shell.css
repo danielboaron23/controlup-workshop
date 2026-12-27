@@ -157,9 +157,9 @@
   height: 100%;
 }
 
-/* Red side menu. */
+/* Purple side menu. */
 .nav-host > nav {
-  background: var(--color-fill-destructive-primary);
+  background: var(--color-fill-brand-purple);
 }
 
 /* Every page renders one <main class="content">. The page fills it and scrolls inside. */
