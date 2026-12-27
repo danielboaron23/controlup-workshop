@@ -157,6 +157,11 @@
   height: 100%;
 }
 
+/* Red side menu. */
+.nav-host > nav {
+  background: var(--color-fill-destructive-primary);
+}
+
 /* Every page renders one <main class="content">. The page fills it and scrolls inside. */
 .content {
   flex: 1;
